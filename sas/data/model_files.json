@@ -1,0 +1,17 @@
+{
+  "baseline": {
+    "onnx_sha256": "aeafc822f0fcb6598e51e4c736faa0d2b1e8e08567e4ac4d3099c844645736ba",
+    "onnx_mb": 256.7,
+    "parameters": 64000721
+  },
+  "champion": {
+    "onnx_sha256": "014fb6144040406a4b75aa4ba78b84595b3ddfb68f47d869580f799645b406b6",
+    "onnx_mb": 55.1,
+    "parameters": 27354332
+  },
+  "challenger_b3": {
+    "onnx_sha256": "38e98ab3371dcb1944c34b680d3675f904f48c61f817b0bafeae275e54a081b9",
+    "onnx_mb": 95.2,
+    "parameters": 47230172
+  }
+}

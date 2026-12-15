@@ -1,0 +1,25 @@
+{
+  "sec_per_step": 1.8487444400787354,
+  "peak_vram_gb": 8.150765056,
+  "val_fast_min": 3.3249088406562803,
+  "epoch_min_incl_val": 17.190492141246796,
+  "epochs_in_budget": 27,
+  "val_fast": {
+    "rb_iou": 0.02581146332669698,
+    "rc_iou": 0.11554978028464616,
+    "veh_iou": 0.0008252369722953761,
+    "miou": 0.0360749026373154,
+    "rb_precision": 0.035163928497795344,
+    "rb_recall": 0.08846236013411954,
+    "rb_called_clear_pct": 29.721329341151733,
+    "blocked_images_flagged": 63,
+    "blocked_images": 63,
+    "negative_images_flagged": 50,
+    "negative_images": 50,
+    "blockages_found": 5,
+    "blockages_labelled": 83,
+    "pred_blobs_real": 483,
+    "pred_blobs": 11209,
+    "images": 113
+  }
+}

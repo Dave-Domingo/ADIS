@@ -1,0 +1,15 @@
+tile_id,det_idx,label,class_id,score,x,y,w,h,model_name,model_version,scored_at,centroid_x,centroid_y,area_px,road_contact
+1,0,Road-Blocked,8,0.6509,0,287,1024,737,keylucent-b2-run1b-ep07,hf:rbh227@onnx-export,2026-10-26T18:15:05+00:00,584.0,728.9,558795,0.407
+2,1,Vehicle,6,0.628,494,0,110,139,keylucent-b2-run1b-ep07,hf:rbh227@onnx-export,2026-10-26T18:15:05+00:00,532.0,61.6,6263,0.96
+2,2,Road-Blocked,8,0.5596,0,0,678,1024,keylucent-b2-run1b-ep07,hf:rbh227@onnx-export,2026-10-26T18:15:05+00:00,338.0,604.2,453785,0.03
+6,3,Road-Blocked,8,0.9886,0,0,1024,1024,keylucent-b2-run1b-ep07,hf:rbh227@onnx-export,2026-10-26T18:15:05+00:00,511.5,511.5,1048543,0.0
+7,4,Road-Blocked,8,0.7702,0,0,655,1024,keylucent-b2-run1b-ep07,hf:rbh227@onnx-export,2026-10-26T18:15:05+00:00,251.3,450.7,477990,0.0
+10,5,Road-Blocked,8,0.7267,389,0,635,1024,keylucent-b2-run1b-ep07,hf:rbh227@onnx-export,2026-10-26T18:15:05+00:00,743.9,523.2,552083,0.0
+11,6,Road-Blocked,8,0.8281,0,0,1024,1024,keylucent-b2-run1b-ep07,hf:rbh227@onnx-export,2026-10-26T18:15:05+00:00,442.9,482.3,892288,0.0
+12,7,Road-Blocked,8,0.5728,0,0,446,275,keylucent-b2-run1b-ep07,hf:rbh227@onnx-export,2026-10-26T18:15:05+00:00,208.8,121.8,104819,0.0
+15,8,Road-Blocked,8,0.8659,386,0,638,1024,keylucent-b2-run1b-ep07,hf:rbh227@onnx-export,2026-10-26T18:15:05+00:00,749.3,469.0,538053,0.0
+15,9,Road-Blocked,8,0.7309,0,700,426,324,keylucent-b2-run1b-ep07,hf:rbh227@onnx-export,2026-10-26T18:15:05+00:00,184.4,879.7,110102,0.001
+16,10,Vehicle,6,0.7717,571,30,133,142,keylucent-b2-run1b-ep07,hf:rbh227@onnx-export,2026-10-26T18:15:05+00:00,635.9,97.3,10516,1.0
+16,11,Vehicle,6,0.6522,811,653,204,182,keylucent-b2-run1b-ep07,hf:rbh227@onnx-export,2026-10-26T18:15:05+00:00,924.0,742.0,20332,0.0
+16,12,Road-Blocked,8,0.8721,0,0,847,1024,keylucent-b2-run1b-ep07,hf:rbh227@onnx-export,2026-10-26T18:15:05+00:00,374.9,493.2,759757,0.0
+17,13,Vehicle,6,0.5941,64,678,180,144,keylucent-b2-run1b-ep07,hf:rbh227@onnx-export,2026-10-26T18:15:05+00:00,159.1,747.4,13743,0.0

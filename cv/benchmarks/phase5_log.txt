@@ -1,0 +1,62 @@
+[1/5] fidelity check: fp16 on full val (expect RB IoU ~0.361 from calibration) 09:55:30
+  Vehicle                      IoU 0.630  precision 0.722  recall 0.833
+  Road-Clear                   IoU 0.730  precision 0.892  recall 0.801
+  Road-Blocked                 IoU 0.361  precision 0.483  recall 0.588
+  mean IoU (classes present): 0.575
+Blocked road labelled pixels predicted as CLEAR road: 11.1%
+Blockage blobs found: 61/83   predicted blobs that are real: 117/406
+Images with blockage flagged: 56/63   no-blockage images falsely flagged: 67/386  [control: 67/386]
+[2/5] TEST v1 (60, never seen): fp32 and fp16 10:03:44
+-- fp32:
+  Vehicle                      IoU 0.564  precision 0.642  recall 0.821
+  Road-Clear                   IoU 0.598  precision 0.843  recall 0.673
+  Road-Blocked                 IoU 0.501  precision 0.713  recall 0.628
+  mean IoU (classes present): 0.535
+Blocked road labelled pixels predicted as CLEAR road: 8.7%
+Blockage blobs found: 43/53   predicted blobs that are real: 74/137
+Images with blockage flagged: 37/40   no-blockage images falsely flagged: 9/20  [control: 3/10]  [hard_negative: 6/10]
+-- fp16:
+  Vehicle                      IoU 0.564  precision 0.643  recall 0.821
+  Road-Clear                   IoU 0.598  precision 0.843  recall 0.673
+  Road-Blocked                 IoU 0.501  precision 0.713  recall 0.628
+  mean IoU (classes present): 0.535
+Blocked road labelled pixels predicted as CLEAR road: 8.7%
+Blockage blobs found: 43/53   predicted blobs that are real: 74/138
+Images with blockage flagged: 37/40   no-blockage images falsely flagged: 9/20  [control: 3/10]  [hard_negative: 6/10]
+-- baseline (frozen):
+  Vehicle                      IoU 0.683  precision 0.757  recall 0.874
+  Road-Clear                   IoU 0.647  precision 0.809  recall 0.764
+  Road-Blocked                 IoU 0.448  precision 0.701  recall 0.553
+  mean IoU (classes present): 0.651
+Blocked road labelled pixels predicted as CLEAR road: 12.5%
+Blockage blobs found: 37/53   predicted blobs that are real: 46/74
+Images with blockage flagged: 33/40   no-blockage images falsely flagged: 4/20  [control: 2/10]  [hard_negative: 2/10]
+[3/5] TEST v0 (16, continuity) 10:06:20
+  Vehicle                      IoU 0.562  precision 0.649  recall 0.809
+  Road-Clear                   IoU 0.590  precision 0.873  recall 0.646
+  Road-Blocked                 IoU 0.546  precision 0.719  recall 0.694
+  mean IoU (classes present): 0.598
+Blocked road labelled pixels predicted as CLEAR road: 7.2%
+Blockage blobs found: 13/14   predicted blobs that are real: 17/28
+Images with blockage flagged: 11/12   no-blockage images falsely flagged: 2/4  [control: 2/4]
+[4/5] paired bootstrap on TEST v1 (champion fp16 vs baseline) 10:06:41
+60 images | baseline IoU 0.448 | champion IoU 0.501 | difference +0.053
+95% interval of the difference: [-0.049, +0.165] | champion better in 82.7% of resamples
+interpretation: not distinguishable from noise (interval includes 0)
+[5/5] Brighton 2 cm orthophoto 10:06:41
+onnxruntime 1.31.0 running on CUDAExecutionProvider
+  Background                    65.83%    4349.0 m²
+  Water                          1.02%      67.6 m²
+  Vehicle                        0.61%      40.3 m²
+  Road-Clear                    24.43%    1613.7 m²
+  Tree                           8.11%     535.7 m²
+41 tiles scored, 20 blobs -> odm/datasets/brighton_beach/seg_2cm_champion\detections.csv
+20 raw detections -> 6 after overlap merge
+observed_at=2016-06-23T16:31:59+00:00  location_uncertainty_m=3.0 (ODM ce90=0.9054473915644031)
+  [0] Vehicle      score=0.92  4.0 x 3.2 m  (46.842549, -91.993401)  tiles=4  area=7.67 m²  road_contact=1.0
+  [1] Vehicle      score=0.91  2.8 x 2.8 m  (46.842399, -91.993802)  tiles=4  area=4.89 m²  road_contact=1.0
+  [2] Vehicle      score=0.84  3.6 x 3.1 m  (46.842526, -91.993440)  tiles=4  area=6.35 m²  road_contact=0.803
+  [3] Vehicle      score=0.82  4.2 x 3.3 m  (46.842508, -91.993472)  tiles=2  area=7.71 m²  road_contact=0.0
+  [4] Vehicle      score=0.79  4.1 x 3.9 m  (46.842356, -91.993794)  tiles=4  area=6.3 m²  road_contact=0.336
+  [5] Vehicle      score=0.63  2.1 x 3.7 m  (46.842410, -91.993771)  tiles=2  area=3.24 m²  road_contact=0.64
+[done] 10:06:51

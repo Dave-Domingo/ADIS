@@ -1,0 +1,14 @@
+{
+  "state": "running",
+  "epoch": 0,
+  "sample": 2400,
+  "epoch_samples": 3595,
+  "step": 300,
+  "loss": 1.452926253080368,
+  "lr": 3.9999999999999996e-05,
+  "gpu_hours": 0.062263576719495985,
+  "budget_hours": 8.0,
+  "best_rb_iou": null,
+  "peak_vram_gb": 11.363201536,
+  "updated": "2026-10-14T12:16:05"
+}

@@ -1,0 +1,191 @@
+﻿event_id,at,event,obstacle_id,report_id,from_status,to_status,detail
+392b96f4-3832-5028-9a38-2e866e145e6a,2026-10-10T09:00:00+00:00,created,659efa2a-78fc-5836-9499-e4f915532ce8,c9199c70-d5ef-427b-883f-34aec62ad8ea,,reported,from aftermath/clr_asr1_0830
+9b2d980e-dc5f-51fe-98a3-fbb1429f36e9,2026-10-10T09:00:00+00:00,created,89445626-faa8-56d0-a52b-fcce19253665,cc37bd47-b2d7-494e-bfd5-9c66202445c3,,reported,from aftermath/clr_msr1_e_0830
+367b5cdb-3bb7-5c78-869a-4387018b9e15,2026-10-10T09:00:00+00:00,created,854f60cd-da64-5949-8bcc-ca652a6625a0,bfb70c6d-b572-4f76-9c15-57b0e4c4aa5e,,reported,from aftermath/clr_msr2_s_0830
+9d1d0dcb-20a8-5b20-afeb-8d46d333ce2a,2026-10-10T09:00:00+00:00,created,ec1b5d6c-9701-510f-85f2-2e88766fef99,5ce8beca-10e7-4d77-bd80-5c4c8fe0c203,,reported,from aftermath/eoc_0830
+c3fd56f1-1923-5aae-9620-9c1c2c2a24e9,2026-10-10T09:00:00+00:00,created,1927bf08-da00-56fe-9595-16acf4024ff9,3a22313d-0d48-46ca-8a9d-f420c061daa3,,reported,from aftermath/evac_sr390_0830
+fdaef006-db4a-59c3-80de-fb3fdae3fe70,2026-10-10T09:00:00+00:00,created,5c214240-18a8-51c1-a447-e12370b2b77f,01540d23-d71f-470a-840a-bf4ca4e7ca54,,reported,from aftermath/fire_e_0830
+e0f04029-8ace-5d3a-a747-990a5db9676b,2026-10-10T09:00:00+00:00,created,b49030e0-d7c1-5ae9-9a4e-fdf94d57b558,e8124faf-2e95-455a-917c-b98591dc7f38,,reported,from aftermath/fire_e_0830
+c482ef95-daee-5a68-bfdd-97e575d5f566,2026-10-10T09:00:00+00:00,created,23ddee01-4ed4-5ad8-9a5e-5c5e1e59f647,77ed9a26-be36-4c76-859a-24054ba8f6f0,,reported,from aftermath/hosp_north_0830
+48460a8d-41b2-5af2-98ba-ce22d6af1f57,2026-10-10T09:00:00+00:00,created,4958d892-b56f-59ca-835e-2716ef581578,8cb3e193-f94d-4b40-8802-f9963f354b34,,reported,from aftermath/hosp_sh_s_0830
+b9a56098-bbf5-5225-acfa-76013bf61a47,2026-10-10T09:00:00+00:00,merged,4958d892-b56f-59ca-835e-2716ef581578,901a9315-aa7b-4118-9ff6-edd2f5bdcecf,reported,reported,"distance 2.8 m, from aftermath/hosp_sh_s_0830"
+40dc7156-02ce-5f6c-a0fa-5fa962eedeba,2026-10-10T09:00:00+00:00,created,871ac23e-98ac-5cc2-b10a-e88228bd91dc,37402e48-8dc4-4187-a8c1-d7c71680e6b8,,reported,from aftermath/hosp_sh_s_0830
+178b15d0-3638-5607-93f5-fc920a7feb32,2026-10-10T09:00:00+00:00,merged,871ac23e-98ac-5cc2-b10a-e88228bd91dc,875d358d-bf7a-4d8c-9714-06d3170a0d51,reported,reported,"distance 4.4 m, from aftermath/hosp_sh_s_0830"
+51452408-60fa-5c09-ba26-0eddc9e90355,2026-10-10T09:00:00+00:00,created,6f22f216-9662-537c-96b6-30b169f1fd55,ce7e5a3c-2fea-46be-aabe-ef7f2908405e,,reported,from aftermath/hosp_sh_s_0830
+d015f420-f8a1-5cbd-b598-17c3de967cb5,2026-10-10T09:00:00+00:00,created,0172fae3-8d4a-5ec6-a887-e956d3a2f7ec,85a810a3-53a9-40f3-80b1-4908798b679f,,reported,from aftermath/hosp_sh_w_0830
+c996c6a0-11b1-5c6f-a840-74a7a63e5b64,2026-10-10T09:00:00+00:00,created,21aa971a-47f6-5a9a-9bc6-082001ad6005,16922c59-e783-4e03-afe4-a58471a7b0d9,,reported,from aftermath/hosp_sh_w_0830
+1eb3fdf3-8a03-5f99-8934-fd78a5d49a0a,2026-10-10T09:00:00+00:00,merged,21aa971a-47f6-5a9a-9bc6-082001ad6005,dc2c0199-29d0-43e4-b65b-f10a75d3eddb,reported,reported,"distance 4.2 m, from aftermath/hosp_sh_w_0830"
+75ec2cc8-5abc-5cbb-8bde-ec600c6d28b4,2026-10-10T09:00:00+00:00,created,4a6479ed-6739-5e18-a36f-e12d600dd40e,84948b33-4031-4d5b-a856-95d3b6a59a85,,reported,from aftermath/hosp_sh_w_0830
+61afe7d5-d1e8-5625-afd7-9031302639e6,2026-10-10T09:00:00+00:00,created,d8311a21-54a4-51d9-b049-f266369417ea,08c57136-a321-48cd-a864-689947f28460,,reported,from aftermath/msr1_w_0830
+e5ef55e1-023c-54c6-b9bc-4368621206d8,2026-10-10T09:00:00+00:00,created,2635cd56-c554-5419-8560-1f5fa3b6bab6,755f610b-1aea-437b-801d-1c04c00bf964,,reported,from aftermath/msr1_w_0830
+ab1ab757-ab99-5eb1-aa79-f685960fb90f,2026-10-10T09:00:00+00:00,merged,2635cd56-c554-5419-8560-1f5fa3b6bab6,7003dcc0-7818-41a2-883f-6814ec960853,reported,reported,"distance 5.7 m, from aftermath/msr1_w_0830"
+3c14de10-4425-5f56-8ae9-2bece2624c8d,2026-10-10T09:00:00+00:00,created,f002934f-be27-5d4c-9919-d59cd2e6202d,089ef832-9bc3-4bb0-8abc-5a15286d75cd,,reported,from aftermath/msr2_n_0830
+cbd4ac43-e8ba-58d2-9984-013288d24faf,2026-10-10T09:00:00+00:00,merged,f002934f-be27-5d4c-9919-d59cd2e6202d,ab79d4cc-41b7-4845-988d-4da2f9368f22,reported,reported,"distance 2.8 m, from aftermath/msr2_n_0830"
+a69c5100-8b1c-5c11-83ae-e56dfb429d01,2026-10-10T09:00:00+00:00,created,1b6b6351-a913-53ad-b0b2-eff0fd1001eb,242a3654-fb47-4c34-ba7e-89fabde12a14,,reported,from aftermath/msr2_n_0830
+ea703384-02ff-5801-8fee-c25db928244f,2026-10-10T09:00:00+00:00,created,234cdf3c-a46e-5037-8fa7-3b85529992ab,5a80bb49-99e7-4830-802a-fd02800b6fd0,,reported,from aftermath/shelter1_0830
+40e1c38e-b03b-5103-bbe6-1bd5dff6a917,2026-10-10T09:00:00+00:00,created,2262c930-b144-520b-91f6-36c0001792c4,0e209e85-b0ac-4987-a113-82c4ff87125f,,reported,from aftermath/shelter2_0830
+41eba1f7-02f2-5a72-b1d3-74cbc83b2e19,2026-10-10T09:00:00+00:00,created,60e6002d-1ad1-52e5-b16d-0ce06e4df464,bf48431b-3636-4295-b5bd-c568b599a411,,reported,from aftermath/shelter3_0830
+fcb4f95c-f3a7-57d5-b559-231321a86453,2026-10-10T09:00:00+00:00,created,47169f64-b4a1-5b21-bd86-c5d31744ebc1,17d9af36-1497-4cec-a07c-ea5dda783b98,,reported,from aftermath/shelter3_0830
+b5c1cc3e-4e8a-575b-8715-7ef10cb6fb77,2026-10-10T09:00:00+00:00,status_change,659efa2a-78fc-5836-9499-e4f915532ce8,,reported,pending_review,review band: confidence 0.90
+33514056-39b2-52b2-899e-6d89ee5d2178,2026-10-10T09:00:00+00:00,status_change,89445626-faa8-56d0-a52b-fcce19253665,,reported,pending_review,review band: confidence 0.76
+0ebb2ae9-ea4f-5450-981e-77de2f9abbd0,2026-10-10T09:00:00+00:00,status_change,854f60cd-da64-5949-8bcc-ca652a6625a0,,reported,pending_review,review band: confidence 0.84
+68a75a58-40c1-561a-842b-5d5e7ef48f85,2026-10-10T09:00:00+00:00,status_change,ec1b5d6c-9701-510f-85f2-2e88766fef99,,reported,pending_review,review band: confidence 0.79
+ecc0bd94-d8f0-5468-a69d-bf5dd98a59a0,2026-10-10T09:00:00+00:00,status_change,1927bf08-da00-56fe-9595-16acf4024ff9,,reported,pending_review,review band: confidence 0.84
+ccb83c97-d7d9-5021-a7af-af6fa9d76d07,2026-10-10T09:00:00+00:00,status_change,5c214240-18a8-51c1-a447-e12370b2b77f,,reported,pending_review,review band: confidence 0.65
+395866b0-0b9d-527e-91fe-fea8c6556d41,2026-10-10T09:00:00+00:00,status_change,b49030e0-d7c1-5ae9-9a4e-fdf94d57b558,,reported,pending_review,review band: confidence 0.84
+0ee15179-091d-5f19-b4c9-140aa52fe93a,2026-10-10T09:00:00+00:00,status_change,23ddee01-4ed4-5ad8-9a5e-5c5e1e59f647,,reported,pending_review,review band: confidence 0.88
+6bec1109-b9df-5c33-8b3a-e1567916bb61,2026-10-10T09:00:00+00:00,status_change,4958d892-b56f-59ca-835e-2716ef581578,,reported,pending_review,review band: confidence 0.90
+33f05d95-b543-5de8-bf56-91958f9aceaa,2026-10-10T09:00:00+00:00,status_change,871ac23e-98ac-5cc2-b10a-e88228bd91dc,,reported,pending_review,review band: confidence 0.79
+e2303343-5ce7-5f55-a8b3-9ff963a75adc,2026-10-10T09:00:00+00:00,status_change,6f22f216-9662-537c-96b6-30b169f1fd55,,reported,pending_review,review band: confidence 0.75
+fbbf4204-cef2-5a09-a7a0-9875ef256667,2026-10-10T09:00:00+00:00,status_change,0172fae3-8d4a-5ec6-a887-e956d3a2f7ec,,reported,pending_review,review band: confidence 0.76
+167cb8d3-45fe-5275-bb13-ac2d3ecfaaec,2026-10-10T09:00:00+00:00,status_change,21aa971a-47f6-5a9a-9bc6-082001ad6005,,reported,pending_review,review band: confidence 0.90
+d914a475-af13-536f-a659-0b4a7d62aea1,2026-10-10T09:00:00+00:00,status_change,4a6479ed-6739-5e18-a36f-e12d600dd40e,,reported,pending_review,review band: confidence 0.73
+25829b2f-91e2-55e0-bb0b-8605c47e2b04,2026-10-10T09:00:00+00:00,status_change,d8311a21-54a4-51d9-b049-f266369417ea,,reported,pending_review,review band: confidence 0.56
+2f1ee8be-3234-5c56-8d58-0bcd69b85301,2026-10-10T09:00:00+00:00,status_change,2635cd56-c554-5419-8560-1f5fa3b6bab6,,reported,active,auto-publish: confidence 0.97 >= 0.95
+323c25db-4170-5d57-821a-52ea4212c167,2026-10-10T09:00:00+00:00,status_change,f002934f-be27-5d4c-9919-d59cd2e6202d,,reported,pending_review,review band: confidence 0.83
+c6792ad6-ee38-503d-b1fd-aa685b1c3a2d,2026-10-10T09:00:00+00:00,status_change,1b6b6351-a913-53ad-b0b2-eff0fd1001eb,,reported,pending_review,review band: confidence 0.89
+3de03f76-6b07-59a5-821c-209770b9eda3,2026-10-10T09:00:00+00:00,status_change,234cdf3c-a46e-5037-8fa7-3b85529992ab,,reported,pending_review,review band: confidence 0.82
+c9af2b2c-ecc1-5007-aa1b-026a3e6d4fcb,2026-10-10T09:00:00+00:00,status_change,2262c930-b144-520b-91f6-36c0001792c4,,reported,pending_review,review band: confidence 0.77
+5d1d3332-636a-5e7d-94ee-57d2167c9db1,2026-10-10T09:00:00+00:00,status_change,60e6002d-1ad1-52e5-b16d-0ce06e4df464,,reported,pending_review,review band: confidence 0.75
+10950853-cd61-546a-bda4-4caf5482a59d,2026-10-10T09:00:00+00:00,status_change,47169f64-b4a1-5b21-bd86-c5d31744ebc1,,reported,pending_review,review band: confidence 0.76
+446d5ef4-e8ba-5112-90a5-476da1c8c1ae,2026-10-10T10:00:00+00:00,created,ff88753b-6c93-5aa8-b7f6-4a7628934ed8,69a704e5-3bb5-42cb-994d-df61980eb222,,reported,from aftermath/r01_0910
+6d2ee5f6-d073-5df9-b230-e750bd16fc02,2026-10-10T10:00:00+00:00,created,aa336211-ae5e-52fb-bb1f-af4e0b8eacc8,2640c13c-67ec-45d8-bdc8-4e5c060ba3ee,,reported,from aftermath/r01_0910
+800711ab-6c26-5591-be0d-06ba82d219df,2026-10-10T10:00:00+00:00,merged,aa336211-ae5e-52fb-bb1f-af4e0b8eacc8,f99302b7-fb23-4884-86fd-c24fee44410e,reported,reported,"distance 3.4 m, from aftermath/r01_0910"
+7c664de9-d224-52bc-bcc7-07deb90ea4b3,2026-10-10T10:00:00+00:00,created,7ebb4440-ccea-52da-8c43-382b9daafad0,86881266-8d2f-4286-b53a-b454de722175,,reported,from aftermath/r02_0940
+15665763-dfa5-5d74-ad9b-1e2f97ea1d8c,2026-10-10T10:00:00+00:00,created,f2906f41-744b-58ea-92c5-f03e0b2d677f,11d2093a-c1d3-4df0-aa83-a4cb6d526ef1,,reported,from aftermath/r02_0940
+38ea24c1-5103-551d-8bc0-907c25d477b9,2026-10-10T10:00:00+00:00,created,c1fea054-40d3-505d-9401-8d53eadf2721,e20d9f7a-4bcf-4de3-a2ba-ae7624849d32,,reported,from aftermath/r02_0940
+9977424e-2390-54fd-b9c6-990c19efd9ff,2026-10-10T10:00:00+00:00,status_change,ff88753b-6c93-5aa8-b7f6-4a7628934ed8,,reported,pending_review,review band: confidence 0.88
+a53dd282-6123-5b5c-879b-ef01f46c6449,2026-10-10T10:00:00+00:00,status_change,aa336211-ae5e-52fb-bb1f-af4e0b8eacc8,,reported,pending_review,review band: confidence 0.76
+37fb944f-ced8-5b03-aa93-b7b60e633850,2026-10-10T10:00:00+00:00,status_change,7ebb4440-ccea-52da-8c43-382b9daafad0,,reported,pending_review,review band: confidence 0.74
+7a3583ca-8e00-5d20-9f16-112e5eb1fb80,2026-10-10T10:00:00+00:00,status_change,f2906f41-744b-58ea-92c5-f03e0b2d677f,,reported,pending_review,review band: confidence 0.84
+9545619c-544d-5266-9801-25a451eb869b,2026-10-10T10:00:00+00:00,status_change,c1fea054-40d3-505d-9401-8d53eadf2721,,reported,pending_review,review band: confidence 0.57
+ec5d6f33-69f1-5dd2-bed1-33fce4af8a99,2026-10-10T11:00:00+00:00,created,68fd002b-1cdc-5c84-ad73-12aa6ca42afa,38f6cbc7-6209-411f-a1fa-b0cb1345f52d,,reported,from aftermath/r03_1020
+dc998747-aaa2-5057-bf71-01f9da624481,2026-10-10T11:00:00+00:00,created,a81fceaa-ddc5-5125-9f03-1b85e318722b,13bff742-c793-429f-8f57-7c2ad4aaff9b,,reported,from aftermath/r03_1020
+79e9c19f-75b6-57c3-bcc6-545926b3863e,2026-10-10T11:00:00+00:00,status_change,68fd002b-1cdc-5c84-ad73-12aa6ca42afa,,reported,pending_review,review band: confidence 0.65
+855f3d43-262d-54ac-96e0-c3cf6c82e7a9,2026-10-10T11:00:00+00:00,status_change,a81fceaa-ddc5-5125-9f03-1b85e318722b,,reported,pending_review,review band: confidence 0.94
+f77e5106-214d-57ba-b0b1-149e1d1f56d1,2026-10-10T12:00:00+00:00,created,9d6de702-5320-5de8-b8f0-250c3c000342,d7808ad5-9a02-46cf-a9e4-bc63b8bab494,,reported,from aftermath/r04_1105
+da10e09e-1b6c-5ad5-96fc-0927480f2a1e,2026-10-10T12:00:00+00:00,created,c8f86dbe-a503-5179-b3c9-af46af59c0dc,e1eb6c7e-ecb4-4b57-8744-d2695e2bd435,,reported,from aftermath/r05_1150
+1ce60c8c-7bd5-5b1c-8377-e772e3643b59,2026-10-10T12:00:00+00:00,merged,c8f86dbe-a503-5179-b3c9-af46af59c0dc,351f9cc4-efc4-45de-8bb8-c48ba40ad41c,reported,reported,"distance 5.6 m, from aftermath/r05_1150"
+a26f8c68-3e51-505e-ad6b-a2e9e2f0c9f5,2026-10-10T12:00:00+00:00,created,e2ce4da2-4952-5ae6-841c-11ec18a751c9,bfc8c7c4-0031-4cfc-9700-7f9ae3f3ea72,,reported,from aftermath/r05_1150
+70938311-e18b-57d6-9155-be76daf5efb3,2026-10-10T12:00:00+00:00,status_change,9d6de702-5320-5de8-b8f0-250c3c000342,,reported,pending_review,review band: confidence 0.83
+cf07a7c7-f102-528c-bd1f-28964980da20,2026-10-10T12:00:00+00:00,status_change,c8f86dbe-a503-5179-b3c9-af46af59c0dc,,reported,active,auto-publish: confidence 0.96 >= 0.95
+ca721d7f-b08b-53a1-a2f5-f33a5046a0cf,2026-10-10T13:00:00+00:00,merged,659efa2a-78fc-5836-9499-e4f915532ce8,7337d09c-3df8-478c-ae72-71a04a3ba9e9,pending_review,pending_review,"distance 0.0 m, from aftermath/clr_asr1_1230"
+680255a1-94b0-546c-ae6d-2f1c102a0820,2026-10-10T13:00:00+00:00,merged,89445626-faa8-56d0-a52b-fcce19253665,99d02d9c-9f34-42af-87c1-93932f304fb9,pending_review,pending_review,"distance 0.0 m, from aftermath/clr_msr1_e_1230"
+2f28d289-2b3d-54d0-b2d4-3a9055f98d18,2026-10-10T13:00:00+00:00,merged,854f60cd-da64-5949-8bcc-ca652a6625a0,951a466c-dbc5-44c6-ab0a-27dd8dcece5d,pending_review,pending_review,"distance 0.0 m, from aftermath/clr_msr2_s_1230"
+9065922a-dc35-5b43-a79c-f832ecb666fe,2026-10-10T13:00:00+00:00,merged,ec1b5d6c-9701-510f-85f2-2e88766fef99,42ee0e46-03dd-45e2-8a6e-4a74f9706834,pending_review,pending_review,"distance 0.0 m, from aftermath/eoc_1230"
+7a200f52-7a25-5f2e-b5ab-e195e4c9d221,2026-10-10T13:00:00+00:00,merged,1927bf08-da00-56fe-9595-16acf4024ff9,c91393c1-30e0-4610-a968-0c3c4ce62434,pending_review,pending_review,"distance 0.0 m, from aftermath/evac_sr390_1230"
+5909a316-5ec6-5b04-a140-84ed9a474320,2026-10-10T13:00:00+00:00,merged,5c214240-18a8-51c1-a447-e12370b2b77f,5e0c8a46-2714-406b-b1d7-0ea2d463b789,pending_review,pending_review,"distance 0.0 m, from aftermath/fire_e_1230"
+614d6d29-ef65-5ac8-aeac-b6792e7e8b8e,2026-10-10T13:00:00+00:00,merged,b49030e0-d7c1-5ae9-9a4e-fdf94d57b558,ac0bd31d-93eb-44eb-b13c-9196ee1c37b2,pending_review,pending_review,"distance 0.0 m, from aftermath/fire_e_1230"
+c2fbb290-238e-5b6e-aa13-9c896618d941,2026-10-10T13:00:00+00:00,merged,23ddee01-4ed4-5ad8-9a5e-5c5e1e59f647,d383b00d-7cd4-4608-84cd-76e806c813eb,pending_review,pending_review,"distance 0.0 m, from aftermath/hosp_north_1230"
+d57f21d0-571f-53f4-8aa5-9770639ef7d2,2026-10-10T13:00:00+00:00,merged,4958d892-b56f-59ca-835e-2716ef581578,c219faca-7ca2-4703-aaff-4987bf691be1,pending_review,pending_review,"distance 0.0 m, from aftermath/hosp_sh_s_1230"
+25321013-13af-5b5c-84d7-0774bb0803d7,2026-10-10T13:00:00+00:00,merged,4958d892-b56f-59ca-835e-2716ef581578,2273c440-584f-41b7-8ac4-78309b4567d7,pending_review,pending_review,"distance 0.0 m, from aftermath/hosp_sh_s_1230"
+f431a51a-4d19-5c7c-a7a0-a7f42cbd3f15,2026-10-10T13:00:00+00:00,merged,871ac23e-98ac-5cc2-b10a-e88228bd91dc,5354e62c-dcc7-481b-9ba0-945327d59450,pending_review,pending_review,"distance 0.0 m, from aftermath/hosp_sh_s_1230"
+9c3f0799-bc3f-5631-8968-feaa02ea52e3,2026-10-10T13:00:00+00:00,merged,871ac23e-98ac-5cc2-b10a-e88228bd91dc,dbc92a87-fcd0-4795-b8eb-b1d958095697,pending_review,pending_review,"distance 0.0 m, from aftermath/hosp_sh_s_1230"
+467c3d45-36b2-51f3-8df5-61aa641dad10,2026-10-10T13:00:00+00:00,merged,6f22f216-9662-537c-96b6-30b169f1fd55,c5e09f62-4a8d-4a43-a59b-f90b0902c5ba,pending_review,pending_review,"distance 0.0 m, from aftermath/hosp_sh_s_1230"
+a5b4de0e-36de-54ff-a337-917a56da0729,2026-10-10T13:00:00+00:00,merged,0172fae3-8d4a-5ec6-a887-e956d3a2f7ec,3eebc68c-44c8-4ace-a9bc-68af28eff93d,pending_review,pending_review,"distance 0.0 m, from aftermath/hosp_sh_w_1230"
+dc1db25c-8c5b-5049-9d34-d13dea25ad86,2026-10-10T13:00:00+00:00,merged,21aa971a-47f6-5a9a-9bc6-082001ad6005,f526963d-f1ac-42d7-90b1-c5633b24b97c,pending_review,pending_review,"distance 0.0 m, from aftermath/hosp_sh_w_1230"
+bf828bde-968e-51e1-b83f-fef0858785de,2026-10-10T13:00:00+00:00,merged,21aa971a-47f6-5a9a-9bc6-082001ad6005,9061dd8c-8331-4ac3-b3bd-e17f5f7d8dc4,pending_review,pending_review,"distance 0.0 m, from aftermath/hosp_sh_w_1230"
+8304060d-316b-5164-afa9-5e5e1893187b,2026-10-10T13:00:00+00:00,merged,4a6479ed-6739-5e18-a36f-e12d600dd40e,a5a20b14-af95-4b6d-aedd-fd4bb362a2bc,pending_review,pending_review,"distance 0.0 m, from aftermath/hosp_sh_w_1230"
+aa69bbac-6066-5f29-99f2-a4907f2a4143,2026-10-10T13:00:00+00:00,merged,d8311a21-54a4-51d9-b049-f266369417ea,f7521db2-c835-4278-a04c-5d60ff17c965,pending_review,pending_review,"distance 0.0 m, from aftermath/msr1_w_1230"
+0ff0644d-953c-508a-b515-6bec64b1f951,2026-10-10T13:00:00+00:00,merged,2635cd56-c554-5419-8560-1f5fa3b6bab6,0d938862-6eba-4756-9151-b4c5cd3daf49,active,active,"distance 0.0 m, from aftermath/msr1_w_1230"
+d652a998-c435-5e99-b78c-aae0a52f26d5,2026-10-10T13:00:00+00:00,merged,2635cd56-c554-5419-8560-1f5fa3b6bab6,9d89524c-e350-4503-b038-00fdbc08a9cd,active,active,"distance 0.0 m, from aftermath/msr1_w_1230"
+149fca36-94fb-5a84-8968-d75292c43f2e,2026-10-10T13:00:00+00:00,merged,f002934f-be27-5d4c-9919-d59cd2e6202d,48d3e2b8-9647-455c-a2e1-296397c8672a,pending_review,pending_review,"distance 0.0 m, from aftermath/msr2_n_1230"
+77193913-977d-5d20-b557-5f48618d8219,2026-10-10T13:00:00+00:00,merged,f002934f-be27-5d4c-9919-d59cd2e6202d,431c213e-ee21-454c-86d8-ef217657a3fb,pending_review,pending_review,"distance 0.0 m, from aftermath/msr2_n_1230"
+e38ed66e-a4f1-5566-81a6-5723936be4ca,2026-10-10T13:00:00+00:00,merged,1b6b6351-a913-53ad-b0b2-eff0fd1001eb,0037961d-7609-452c-a188-e238a5d9d674,pending_review,pending_review,"distance 0.0 m, from aftermath/msr2_n_1230"
+cedeb114-a221-50af-aad0-4b2a6cbe404d,2026-10-10T13:00:00+00:00,merged,234cdf3c-a46e-5037-8fa7-3b85529992ab,31932877-2212-4dae-85b9-55439e70f8c1,pending_review,pending_review,"distance 0.0 m, from aftermath/shelter1_1230"
+32a25b82-8b6a-52ee-b531-7347869cd364,2026-10-10T13:00:00+00:00,merged,2262c930-b144-520b-91f6-36c0001792c4,47a8cdfe-2330-44f9-8e9e-b9dcce4052ed,pending_review,pending_review,"distance 0.0 m, from aftermath/shelter2_1230"
+51110da8-27d6-51f7-a556-08b9843b71bf,2026-10-10T13:00:00+00:00,merged,60e6002d-1ad1-52e5-b16d-0ce06e4df464,111e32eb-67f2-4be1-a87f-62818bd48e00,pending_review,pending_review,"distance 0.0 m, from aftermath/shelter3_1230"
+51fd4353-696c-557c-a9bb-8559c36aa7bb,2026-10-10T13:00:00+00:00,merged,47169f64-b4a1-5b21-bd86-c5d31744ebc1,d074ec36-8894-40d4-be70-39da7d630590,pending_review,pending_review,"distance 0.0 m, from aftermath/shelter3_1230"
+1714289e-6eae-516a-b019-eb5c16e40a87,2026-10-10T13:00:00+00:00,status_change,659efa2a-78fc-5836-9499-e4f915532ce8,,pending_review,active,auto-publish: confidence 0.95 >= 0.95
+96a307db-40c6-5c3f-a316-c2d4aa46addf,2026-10-10T13:00:00+00:00,status_change,854f60cd-da64-5949-8bcc-ca652a6625a0,,pending_review,active,auto-publish: confidence 0.97 >= 0.95
+339a117f-6305-5521-8df1-5996eaeb6df3,2026-10-10T13:00:00+00:00,status_change,1927bf08-da00-56fe-9595-16acf4024ff9,,pending_review,active,auto-publish: confidence 0.97 >= 0.95
+adc096df-c4d7-5987-a9b5-710d53508fff,2026-10-10T13:00:00+00:00,status_change,b49030e0-d7c1-5ae9-9a4e-fdf94d57b558,,pending_review,active,auto-publish: confidence 0.97 >= 0.95
+0cb88be9-55b2-579a-a01c-33a155c5f1cf,2026-10-10T13:00:00+00:00,status_change,23ddee01-4ed4-5ad8-9a5e-5c5e1e59f647,,pending_review,active,auto-publish: confidence 0.98 >= 0.95
+216eafa2-8bf5-5108-9b53-a8e4df45e7dc,2026-10-10T13:00:00+00:00,status_change,4958d892-b56f-59ca-835e-2716ef581578,,pending_review,active,auto-publish: confidence 0.99 >= 0.95
+625b3c86-958b-54f5-8635-753d5ee82666,2026-10-10T13:00:00+00:00,status_change,871ac23e-98ac-5cc2-b10a-e88228bd91dc,,pending_review,active,auto-publish: confidence 0.95 >= 0.95
+79d876f1-9e71-5564-a90c-5b719b9c17f8,2026-10-10T13:00:00+00:00,status_change,21aa971a-47f6-5a9a-9bc6-082001ad6005,,pending_review,active,auto-publish: confidence 0.96 >= 0.95
+820be497-33e3-5218-a634-93abbba554c4,2026-10-10T13:00:00+00:00,status_change,f002934f-be27-5d4c-9919-d59cd2e6202d,,pending_review,active,auto-publish: confidence 0.97 >= 0.95
+96797f07-80e6-5c1c-b06d-a6fdd11fa163,2026-10-10T13:00:00+00:00,status_change,1b6b6351-a913-53ad-b0b2-eff0fd1001eb,,pending_review,active,auto-publish: confidence 0.98 >= 0.95
+d1644c53-4723-5b16-a6e3-0c33eb358a4f,2026-10-10T13:00:00+00:00,status_change,234cdf3c-a46e-5037-8fa7-3b85529992ab,,pending_review,active,auto-publish: confidence 0.96 >= 0.95
+d4ce2043-5b6e-5174-bd38-590fa4996d14,2026-10-10T14:00:00+00:00,created,afa09dbe-32d8-5eaa-8b50-64e68643b787,bbac4ef6-8162-407b-9dca-2c93e270ef67,,reported,from aftermath/r06_1315
+023896b1-ddc4-5631-a32c-fc359d22429a,2026-10-10T14:00:00+00:00,merged,afa09dbe-32d8-5eaa-8b50-64e68643b787,edc3a89b-b657-4f00-acfb-671433d76b8a,reported,reported,"distance 2.4 m, from aftermath/r06_1315"
+7ec9e95f-3735-5d48-bbf1-7024c278e2c1,2026-10-10T14:00:00+00:00,created,d6eb040b-0ee1-57e8-8333-7aeb141b10b5,7c19024c-d554-4a20-844e-07814a6bdab6,,reported,from aftermath/r07_1340
+f87f3ad6-3fde-5f5c-8883-65c3f9e47ddf,2026-10-10T14:00:00+00:00,merged,d6eb040b-0ee1-57e8-8333-7aeb141b10b5,6f743140-f783-44d0-8c95-d7b4d05d4787,reported,reported,"distance 3.2 m, from aftermath/r07_1340"
+3bed3803-dc10-5898-a8ed-c25fca9889b9,2026-10-10T14:00:00+00:00,created,b5d97c8a-165f-5615-acf6-b7bc89f1c8a7,6c975ca8-faf4-4ad6-bdfc-9ea237c48c55,,reported,from aftermath/r07_1340
+ab316381-e976-5eb6-afa5-95197f1738b4,2026-10-10T14:00:00+00:00,merged,b5d97c8a-165f-5615-acf6-b7bc89f1c8a7,44db5632-740c-4d75-9e65-e45cb3c8af21,reported,reported,"distance 0.2 m, from aftermath/r07_1340"
+8b2281ee-84d8-5fcf-9ea4-a177a9639863,2026-10-10T14:00:00+00:00,status_change,afa09dbe-32d8-5eaa-8b50-64e68643b787,,reported,pending_review,review band: confidence 0.90
+780a4229-1275-55a1-9990-152c6c19e25b,2026-10-10T14:00:00+00:00,status_change,d6eb040b-0ee1-57e8-8333-7aeb141b10b5,,reported,pending_review,review band: confidence 0.91
+0186ff03-e27f-5c83-927e-d38b159732e1,2026-10-10T14:00:00+00:00,status_change,b5d97c8a-165f-5615-acf6-b7bc89f1c8a7,,reported,pending_review,review band: confidence 0.86
+9c04cfcc-8ab0-5d8e-bec0-bbfa76506580,2026-10-10T15:00:00+00:00,created,6df45929-2f10-5bcd-ba7a-d6f9fa5b9ca4,5e83a7ed-d90a-46da-b4b8-71729cf294b9,,reported,from flightA_site1
+7705d90e-b1ae-5c74-b6e5-314fae1ca15e,2026-10-10T15:00:00+00:00,created,ff74c9d7-b00b-5d78-b76f-934c7eeef869,23c74b1a-e3eb-44d2-9fd4-1e573d26c99a,,reported,from flightA_site1
+0fd411d1-7480-5265-b1c8-cee096c4afe2,2026-10-10T15:00:00+00:00,created,7b67f2e0-3f86-54f5-8a65-fde45f0a13e2,a4e8bea3-19f1-4a0f-9310-ca61be744565,,reported,from flightA_site2
+d247deb3-c2ea-534d-aa94-f0eec817cfbf,2026-10-10T15:00:00+00:00,merged,7b67f2e0-3f86-54f5-8a65-fde45f0a13e2,d411f7f7-eb23-4d6e-9071-4cbc4d2f2acf,reported,reported,"distance 3.2 m, from flightA_site2"
+88f88704-eeef-506a-b80d-ad73b998ad48,2026-10-10T15:00:00+00:00,created,50f2a73e-5490-5115-ad01-571ac1cd5b6a,7d2b6714-df0a-4bce-8cea-b41daadc7108,,reported,from flightA_site2
+a9ff18a6-5b0a-5568-a64e-5a638ae20f97,2026-10-10T15:00:00+00:00,status_change,6df45929-2f10-5bcd-ba7a-d6f9fa5b9ca4,,reported,pending_review,review band: confidence 0.93
+503701af-d602-542b-8a6b-91c24230e63b,2026-10-10T15:00:00+00:00,status_change,7b67f2e0-3f86-54f5-8a65-fde45f0a13e2,,reported,pending_review,review band: confidence 0.94
+a3b172a3-391c-5475-b9a1-6b443deb710e,2026-10-10T15:00:00+00:00,status_change,50f2a73e-5490-5115-ad01-571ac1cd5b6a,,reported,pending_review,review band: confidence 0.56
+c3fc27a5-6655-5995-a90b-0ca36e609089,2026-10-10T15:00:00+00:00,created,97203ce7-0125-5d97-9e4e-c7ef666aefb2,ad224da0-92fd-4bd5-bdcb-71e58830ca5c,,reported,from aftermath/r08_1420
+a08758d6-f9ed-5825-ace1-c2934d780746,2026-10-10T15:00:00+00:00,status_change,97203ce7-0125-5d97-9e4e-c7ef666aefb2,,reported,pending_review,review band: confidence 0.88
+2686a8ab-31f4-5712-a95c-33fa231289ee,2026-10-10T16:00:00+00:00,created,a39b7dc7-b93e-5661-b660-6b0f5e6f22b9,0a099dfa-8eee-455b-bfc6-dd65b3c80ab0,,reported,from aftermath/r09_1500
+3da7d1c2-fd73-5c4a-8415-92dbfa599c9c,2026-10-10T16:00:00+00:00,created,03107d18-f586-52ac-9a96-3862ac165bea,4fe43fb0-597c-407c-8f06-f318ac39ec33,,reported,from aftermath/r10_1535
+ade0369d-1b4e-57d1-b71e-f2df63ee6cd8,2026-10-10T16:00:00+00:00,created,32d00a60-84ab-52f8-8444-1b47949fc234,02551d3b-fd9a-49c5-a6eb-cd1b5c7aab32,,reported,from aftermath/r10_1535
+5e5a7f92-ec11-5cff-96a1-c1fab045a685,2026-10-10T16:00:00+00:00,merged,32d00a60-84ab-52f8-8444-1b47949fc234,194e36e5-0feb-4e5d-9ec8-31fcfbde0d33,reported,reported,"distance 1.0 m, from aftermath/r10_1535"
+1eef87f0-2528-52cf-b75e-0ab1b1091d0f,2026-10-10T16:00:00+00:00,status_change,50f2a73e-5490-5115-ad01-571ac1cd5b6a,,pending_review,reported,held: confidence 0.50 < 0.5
+0b2d8dff-6d15-5b88-8a2e-d72d7cae5645,2026-10-10T16:00:00+00:00,status_change,a39b7dc7-b93e-5661-b660-6b0f5e6f22b9,,reported,pending_review,review band: confidence 0.86
+c749c1c0-400d-5a22-9b75-09e466c4594d,2026-10-10T16:00:00+00:00,status_change,03107d18-f586-52ac-9a96-3862ac165bea,,reported,pending_review,review band: confidence 0.83
+716147a1-f5f0-5f50-b945-31fef32bccf5,2026-10-10T16:00:00+00:00,status_change,32d00a60-84ab-52f8-8444-1b47949fc234,,reported,active,auto-publish: confidence 0.95 >= 0.95
+6fff89be-52c4-5bcf-8e76-44269ae83129,2026-10-10T17:00:00+00:00,created,c28a3c1b-6f5c-5df1-8cdc-dfee3b544b83,84003859-0861-4ffb-bff7-2b4afe395b42,,reported,from aftermath/r11_1610
+daa3f075-351c-594f-b0e1-346d8bde2f2d,2026-10-10T17:00:00+00:00,merged,c28a3c1b-6f5c-5df1-8cdc-dfee3b544b83,ec1c9675-babb-4474-947b-3da571c21243,reported,reported,"distance 1.8 m, from aftermath/r11_1610"
+437d6499-df18-5520-b220-49d1be8df550,2026-10-10T17:00:00+00:00,created,cd56266f-c51b-545a-9f41-34ea3ed9c46a,1afa2f13-87e5-41be-a0e0-2fbb098be477,,reported,from aftermath/r12_1645
+119f2e18-894e-523e-8f50-f2114feab32c,2026-10-10T17:00:00+00:00,status_change,c28a3c1b-6f5c-5df1-8cdc-dfee3b544b83,,reported,active,auto-publish: confidence 0.97 >= 0.95
+71eec7af-4bdc-56c9-8d24-5ccb23bd1e80,2026-10-10T17:00:00+00:00,status_change,cd56266f-c51b-545a-9f41-34ea3ed9c46a,,reported,pending_review,review band: confidence 0.90
+f16270c2-cb12-52c9-8b92-b667171b974b,2026-10-10T17:30:00+00:00,status_change,659efa2a-78fc-5836-9499-e4f915532ce8,,active,cleared,reviewer:clear (SIMULATED: crew reports road open)
+2f8ded5f-2354-59b5-b596-f9971a9c88d2,2026-10-10T17:30:00+00:00,status_change,89445626-faa8-56d0-a52b-fcce19253665,,pending_review,cleared,reviewer:clear (SIMULATED: crew reports road open)
+987b123a-277a-5b98-8059-2ebda0189c18,2026-10-10T17:30:00+00:00,status_change,854f60cd-da64-5949-8bcc-ca652a6625a0,,active,cleared,reviewer:clear (SIMULATED: crew reports road open)
+b923f38f-4b45-54f7-a90e-7201a45789a8,2026-10-10T18:00:00+00:00,created,fc725687-116e-557f-93ab-cda3fd6e21a8,156023d0-92ea-4d83-9085-2b2610594247,,reported,from aftermath/r13_1720
+9a36143d-eea2-549c-a689-dec078f537ef,2026-10-10T18:00:00+00:00,created,008c3414-62f9-544b-bd34-5863d264d54a,c7e3a2f4-c449-416d-884d-887a64309826,,reported,from aftermath/r14_1755
+511fd563-949e-52c2-95c2-f82eb2d5620a,2026-10-10T18:00:00+00:00,merged,008c3414-62f9-544b-bd34-5863d264d54a,72e6193a-4ccc-411d-8c48-677f77418af2,reported,reported,"distance 4.5 m, from aftermath/r14_1755"
+d5d5ed4f-b325-541c-826d-f8590a9c47ab,2026-10-10T18:00:00+00:00,status_change,fc725687-116e-557f-93ab-cda3fd6e21a8,,reported,pending_review,review band: confidence 0.76
+28d91e3d-b74e-5b2d-b81d-28e10fbb950f,2026-10-10T18:00:00+00:00,status_change,008c3414-62f9-544b-bd34-5863d264d54a,,reported,pending_review,review band: confidence 0.93
+efd52bdd-24bb-5698-af1f-f3389786bd15,2026-10-10T19:00:00+00:00,created,49bbdf5a-a06b-59c0-b643-9b71bc30a976,e537dafa-e0eb-49af-8acf-8d48d4457994,,reported,from aftermath/r15_1830
+7bee3799-79e5-5ac6-b33b-cb8a1f31784c,2026-10-10T19:00:00+00:00,status_change,49bbdf5a-a06b-59c0-b643-9b71bc30a976,,reported,pending_review,review band: confidence 0.87
+23838f5c-5668-5602-8f26-ecf4600edaf6,2026-10-10T20:00:00+00:00,created,9a625c21-a60f-5acc-8b53-46c3213b52fc,f9939610-6260-4736-9d36-37d198d99989,,reported,from aftermath/r17_1905
+06c15242-5a5e-52f6-8289-2e627f1dd28c,2026-10-10T20:00:00+00:00,created,90119cad-6983-5efb-ae96-1618e50fc3ad,d9364129-adcf-4f24-8a59-bcf4b01f866d,,reported,from aftermath/r18_1920
+319b64dd-9665-501c-9ca3-8e08239af381,2026-10-10T20:00:00+00:00,merged,90119cad-6983-5efb-ae96-1618e50fc3ad,5a66419d-b5e4-44fc-b5f7-5be936f6e3ea,reported,reported,"distance 2.9 m, from aftermath/r18_1920"
+33b110f0-4d14-58c5-b4bf-860afb9a1028,2026-10-10T20:00:00+00:00,created,3346ed6d-bbd9-5272-a1c8-0b8931ea50d0,45154320-4854-4fc5-903c-59ca506b97dd,,reported,from aftermath/r18_1920
+15c4de57-3972-5e0a-9227-b33783d15b0b,2026-10-10T20:00:00+00:00,created,b8d8bab2-fe6d-5a79-afca-0970ebff246b,15ec6235-a090-4f62-9800-9e52c01ea535,,reported,from aftermath/r19_1930
+4ea6b629-6b5c-5a6b-8ee7-b62e99304d13,2026-10-10T20:00:00+00:00,created,aa7c4e77-c7a6-5f36-b19f-5082b6af4c2b,242df5bb-90d9-44ee-8de9-98e7262ca1cc,,reported,from aftermath/r20_1935
+3c6adaf6-f337-5f03-95bc-12de3142befa,2026-10-10T20:00:00+00:00,status_change,6f22f216-9662-537c-96b6-30b169f1fd55,,pending_review,reported,held: confidence 0.47 < 0.5
+7efdf41d-8325-5c18-b361-f3893caf0212,2026-10-10T20:00:00+00:00,status_change,4a6479ed-6739-5e18-a36f-e12d600dd40e,,pending_review,reported,held: confidence 0.46 < 0.5
+9a0129ec-e446-539c-a764-10be07b7d62b,2026-10-10T20:00:00+00:00,status_change,60e6002d-1ad1-52e5-b16d-0ce06e4df464,,pending_review,reported,held: confidence 0.47 < 0.5
+9affdf32-9471-5512-bce6-7c6e7e4b390a,2026-10-10T20:00:00+00:00,status_change,47169f64-b4a1-5b21-bd86-c5d31744ebc1,,pending_review,reported,held: confidence 0.48 < 0.5
+5a39567e-7764-5bd2-9008-be1ec4d81c55,2026-10-10T20:00:00+00:00,status_change,c1fea054-40d3-505d-9401-8d53eadf2721,,pending_review,reported,held: confidence 0.50 < 0.5
+851c3f8a-f543-5ff1-b7fc-2daf89a28324,2026-10-10T20:00:00+00:00,status_change,9a625c21-a60f-5acc-8b53-46c3213b52fc,,reported,pending_review,review band: confidence 0.89
+43860b35-9a7d-56fa-8a59-0481368174f8,2026-10-10T20:00:00+00:00,status_change,90119cad-6983-5efb-ae96-1618e50fc3ad,,reported,pending_review,review band: confidence 0.86
+2b07d77d-9aea-5925-be64-cb4c83322c34,2026-10-10T20:00:00+00:00,status_change,b8d8bab2-fe6d-5a79-afca-0970ebff246b,,reported,pending_review,review band: confidence 0.64
+26f82479-6724-5f3a-b333-19cd01995794,2026-10-10T20:00:00+00:00,status_change,aa7c4e77-c7a6-5f36-b19f-5082b6af4c2b,,reported,pending_review,review band: confidence 0.57
+1cf94efa-6ee3-58af-a3ed-aa0022204bed,2026-10-10T21:00:00+00:00,merged,6df45929-2f10-5bcd-ba7a-d6f9fa5b9ca4,3167eab1-6362-426d-829e-a477a7248845,pending_review,pending_review,"distance 0.0 m, from flightB_site1"
+ea25b17d-c4b6-5253-abb6-e70470db25c8,2026-10-10T21:00:00+00:00,merged,ff74c9d7-b00b-5d78-b76f-934c7eeef869,45d177ad-2bd9-4a44-ba1e-11dc59580be1,reported,reported,"distance 0.0 m, from flightB_site1"
+872fc2ab-72ac-55a0-92d9-01a730ad698e,2026-10-10T21:00:00+00:00,status_change,6df45929-2f10-5bcd-ba7a-d6f9fa5b9ca4,,pending_review,active,auto-publish: confidence 0.99 >= 0.95
+13fcfec4-3dfe-5e97-8479-d3081da702ba,2026-10-10T21:00:00+00:00,status_change,ff74c9d7-b00b-5d78-b76f-934c7eeef869,,reported,pending_review,review band: confidence 0.70
+2ab730f5-b437-568d-851c-fbeb0279cbaa,2026-10-10T21:00:00+00:00,created,f5144996-feb4-5ac8-bf29-4bc1491fbd19,sim-8f063cd2,,reported,from simulated_scenario
+8b60a315-5f09-5eed-b129-127a88357ae2,2026-10-10T21:00:00+00:00,created,ebc3f61c-519b-55ec-9e0e-0dcf56d715ab,sim-85527357,,reported,from simulated_scenario
+c2234a2d-4377-57cb-8439-1cc81683f1d2,2026-10-10T21:00:00+00:00,created,924f8270-a24a-59a5-b321-033587280970,sim-1f132a81,,reported,from simulated_scenario
+da5d5ef7-1912-5036-9b5c-148968547c3f,2026-10-10T21:00:00+00:00,created,4fbf0131-b783-54a9-be43-f166e1aaaf8c,sim-b72f45b3,,reported,from simulated_scenario
+af358459-43a6-575b-a4c7-453bcceb1550,2026-10-10T21:00:00+00:00,created,5d157bd7-582e-5f05-a8b5-265a79040ac1,sim-e5a70329,,reported,from simulated_scenario
+49ed9281-5e7f-5a9a-b8cd-415fb6dd87cf,2026-10-10T21:00:00+00:00,created,98def2ac-2b5c-5c8d-b90f-076af34b93c6,sim-851d3d24,,reported,from simulated_scenario
+4b7e1c93-5c1a-5e37-b483-398903f86f8e,2026-10-10T21:00:00+00:00,created,0c73d5ec-77d4-59ea-b0d9-ca9a3b215a0d,sim-c8f814a1,,reported,from simulated_scenario
+56d886bd-46f5-5e2a-937d-3deb15f3aff5,2026-10-10T21:00:00+00:00,created,b819ec56-641c-5391-ac28-a6d3ce98667e,sim-83bc45fe,,reported,from simulated_scenario
+c945d53d-7da4-594e-89b2-f1b857e7ed63,2026-10-10T21:00:00+00:00,status_change,f5144996-feb4-5ac8-bf29-4bc1491fbd19,,reported,pending_review,review band: confidence 0.67
+c40a3064-86b1-5611-ba87-6cdbba4700d2,2026-10-10T21:00:00+00:00,status_change,ebc3f61c-519b-55ec-9e0e-0dcf56d715ab,,reported,pending_review,review band: confidence 0.72
+3f50cb11-4da2-59b7-9c6d-b9e7feb8d8a1,2026-10-10T21:00:00+00:00,status_change,924f8270-a24a-59a5-b321-033587280970,,reported,pending_review,review band: confidence 0.79
+4b34ff0c-4d0d-5ef6-be43-07e3da4bf651,2026-10-10T21:00:00+00:00,status_change,4fbf0131-b783-54a9-be43-f166e1aaaf8c,,reported,pending_review,review band: confidence 0.60
+d8a010bf-f3a0-50be-8ad9-9a5585c562e0,2026-10-10T21:00:00+00:00,status_change,5d157bd7-582e-5f05-a8b5-265a79040ac1,,reported,pending_review,review band: confidence 0.61
+6b996a72-f965-5b4e-812f-28fd6142287c,2026-10-10T21:00:00+00:00,status_change,b819ec56-641c-5391-ac28-a6d3ce98667e,,reported,pending_review,review band: confidence 0.54
+192ebb5c-828e-5eac-87da-f7f53697d7c0,2026-10-10T21:15:00+00:00,status_change,924f8270-a24a-59a5-b321-033587280970,,pending_review,active,reviewer:verify (SIMULATED scenario)
+f46228ce-a5f0-587e-b4c5-965b14c141ee,2026-10-10T21:15:00+00:00,status_change,98def2ac-2b5c-5c8d-b90f-076af34b93c6,,reported,active,reviewer:verify (SIMULATED scenario)
+3bc1f6b2-55eb-5566-b730-deebfc8eb5fb,2026-10-10T21:15:00+00:00,status_change,ebc3f61c-519b-55ec-9e0e-0dcf56d715ab,,pending_review,active,reviewer:verify (SIMULATED scenario)
+912c7474-70df-5ff5-8033-49b9976c0293,2026-10-10T21:15:00+00:00,status_change,f5144996-feb4-5ac8-bf29-4bc1491fbd19,,pending_review,active,reviewer:verify (SIMULATED scenario)
+394d6958-fe6c-5551-a709-3a9092a27dae,2026-10-10T21:15:00+00:00,status_change,4fbf0131-b783-54a9-be43-f166e1aaaf8c,,pending_review,active,reviewer:verify (SIMULATED scenario)
+3688a885-3389-58eb-b4b9-9be08162ce86,2026-10-10T21:15:00+00:00,status_change,0c73d5ec-77d4-59ea-b0d9-ca9a3b215a0d,,reported,active,reviewer:verify (SIMULATED scenario)
+c1645b49-7c97-59a1-b541-2d14e7b6c145,2026-10-10T21:15:00+00:00,status_change,5d157bd7-582e-5f05-a8b5-265a79040ac1,,pending_review,active,reviewer:verify (SIMULATED scenario)

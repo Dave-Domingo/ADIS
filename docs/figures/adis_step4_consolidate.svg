@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2563EB"/></marker>
+<style>
+text { font-family: "Segoe UI", Inter, Helvetica, Arial, sans-serif; fill: #1F2933; }
+.t { font-size: 24px; font-weight: 600; }
+.s { font-size: 17px; fill: #616E7C; }
+.lab { font-size: 16px; fill: #A3ACB9; letter-spacing: 2px; }
+.in { fill: #FFFFFF; stroke: #2563EB; stroke-width: 2.5; }
+.pr { fill: #FFFFFF; stroke: #C5D3F5; stroke-width: 2; }
+.out { fill: #EFF4FF; stroke: #2563EB; stroke-width: 2.5; }
+.ln { stroke: #2563EB; stroke-width: 3; fill: none; }
+</style></defs>
+<rect width="1920" height="1080" fill="#FFFFFF"/>
+<text x="80" y="96" style="font-size:22px;font-weight:700;fill:#2563EB">ADIS · STEP 4 OF 6</text>
+<text x="80" y="150" style="font-size:44px;font-weight:700">Consolidate</text>
+<text x="80" y="192" class="s" style="font-size:22px">Keep one current record per obstacle as reports keep arriving.</text>
+<rect x="1713" y="72" width="127" height="34" rx="17" fill="#F1F4F8"/><text x="1776" y="95" text-anchor="middle" style="font-size:16px;font-weight:600;fill:#8A94A3">Prioritize</text>
+<rect x="1610" y="72" width="96" height="34" rx="17" fill="#F1F4F8"/><text x="1657" y="95" text-anchor="middle" style="font-size:16px;font-weight:600;fill:#8A94A3">Deliver</text>
+<rect x="1464" y="72" width="138" height="34" rx="17" fill="#2563EB"/><text x="1533" y="95" text-anchor="middle" style="font-size:16px;font-weight:600;fill:#FFFFFF">Consolidate</text>
+<rect x="1298" y="72" width="158" height="34" rx="17" fill="#F1F4F8"/><text x="1377" y="95" text-anchor="middle" style="font-size:16px;font-weight:600;fill:#8A94A3">Measure &amp; map</text>
+<rect x="1204" y="72" width="85" height="34" rx="17" fill="#F1F4F8"/><text x="1247" y="95" text-anchor="middle" style="font-size:16px;font-weight:600;fill:#8A94A3">Detect</text>
+<rect x="1048" y="72" width="148" height="34" rx="17" fill="#F1F4F8"/><text x="1122" y="95" text-anchor="middle" style="font-size:16px;font-weight:600;fill:#8A94A3">Georeference</text>
+<text x="80" y="252" class="lab">INPUTS</text>
+<text x="660" y="252" class="lab">PROCESS</text>
+<text x="1400" y="252" class="lab">OUTPUTS</text>
+<rect class="in" x="80" y="402" width="460" height="110" rx="14"/>
+<text x="104" y="444" class="t">New reports + coverage</text>
+<text x="104" y="472" class="s">From step 3; the same format future voice, text and</text>
+<text x="104" y="496" class="s">sensor channels will use</text>
+<rect class="in" x="80" y="530" width="460" height="110" rx="14"/>
+<text x="104" y="572" class="t">Reviewer decisions</text>
+<text x="104" y="600" class="s">Verify, reject or correct the type, from the QGIS</text>
+<text x="104" y="624" class="s">review panel</text>
+<rect class="in" x="80" y="658" width="460" height="110" rx="14"/>
+<text x="104" y="700" class="t">Ledger</text>
+<text x="104" y="728" class="s">Every flight and decision recorded once; the same on</text>
+<text x="104" y="752" class="s">the laptop and in SAS</text>
+<rect class="pr" x="660" y="270" width="620" height="86" rx="14"/>
+<circle cx="690" cy="304" r="15" fill="#2563EB"/><text x="690" y="310" text-anchor="middle" style="font-size:16px;font-weight:700;fill:#FFFFFF">1</text>
+<text x="718" y="312" class="t">Replay the ledger</text>
+<text x="718" y="340" class="s">In time order, so every node reaches the same obstacle table</text>
+<rect class="pr" x="660" y="374" width="620" height="86" rx="14"/>
+<circle cx="690" cy="408" r="15" fill="#2563EB"/><text x="690" y="414" text-anchor="middle" style="font-size:16px;font-weight:700;fill:#FFFFFF">2</text>
+<text x="718" y="416" class="t">Apply reviewer decisions</text>
+<text x="718" y="444" class="s">Human decisions always come first</text>
+<rect class="pr" x="660" y="478" width="620" height="86" rx="14"/>
+<circle cx="690" cy="512" r="15" fill="#2563EB"/><text x="690" y="518" text-anchor="middle" style="font-size:16px;font-weight:700;fill:#FFFFFF">3</text>
+<text x="718" y="520" class="t">Match or create</text>
+<text x="718" y="548" class="s">Same type, within location error, still current → merge</text>
+<rect class="pr" x="660" y="582" width="620" height="86" rx="14"/>
+<circle cx="690" cy="616" r="15" fill="#2563EB"/><text x="690" y="622" text-anchor="middle" style="font-size:16px;font-weight:700;fill:#FFFFFF">4</text>
+<text x="718" y="624" class="t">Update confidence</text>
+<text x="718" y="652" class="s">Combined across sightings; fades as evidence ages</text>
+<rect class="pr" x="660" y="686" width="620" height="86" rx="14"/>
+<circle cx="690" cy="720" r="15" fill="#2563EB"/><text x="690" y="726" text-anchor="middle" style="font-size:16px;font-weight:700;fill:#FFFFFF">5</text>
+<text x="718" y="728" class="t">Set status</text>
+<text x="718" y="756" class="s">≥ 0.95 EOC map · 0.50–0.95 review queue · lower: held</text>
+<rect class="pr" x="660" y="790" width="620" height="110" rx="14"/>
+<circle cx="690" cy="824" r="15" fill="#2563EB"/><text x="690" y="830" text-anchor="middle" style="font-size:16px;font-weight:700;fill:#FFFFFF">6</text>
+<text x="718" y="832" class="t">Clear and expire</text>
+<text x="718" y="860" class="s">A clean later pass closes it; stale ones expire; safety-critical never</text>
+<text x="718" y="884" class="s">auto-closed</text>
+<rect class="out" x="1400" y="426" width="440" height="110" rx="14"/>
+<text x="1424" y="468" class="t">Obstacle table</text>
+<text x="1424" y="496" class="s">One record per obstacle, always current; identical</text>
+<text x="1424" y="520" class="s">offline and online</text>
+<rect class="out" x="1400" y="554" width="440" height="86" rx="14"/>
+<text x="1424" y="596" class="t">Review queue</text>
+<text x="1424" y="624" class="s">Uncertain obstacles for a human decision</text>
+<rect class="out" x="1400" y="658" width="440" height="86" rx="14"/>
+<text x="1424" y="700" class="t">Audit trail</text>
+<text x="1424" y="728" class="s">Every change, with its reason</text>
+<path class="ln" d="M540 457 H 600 V 579 H 652" marker-end="url(#a)"/>
+<path class="ln" d="M540 585 H 600 V 579 H 652" marker-end="url(#a)"/>
+<path class="ln" d="M540 713 H 600 V 579 H 652" marker-end="url(#a)"/>
+<path class="ln" d="M1280 579 H 1340 V 481 H 1392" marker-end="url(#a)"/>
+<path class="ln" d="M1280 579 H 1340 V 597 H 1392" marker-end="url(#a)"/>
+<path class="ln" d="M1280 579 H 1340 V 701 H 1392" marker-end="url(#a)"/>
+<line x1="80" y1="944" x2="1840" y2="944" stroke="#E4E7EB" stroke-width="2"/>
+<text x="80" y="986" class="s"><tspan style="font-weight:600;fill:#1F2933">Offline:</tspan> Field laptop: ADIS Python</text>
+<text x="80" y="1020" class="s"><tspan style="font-weight:600;fill:#1F2933">Connected:</tspan> ADIS process batch: SAS Cloud Analytic Services (gateway action set); obstacle tables in CAS; ledger synced through SAS Viya content</text>
+</svg>

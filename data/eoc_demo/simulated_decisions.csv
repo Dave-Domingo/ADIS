@@ -1,0 +1,8 @@
+obstacle_id,report_ids,lon,lat,decision,corrected_type,reviewer,decided_at,note
+,sim-1f132a81,,,verify,,eoc_ops,2026-10-10T21:15:00+00:00,SIMULATED scenario
+,sim-851d3d24,,,verify,,eoc_ops,2026-10-10T21:15:00+00:00,SIMULATED scenario
+,sim-85527357,,,verify,,eoc_ops,2026-10-10T21:15:00+00:00,SIMULATED scenario
+,sim-8f063cd2,,,verify,,eoc_ops,2026-10-10T21:15:00+00:00,SIMULATED scenario
+,sim-b72f45b3,,,verify,,eoc_ops,2026-10-10T21:15:00+00:00,SIMULATED scenario
+,sim-c8f814a1,,,verify,,eoc_ops,2026-10-10T21:15:00+00:00,SIMULATED scenario
+,sim-e5a70329,,,verify,,eoc_ops,2026-10-10T21:15:00+00:00,SIMULATED scenario

@@ -1,0 +1,56 @@
+{
+  "state": "finished",
+  "epochs": 1,
+  "steps": 3,
+  "gpu_hours": 0.03783499903149075,
+  "best": [
+    [
+      0.4992303841043607,
+      "epoch00_rb0.499"
+    ]
+  ],
+  "history": [
+    {
+      "epoch": 0,
+      "step": 3,
+      "train_loss": 0.5888961317638556,
+      "lr": 6e-06,
+      "rb_iou": 0.4992303841043607,
+      "rc_iou": 0.6518912952404763,
+      "veh_iou": 0.5887314014595166,
+      "miou": 0.5602599696382646,
+      "rb_precision": 0.584051281876075,
+      "rb_recall": 0.7746504675764292,
+      "rb_called_clear_pct": 5.500881833198838,
+      "blocked_images_flagged": 61,
+      "blocked_images": 63,
+      "negative_images_flagged": 12,
+      "negative_images": 50,
+      "blockages_found": 70,
+      "blockages_labelled": 83,
+      "pred_blobs_real": 93,
+      "pred_blobs": 293,
+      "images": 113,
+      "gpu_hours": 0.03783499903149075,
+      "epoch_minutes": 2.276439166069031,
+      "gpu_temp_c": 57.0,
+      "gpu_power_w": 159.04
+    }
+  ],
+  "model_parameters": 27355083,
+  "init_weights": "cv/runs/b2_cityscapes_rb3/best/epoch39_rb0.455",
+  "init_license": "NVIDIA Source Code License for SegFormer (non-commercial; D12)",
+  "parent_checkpoint_sha256": "6a24004a460535c0f299ce130b806bae155d4af0de0d4f95255d8cc045f9ffd9",
+  "training_data": "RescueNet train split, 3,595 images (Figshare, CC0)",
+  "crop_mix": {
+    "mix_blocked": 0.2,
+    "mix_vehicle": 0.2,
+    "mix_road": 0.2,
+    "mix_hardneg": 0.4
+  },
+  "validation_data": "RescueNet val split; per-epoch selection on selection_valfast_113.csv",
+  "code_sha256": "8d7adacd061d02c05556ef664421fcf04d87a4a1018edfff06846945012c0cf6",
+  "config_sha256": "729d80c12596b15fa02ef9136bec6b0efa72d277dda2ffddfd2577881947c1d3",
+  "torch": "2.14.1+cu130",
+  "gpu": "NVIDIA GeForce RTX 5070 Ti"
+}

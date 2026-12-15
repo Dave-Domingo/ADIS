@@ -1,0 +1,80 @@
+onnxruntime 1.31.0 running on CUDAExecutionProvider
+[1/60] 10794 (blocked): blocked label 4.22% pred 2.52%  IoU 0.285  blobs found 1/2, real 1/1  (2.3 s)
+[2/60] 10801 (blocked): blocked label 8.27% pred 3.46%  IoU 0.383  blobs found 1/1, real 2/2  (1.8 s)
+[3/60] 10807 (blocked): blocked label 22.39% pred 23.03%  IoU 0.746  blobs found 2/2, real 1/3  (1.8 s)
+[4/60] 10923 (blocked): blocked label 5.47% pred 4.44%  IoU 0.287  blobs found 1/1, real 1/2  (1.7 s)
+[5/60] 10957 (blocked): blocked label 13.12% pred 14.24%  IoU 0.837  blobs found 1/1, real 1/1  (1.7 s)
+[6/60] 11024 (blocked): blocked label 17.57% pred 13.99%  IoU 0.681  blobs found 2/3, real 2/3  (1.8 s)
+[7/60] 11050 (blocked): blocked label 12.03% pred 0.0%  IoU 0.0  blobs found 0/1, real 0/0  (1.8 s)
+[8/60] 11112 (blocked): blocked label 15.66% pred 12.39%  IoU 0.664  blobs found 1/1, real 2/2  (1.7 s)
+[9/60] 11117 (blocked): blocked label 9.02% pred 0.2%  IoU 0.003  blobs found 0/1, real 0/1  (1.7 s)
+[10/60] 11272 (blocked): blocked label 3.12% pred 2.32%  IoU 0.695  blobs found 1/1, real 1/1  (1.7 s)
+[11/60] 11358 (blocked): blocked label 32.53% pred 1.83%  IoU 0.054  blobs found 0/1, real 1/1  (1.7 s)
+[12/60] 11979 (blocked): blocked label 19.03% pred 14.47%  IoU 0.695  blobs found 1/1, real 2/2  (1.8 s)
+[13/60] 12131 (blocked): blocked label 11.15% pred 10.78%  IoU 0.857  blobs found 1/1, real 1/1  (1.8 s)
+[14/60] 12169 (blocked): blocked label 9.75% pred 8.03%  IoU 0.738  blobs found 1/1, real 1/1  (1.7 s)
+[15/60] 12198 (blocked): blocked label 17.13% pred 7.65%  IoU 0.411  blobs found 1/1, real 2/2  (1.7 s)
+[16/60] 12272 (blocked): blocked label 3.59% pred 3.39%  IoU 0.852  blobs found 1/1, real 1/1  (1.8 s)
+[17/60] 12280 (blocked): blocked label 9.48% pred 10.28%  IoU 0.894  blobs found 2/2, real 1/1  (1.7 s)
+[18/60] 12461 (blocked): blocked label 10.52% pred 10.51%  IoU 0.916  blobs found 2/2, real 2/3  (1.8 s)
+[19/60] 12495 (blocked): blocked label 7.48% pred 6.08%  IoU 0.671  blobs found 1/1, real 2/2  (1.7 s)
+[20/60] 12598 (blocked): blocked label 6.56% pred 5.97%  IoU 0.561  blobs found 1/1, real 3/5  (1.8 s)
+[21/60] 12821 (blocked): blocked label 10.85% pred 7.5%  IoU 0.689  blobs found 1/1, real 1/1  (1.7 s)
+[22/60] 12981 (blocked): blocked label 4.37% pred 9.57%  IoU 0.005  blobs found 0/1, real 1/4  (1.7 s)
+[23/60] 13529 (blocked): blocked label 5.73% pred 4.44%  IoU 0.701  blobs found 1/2, real 2/2  (1.7 s)
+[24/60] 13770 (blocked): blocked label 1.11% pred 3.32%  IoU 0.173  blobs found 1/1, real 0/1  (1.7 s)
+[25/60] 13795 (blocked): blocked label 5.98% pred 4.18%  IoU 0.697  blobs found 1/1, real 1/1  (1.7 s)
+[26/60] 14317 (blocked): blocked label 1.02% pred 0.0%  IoU 0.0  blobs found 0/1, real 0/0  (1.8 s)
+[27/60] 15060 (blocked): blocked label 3.02% pred 0.0%  IoU 0.0  blobs found 0/1, real 0/0  (1.7 s)
+[28/60] 15121 (blocked): blocked label 27.46% pred 32.39%  IoU 0.658  blobs found 1/1, real 2/2  (1.8 s)
+[29/60] 15885 (blocked): blocked label 1.45% pred 3.85%  IoU 0.236  blobs found 1/1, real 1/2  (1.7 s)
+[30/60] 16005 (blocked): blocked label 8.82% pred 9.41%  IoU 0.612  blobs found 3/3, real 2/2  (1.7 s)
+[31/60] 16313 (blocked): blocked label 2.39% pred 0.06%  IoU 0.023  blobs found 0/1, real 1/1  (1.7 s)
+[32/60] 10849 (control): blocked label 0.0% pred 0.0%  IoU   blobs found 0/0, real 0/0  (1.7 s)
+[33/60] 11990 (control): blocked label 0.0% pred 0.0%  IoU   blobs found 0/0, real 0/0  (1.7 s)
+[34/60] 12382 (control): blocked label 0.0% pred 16.42%  IoU 0.0  blobs found 0/0, real 0/1  (1.7 s)
+[35/60] 12438 (control): blocked label 0.0% pred 0.0%  IoU   blobs found 0/0, real 0/0  (1.7 s)
+[36/60] 12952 (control): blocked label 0.0% pred 0.56%  IoU 0.0  blobs found 0/0, real 0/1  (1.7 s)
+[37/60] 13076 (control): blocked label 0.0% pred 0.0%  IoU   blobs found 0/0, real 0/0  (1.7 s)
+[38/60] 14393 (control): blocked label 0.0% pred 0.0%  IoU   blobs found 0/0, real 0/0  (1.8 s)
+[39/60] 15067 (control): blocked label 0.0% pred 0.0%  IoU   blobs found 0/0, real 0/0  (1.8 s)
+[40/60] 15639 (control): blocked label 0.0% pred 0.0%  IoU   blobs found 0/0, real 0/0  (1.8 s)
+[41/60] 16088 (control): blocked label 0.0% pred 0.0%  IoU   blobs found 0/0, real 0/0  (1.8 s)
+[42/60] 11548 (hard_negative): blocked label 0.0% pred 0.0%  IoU   blobs found 0/0, real 0/0  (1.8 s)
+[43/60] 11628 (hard_negative): blocked label 0.0% pred 0.0%  IoU   blobs found 0/0, real 0/0  (1.8 s)
+[44/60] 11959 (hard_negative): blocked label 0.0% pred 0.12%  IoU 0.0  blobs found 0/0, real 0/2  (1.8 s)
+[45/60] 11961 (hard_negative): blocked label 0.0% pred 0.0%  IoU   blobs found 0/0, real 0/0  (1.8 s)
+[46/60] 12468 (hard_negative): blocked label 0.0% pred 0.0%  IoU   blobs found 0/0, real 0/0  (1.8 s)
+[47/60] 12814 (hard_negative): blocked label 0.0% pred 0.0%  IoU   blobs found 0/0, real 0/0  (1.8 s)
+[48/60] 12842 (hard_negative): blocked label 0.0% pred 7.31%  IoU 0.0  blobs found 0/0, real 0/1  (1.8 s)
+[49/60] 13342 (hard_negative): blocked label 0.0% pred 4.16%  IoU 0.0  blobs found 0/0, real 0/1  (1.8 s)
+[50/60] 14394 (hard_negative): blocked label 0.0% pred 0.0%  IoU   blobs found 0/0, real 0/0  (1.8 s)
+[51/60] 14898 (hard_negative): blocked label 0.0% pred 0.0%  IoU   blobs found 0/0, real 0/0  (1.8 s)
+[52/60] 11388 (mixed): blocked label 10.59% pred 0.0%  IoU 0.0  blobs found 0/1, real 0/0  (1.8 s)
+[53/60] 11401 (mixed): blocked label 22.28% pred 3.25%  IoU 0.0  blobs found 0/1, real 0/3  (1.8 s)
+[54/60] 12185 (mixed): blocked label 8.68% pred 8.06%  IoU 0.806  blobs found 1/1, real 1/1  (1.8 s)
+[55/60] 12306 (mixed): blocked label 10.97% pred 4.25%  IoU 0.0  blobs found 0/1, real 0/1  (1.8 s)
+[56/60] 13021 (mixed): blocked label 9.43% pred 9.94%  IoU 0.688  blobs found 1/1, real 1/1  (1.8 s)
+[57/60] 13050 (mixed): blocked label 5.52% pred 0.0%  IoU 0.0  blobs found 0/1, real 0/0  (1.8 s)
+[58/60] 13654 (mixed): blocked label 6.91% pred 11.16%  IoU 0.218  blobs found 3/4, real 3/6  (1.8 s)
+[59/60] 14786 (mixed): blocked label 12.13% pred 4.4%  IoU 0.338  blobs found 1/2, real 2/2  (1.8 s)
+[60/60] 15119 (mixed): blocked label 24.86% pred 31.84%  IoU 0.711  blobs found 1/1, real 1/3  (2.0 s)
+
+=== Pixel metrics (all images) ===
+  Background                   IoU 0.814  precision 0.907  recall 0.888
+  Water                        IoU 0.801  precision 0.903  recall 0.877
+  Building_No_Damage           IoU 0.576  precision 0.751  recall 0.712
+  Building_Minor_Damage        IoU 0.519  precision 0.617  recall 0.764
+  Building_Major_Damage        IoU 0.628  precision 0.723  recall 0.827
+  Building_Total_Destruction   IoU 0.658  precision 0.739  recall 0.857
+  Vehicle                      IoU 0.683  precision 0.757  recall 0.874
+  Road-Clear                   IoU 0.647  precision 0.809  recall 0.764
+  Road-Blocked                 IoU 0.448  precision 0.701  recall 0.553
+  Tree                         IoU 0.499  precision 0.578  recall 0.785
+  Pool                         IoU 0.884  precision 0.952  recall 0.925
+  mean IoU (classes present): 0.651
+
+Blocked road labelled pixels predicted as CLEAR road: 12.5%
+Clear road labelled pixels predicted as BLOCKED road: 8.5%
+Blockage blobs found: 37/53   predicted blobs that are real: 46/74
+Images with blockage flagged: 33/40   no-blockage images falsely flagged: 4/20  [control: 2/10]  [hard_negative: 2/10]

@@ -1,0 +1,17 @@
+{
+  "sec_per_step": 0.7487939039866129,
+  "peak_vram_gb": 11.363201536,
+  "val_fast_min": 2.6699300408363342,
+  "epoch_min_incl_val": 8.285884320735931,
+  "epochs_in_budget": 40,
+  "val_fast": {
+    "rb_iou": 0.1624477339562358,
+    "rc_iou": 0.37683176379673894,
+    "veh_iou": 0.0,
+    "miou": 0.1957968390229678,
+    "rb_precision": 0.17898690898097788,
+    "rb_recall": 0.6374195961745632,
+    "rb_called_clear_pct": 3.3021544118063075,
+    "images": 163
+  }
+}

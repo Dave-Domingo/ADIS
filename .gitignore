@@ -1,0 +1,24 @@
+# Datasets: download RescueNet with cv/fetch_rescuenet.sh
+data/downloads/
+data/rescuenet_*/**/*.jpg
+data/rescuenet_*/**/*.png
+
+# Model weights: the trained model is a GitHub Release download (see MODEL_LICENSE.md)
+*.onnx
+*.safetensors
+*.pt
+release/
+
+# Run outputs, environments and local tools
+cv/runs/**/best/
+cv/benchmarks/**/*.jpg
+odm/datasets/
+cache/
+**/osm_cache/
+.venv/
+cv/.venv/
+__pycache__/
+*.pyc
+tools/
+.mcp.json
+.env

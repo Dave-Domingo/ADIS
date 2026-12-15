@@ -1,0 +1,2 @@
+epoch,step,train_loss,lr,rb_iou,rc_iou,veh_iou,miou,rb_precision,rb_recall,rb_called_clear_pct,blocked_images_flagged,blocked_images,negative_images_flagged,negative_images,blockages_found,blockages_labelled,pred_blobs_real,pred_blobs,images,gpu_hours,epoch_minutes,gpu_temp_c,gpu_power_w
+0,2,2.4585594534873962,6e-05,0.06885681253051482,0.05932931070949307,0.0009421363877457348,0.045682195895370994,0.07745954181877633,0.382712727001457,6.46449140127502,63,63,100,100,54,83,639,11766,163,0.06114118271403843,3.6748546679814655,62.0,152.57

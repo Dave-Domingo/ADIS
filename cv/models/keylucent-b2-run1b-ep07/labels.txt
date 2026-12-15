@@ -1,0 +1,11 @@
+Background
+Water
+Building_No_Damage
+Building_Minor_Damage
+Building_Major_Damage
+Building_Total_Destruction
+Vehicle
+Road-Clear
+Road-Blocked
+Tree
+Pool

@@ -1,0 +1,4 @@
+2026-10-14 12:43:28 START mode=train init=nvidia/segformer-b2-finetuned-cityscapes-1024-1024 steps/epoch=2
+2026-10-14 12:47:08 EPOCH 0 done: train loss 2.4586 | val-fast RB IoU 0.069 (P 0.077 R 0.383) RC 0.059 Veh 0.001 mIoU 0.046 | blockages found 54/83, blobs real 639/11766, no-blockage imgs flagged 100/100 | 3.7 min | GPU 0.06 h
+2026-10-14 12:47:09 checkpoint saved (epoch end) epoch 1 sample 0 step 2
+2026-10-14 12:47:09 FINISHED: best checkpoints [(np.float64(0.06885681253051482), 'epoch00_rb0.069')]

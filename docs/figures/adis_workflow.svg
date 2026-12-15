@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#2563EB"/>
+    </marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#A3ACB9"/>
+    </marker>
+    <style>
+      text { font-family: "Segoe UI", Inter, Helvetica, Arial, sans-serif; fill: #1F2933; }
+      .t { font-size: 26px; font-weight: 600; }
+      .s { font-size: 17px; fill: #616E7C; }
+      .m { font-size: 20px; font-weight: 600; fill: #8A94A3; }
+      .ms { font-size: 15px; fill: #A3ACB9; }
+      .box { fill: #FFFFFF; stroke: #2563EB; stroke-width: 2.5; }
+      .hub { fill: #EFF4FF; stroke: #2563EB; stroke-width: 2.5; }
+      .fut { fill: #F7F8FA; stroke: #C5CCD6; stroke-width: 2; stroke-dasharray: 7 6; }
+      .ln { stroke: #2563EB; stroke-width: 3; fill: none; }
+      .lg { stroke: #A3ACB9; stroke-width: 2.5; fill: none; stroke-dasharray: 8 7; }
+    </style>
+  </defs>
+
+  <rect width="1920" height="1080" fill="#FFFFFF"/>
+
+  <!-- title -->
+  <text x="80" y="104" style="font-size:44px;font-weight:700">ADIS</text>
+  <text x="200" y="104" style="font-size:30px;fill:#616E7C">AI Disaster Intelligence System</text>
+  <text x="80" y="148" class="s" style="font-size:21px">From field reports to a self-maintaining map of blocked roads, and which one to clear first</text>
+
+  <!-- section labels -->
+  <text x="80" y="208" class="ms" style="font-size:16px;letter-spacing:2px">CAPTURE &amp; DETECT</text>
+  <text x="80" y="694" class="ms" style="font-size:16px;letter-spacing:2px">DECIDE &amp; DELIVER</text>
+
+  <!-- ===== row 1: drone lane ===== -->
+  <rect class="box" x="80" y="230" width="300" height="140" rx="16"/>
+  <text x="104" y="270" class="t">Drone imagery</text>
+  <text x="104" y="302" class="s">dropped in one inbox folder</text>
+  <text x="104" y="328" class="s">single photo · fast lane</text>
+  <text x="104" y="354" class="s">photo set · survey lane</text>
+
+  <line class="ln" x1="380" y1="300" x2="466" y2="300" marker-end="url(#a)"/>
+  <rect class="box" x="470" y="255" width="300" height="90" rx="16"/>
+  <text x="494" y="293" class="t">Georeference</text>
+  <text x="494" y="324" class="s">position + ground scale</text>
+
+  <line class="ln" x1="770" y1="300" x2="856" y2="300" marker-end="url(#a)"/>
+  <rect class="box" x="860" y="255" width="300" height="90" rx="16"/>
+  <text x="884" y="293" class="t">Detect</text>
+  <text x="884" y="324" class="s">AI segmentation model</text>
+
+  <line class="ln" x1="1160" y1="300" x2="1246" y2="300" marker-end="url(#a)"/>
+  <rect class="box" x="1250" y="255" width="300" height="90" rx="16"/>
+  <text x="1274" y="293" class="t">Measure &amp; map</text>
+  <text x="1274" y="324" class="s">obstacle shape, size, location</text>
+
+  <line class="ln" x1="1550" y1="300" x2="1636" y2="300" marker-end="url(#a)"/>
+
+  <!-- reports hub -->
+  <rect class="hub" x="1640" y="230" width="200" height="420" rx="16"/>
+  <text x="1740" y="420" class="t" text-anchor="middle">Reports</text>
+  <text x="1740" y="452" class="s" text-anchor="middle">one shared</text>
+  <text x="1740" y="476" class="s" text-anchor="middle">format</text>
+
+  <!-- ===== future inputs ===== -->
+  <text x="80" y="420" class="ms" style="letter-spacing:1px">FUTURE INPUT CHANNELS · NOT IN THIS PROTOTYPE · LIVE FEEDS VIA SAS EVENT STREAM PROCESSING</text>
+  <rect class="fut" x="80" y="438" width="300" height="56" rx="12"/>
+  <text x="104" y="473" class="m">Voice calls · AI transcription</text>
+  <rect class="fut" x="80" y="514" width="300" height="56" rx="12"/>
+  <text x="104" y="549" class="m">Tip lines &amp; text reports</text>
+  <rect class="fut" x="80" y="590" width="300" height="56" rx="12"/>
+  <text x="104" y="625" class="m">Other sensors &amp; data feeds</text>
+
+  <line class="lg" x1="380" y1="466" x2="1636" y2="466" marker-end="url(#g)"/>
+  <line class="lg" x1="380" y1="542" x2="1636" y2="542" marker-end="url(#g)"/>
+  <line class="lg" x1="380" y1="618" x2="1636" y2="618" marker-end="url(#g)"/>
+  <text x="1010" y="452" class="ms" text-anchor="middle">transcribe · extract · geocode</text>
+
+  <!-- ===== connector to row 2 ===== -->
+  <path class="ln" d="M1740 650 V 700 Q 1740 712 1728 712 H 222 Q 210 712 210 724 V 756" marker-end="url(#a)"/>
+
+  <!-- ===== row 2: ledger -> consolidate -> obstacle table -> outputs ===== -->
+  <rect class="hub" x="80" y="760" width="260" height="120" rx="16"/>
+  <text x="104" y="802" class="t">Ledger</text>
+  <text x="104" y="836" class="s">every flight + decision</text>
+  <text x="104" y="862" class="s">in sync: laptop ⇄ SAS</text>
+
+  <line class="ln" x1="340" y1="820" x2="396" y2="820" marker-end="url(#a)"/>
+  <rect class="box" x="400" y="760" width="260" height="120" rx="16"/>
+  <text x="424" y="802" class="t">Consolidate</text>
+  <text x="424" y="836" class="s">match · confirm · expire</text>
+  <text x="424" y="862" class="s">same answer on every node</text>
+
+  <line class="ln" x1="660" y1="820" x2="716" y2="820" marker-end="url(#a)"/>
+  <rect class="box" x="720" y="760" width="260" height="120" rx="16"/>
+  <text x="744" y="802" class="t">Obstacle table</text>
+  <text x="744" y="836" class="s">CSV · one record per</text>
+  <text x="744" y="862" class="s">obstacle, always current</text>
+
+  <!-- outputs: map and review queue read the table directly; prioritization runs alongside -->
+  <path class="ln" d="M980 820 H 1010 V 766 H 1036" marker-end="url(#a)"/>
+  <path class="ln" d="M1010 820 V 834 H 1036" marker-end="url(#a)"/>
+  <path class="ln" d="M1010 820 V 902 H 1036" marker-end="url(#a)"/>
+  <rect class="hub" x="1040" y="742" width="340" height="48" rx="12"/>
+  <text x="1062" y="774" style="font-size:21px;font-weight:600">EOC map · any GIS</text>
+  <rect class="box" x="1040" y="810" width="340" height="48" rx="12"/>
+  <text x="1062" y="842" style="font-size:21px;font-weight:600">Prioritize</text>
+  <text x="1180" y="842" class="s">network optimization</text>
+  <rect class="hub" x="1040" y="878" width="340" height="48" rx="12"/>
+  <text x="1062" y="910" style="font-size:21px;font-weight:600">Review queue</text>
+  <text x="1210" y="910" class="s">QGIS review panel</text>
+  <line class="ln" x1="1380" y1="834" x2="1436" y2="834" marker-end="url(#a)"/>
+  <rect class="hub" x="1440" y="810" width="340" height="48" rx="12"/>
+  <text x="1462" y="842" style="font-size:21px;font-weight:600">Clearing priority list</text>
+  <path d="M1610 810 V 778 Q 1610 766 1598 766 H 1384" stroke="#7FA3F0" stroke-width="2" fill="none" marker-end="url(#a)"/>
+  <path d="M1610 858 V 890 Q 1610 902 1598 902 H 1384" stroke="#7FA3F0" stroke-width="2" fill="none" marker-end="url(#a)"/>
+  <text x="1624" y="784" class="ms">priority scores added</text>
+  <text x="1624" y="900" class="ms">to map &amp; review order</text>
+
+  <!-- human loop: reviewer decisions are recorded in the ledger and applied on the next run -->
+  <path class="ln" d="M1210 926 V 938 Q 1210 950 1198 950 H 222 Q 210 950 210 938 V 884" marker-end="url(#a)"/>
+  <text x="700" y="940" class="ms" text-anchor="middle">reviewer decisions: verify · reject · correct</text>
+
+  <!-- footer -->
+  <line x1="80" y1="972" x2="1840" y2="972" stroke="#E4E7EB" stroke-width="2"/>
+  <line class="ln" x1="80" y1="1014" x2="130" y2="1014"/>
+  <text x="144" y="1020" class="s">in this prototype</text>
+  <line class="lg" x1="330" y1="1014" x2="380" y2="1014"/>
+  <text x="394" y="1020" class="s">future channels, same report format</text>
+  <text x="1840" y="1004" class="s" text-anchor="end"><tspan style="font-weight:600;fill:#1F2933">Offline:</tspan> field laptop runs every step: OpenDroneMap · ONNX Runtime · ADIS Python · networkx · QGIS</text>
+  <text x="1840" y="1036" class="s" text-anchor="end"><tspan style="font-weight:600;fill:#1F2933">Connected:</tspan> SAS Model Manager · SAS Cloud Analytic Services · SAS Optimization · SAS Visual Analytics</text>
+</svg>

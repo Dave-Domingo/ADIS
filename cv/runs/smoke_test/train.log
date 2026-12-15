@@ -1,0 +1,9 @@
+2026-10-14 11:54:55 START mode=smoke init=nvidia/segformer-b2-finetuned-cityscapes-1024-1024 steps/epoch=450
+2026-10-14 11:55:30 smoke step 0 loss 2.4904
+2026-10-14 11:55:44 smoke step 25 loss 0.5523
+2026-10-14 11:55:54 smoke step 50 loss 0.3481
+2026-10-14 11:56:05 smoke step 75 loss 0.1206
+2026-10-14 11:56:15 smoke step 100 loss 0.0745
+2026-10-14 11:56:24 smoke step 125 loss 0.1500
+2026-10-14 11:56:34 smoke step 149 loss 0.1068
+2026-10-14 11:56:34 SMOKE loss first-10 avg 1.8507 -> last-10 avg 0.0722 (PASS)

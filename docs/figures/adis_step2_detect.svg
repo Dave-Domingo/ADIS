@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2563EB"/></marker>
+<style>
+text { font-family: "Segoe UI", Inter, Helvetica, Arial, sans-serif; fill: #1F2933; }
+.t { font-size: 24px; font-weight: 600; }
+.s { font-size: 17px; fill: #616E7C; }
+.lab { font-size: 16px; fill: #A3ACB9; letter-spacing: 2px; }
+.in { fill: #FFFFFF; stroke: #2563EB; stroke-width: 2.5; }
+.pr { fill: #FFFFFF; stroke: #C5D3F5; stroke-width: 2; }
+.out { fill: #EFF4FF; stroke: #2563EB; stroke-width: 2.5; }
+.ln { stroke: #2563EB; stroke-width: 3; fill: none; }
+</style></defs>
+<rect width="1920" height="1080" fill="#FFFFFF"/>
+<text x="80" y="96" style="font-size:22px;font-weight:700;fill:#2563EB">ADIS · STEP 2 OF 6</text>
+<text x="80" y="150" style="font-size:44px;font-weight:700">Detect</text>
+<text x="80" y="192" class="s" style="font-size:22px">Label every pixel: blocked road, clear road, vehicle, and eight other classes.</text>
+<rect x="1713" y="72" width="127" height="34" rx="17" fill="#F1F4F8"/><text x="1776" y="95" text-anchor="middle" style="font-size:16px;font-weight:600;fill:#8A94A3">Prioritize</text>
+<rect x="1610" y="72" width="96" height="34" rx="17" fill="#F1F4F8"/><text x="1657" y="95" text-anchor="middle" style="font-size:16px;font-weight:600;fill:#8A94A3">Deliver</text>
+<rect x="1464" y="72" width="138" height="34" rx="17" fill="#F1F4F8"/><text x="1533" y="95" text-anchor="middle" style="font-size:16px;font-weight:600;fill:#8A94A3">Consolidate</text>
+<rect x="1298" y="72" width="158" height="34" rx="17" fill="#F1F4F8"/><text x="1377" y="95" text-anchor="middle" style="font-size:16px;font-weight:600;fill:#8A94A3">Measure &amp; map</text>
+<rect x="1204" y="72" width="85" height="34" rx="17" fill="#2563EB"/><text x="1247" y="95" text-anchor="middle" style="font-size:16px;font-weight:600;fill:#FFFFFF">Detect</text>
+<rect x="1048" y="72" width="148" height="34" rx="17" fill="#F1F4F8"/><text x="1122" y="95" text-anchor="middle" style="font-size:16px;font-weight:600;fill:#8A94A3">Georeference</text>
+<text x="80" y="252" class="lab">INPUTS</text>
+<text x="660" y="252" class="lab">PROCESS</text>
+<text x="1400" y="252" class="lab">OUTPUTS</text>
+<rect class="in" x="80" y="478" width="460" height="86" rx="14"/>
+<text x="104" y="520" class="t">Georeferenced image</text>
+<text x="104" y="548" class="s">GeoTIFF from step 1</text>
+<rect class="in" x="80" y="582" width="460" height="110" rx="14"/>
+<text x="104" y="624" class="t">Champion model</text>
+<text x="104" y="652" class="s">SegFormer-B2 ONNX, 55 MB: from SAS Model Manager</text>
+<text x="104" y="676" class="s">(connected) or a local copy (offline)</text>
+<rect class="pr" x="660" y="386" width="620" height="86" rx="14"/>
+<circle cx="690" cy="420" r="15" fill="#2563EB"/><text x="690" y="426" text-anchor="middle" style="font-size:16px;font-weight:700;fill:#FFFFFF">1</text>
+<text x="718" y="428" class="t">Tile</text>
+<text x="718" y="456" class="s">1024 px tiles with 256 px overlap, so nothing is cut at an edge</text>
+<rect class="pr" x="660" y="490" width="620" height="86" rx="14"/>
+<circle cx="690" cy="524" r="15" fill="#2563EB"/><text x="690" y="530" text-anchor="middle" style="font-size:16px;font-weight:700;fill:#FFFFFF">2</text>
+<text x="718" y="532" class="t">Score each tile</text>
+<text x="718" y="560" class="s">11 classes per pixel, trained on post-hurricane drone imagery</text>
+<rect class="pr" x="660" y="594" width="620" height="86" rx="14"/>
+<circle cx="690" cy="628" r="15" fill="#2563EB"/><text x="690" y="634" text-anchor="middle" style="font-size:16px;font-weight:700;fill:#FFFFFF">3</text>
+<text x="718" y="636" class="t">Lean toward safety</text>
+<text x="718" y="664" class="s">Threshold tuned so fewer blocked roads are called clear</text>
+<rect class="pr" x="660" y="698" width="620" height="86" rx="14"/>
+<circle cx="690" cy="732" r="15" fill="#2563EB"/><text x="690" y="738" text-anchor="middle" style="font-size:16px;font-weight:700;fill:#FFFFFF">4</text>
+<text x="718" y="740" class="t">Stitch</text>
+<text x="718" y="768" class="s">Tiles merged back onto the map grid</text>
+<rect class="out" x="1400" y="490" width="440" height="86" rx="14"/>
+<text x="1424" y="532" class="t">Class map</text>
+<text x="1424" y="560" class="s">One class per pixel, georeferenced</text>
+<rect class="out" x="1400" y="594" width="440" height="86" rx="14"/>
+<text x="1424" y="636" class="t">Confidence map</text>
+<text x="1424" y="664" class="s">How sure the model is, per pixel</text>
+<path class="ln" d="M540 521 H 600 V 585 H 652" marker-end="url(#a)"/>
+<path class="ln" d="M540 637 H 600 V 585 H 652" marker-end="url(#a)"/>
+<path class="ln" d="M1280 585 H 1340 V 533 H 1392" marker-end="url(#a)"/>
+<path class="ln" d="M1280 585 H 1340 V 637 H 1392" marker-end="url(#a)"/>
+<line x1="80" y1="944" x2="1840" y2="944" stroke="#E4E7EB" stroke-width="2"/>
+<text x="80" y="986" class="s"><tspan style="font-weight:600;fill:#1F2933">Offline:</tspan> Field laptop: ONNX Runtime (GPU or CPU)</text>
+<text x="80" y="1020" class="s"><tspan style="font-weight:600;fill:#1F2933">Connected:</tspan> ADIS process batch on SAS Cloud Analytic Services, model from SAS Model Manager · way ahead: live scoring in SAS Event Stream Processing</text>
+</svg>

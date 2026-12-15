@@ -1,0 +1,34 @@
+[1/16] 15119 (mixed): blocked label 24.86% pred 31.84%  IoU 0.711  blobs found 1/1, real 1/3  (38.2 s)
+[2/16] 11401 (mixed): blocked label 22.28% pred 3.25%  IoU 0.0  blobs found 0/1, real 0/3  (37.5 s)
+[3/16] 14786 (mixed): blocked label 12.13% pred 4.4%  IoU 0.338  blobs found 1/2, real 2/2  (37.5 s)
+[4/16] 12306 (mixed): blocked label 10.97% pred 4.25%  IoU 0.0  blobs found 0/1, real 0/1  (37.5 s)
+[5/16] 11358 (blocked): blocked label 32.53% pred 1.83%  IoU 0.054  blobs found 0/1, real 1/1  (37.4 s)
+[6/16] 12198 (blocked): blocked label 17.13% pred 7.65%  IoU 0.411  blobs found 1/1, real 2/2  (37.6 s)
+[7/16] 12131 (blocked): blocked label 11.15% pred 10.78%  IoU 0.857  blobs found 1/1, real 1/1  (37.3 s)
+[8/16] 12280 (blocked): blocked label 9.48% pred 10.28%  IoU 0.894  blobs found 2/2, real 1/1  (37.9 s)
+[9/16] 12495 (blocked): blocked label 7.48% pred 6.08%  IoU 0.671  blobs found 1/1, real 2/2  (37.7 s)
+[10/16] 10923 (blocked): blocked label 5.47% pred 4.44%  IoU 0.287  blobs found 1/1, real 1/2  (37.6 s)
+[11/16] 11272 (blocked): blocked label 3.12% pred 2.32%  IoU 0.695  blobs found 1/1, real 1/1  (37.4 s)
+[12/16] 14317 (blocked): blocked label 1.02% pred 0.0%  IoU 0.0  blobs found 0/1, real 0/0  (37.3 s)
+[13/16] 12382 (control): blocked label 0.0% pred 16.42%  IoU 0.0  blobs found 0/0, real 0/1  (37.3 s)
+[14/16] 16088 (control): blocked label 0.0% pred 0.0%  IoU   blobs found 0/0, real 0/0  (37.3 s)
+[15/16] 13076 (control): blocked label 0.0% pred 0.0%  IoU   blobs found 0/0, real 0/0  (37.1 s)
+[16/16] 12438 (control): blocked label 0.0% pred 0.0%  IoU   blobs found 0/0, real 0/0  (37.4 s)
+
+=== Pixel metrics (all images) ===
+  Background                   IoU 0.788  precision 0.858  recall 0.906
+  Water                        IoU 0.809  precision 0.908  recall 0.881
+  Building_No_Damage           IoU 0.666  precision 0.838  recall 0.765
+  Building_Minor_Damage        IoU 0.377  precision 0.481  recall 0.636
+  Building_Major_Damage        IoU 0.531  precision 0.619  recall 0.788
+  Building_Total_Destruction   IoU 0.605  precision 0.757  recall 0.752
+  Vehicle                      IoU 0.712  precision 0.790  recall 0.878
+  Road-Clear                   IoU 0.623  precision 0.825  recall 0.717
+  Road-Blocked                 IoU 0.340  precision 0.639  recall 0.422
+  Tree                         IoU 0.748  precision 0.778  recall 0.951
+  mean IoU (classes present): 0.620
+
+Blocked road labelled pixels predicted as CLEAR road: 13.5%
+Clear road labelled pixels predicted as BLOCKED road: 9.7%
+Blockage blobs found: 9/14   predicted blobs that are real: 12/20
+Images with blockage flagged: 11/12   controls falsely flagged: 1/4

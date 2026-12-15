@@ -1,0 +1,189 @@
+{
+  "classes": {
+    "Background": {
+      "iou": 0.7944125687361978,
+      "precision": 0.8662191564564237,
+      "recall": 0.9055104333200343,
+      "label_px": 101132573,
+      "pred_px": 105719897
+    },
+    "Water": {
+      "iou": 0.810373604657924,
+      "precision": 0.878486962506662,
+      "recall": 0.9126769739681916,
+      "label_px": 10765637,
+      "pred_px": 11184627
+    },
+    "Building_No_Damage": {
+      "iou": 0.7578842608526648,
+      "precision": 0.7901638416767509,
+      "recall": 0.9488544956343189,
+      "label_px": 5416566,
+      "pred_px": 6504389
+    },
+    "Building_Minor_Damage": {
+      "iou": 0.1928478932974039,
+      "precision": 0.3717482834069394,
+      "recall": 0.28608688235508634,
+      "label_px": 3318027,
+      "pred_px": 2553459
+    },
+    "Building_Major_Damage": {
+      "iou": 0.5346752349309658,
+      "precision": 0.6153615850957395,
+      "recall": 0.8030623010123434,
+      "label_px": 6905265,
+      "pred_px": 9011544
+    },
+    "Building_Total_Destruction": {
+      "iou": 0.5461813147859312,
+      "precision": 0.782021994407296,
+      "recall": 0.6442645495955467,
+      "label_px": 4998352,
+      "pred_px": 4117865
+    },
+    "Vehicle": {
+      "iou": 0.5624969904022343,
+      "precision": 0.6488375329176626,
+      "recall": 0.8086889288556329,
+      "label_px": 1372252,
+      "pred_px": 1710328
+    },
+    "Road-Clear": {
+      "iou": 0.5900998233521787,
+      "precision": 0.8729289678472477,
+      "recall": 0.6455528058941713,
+      "label_px": 29163591,
+      "pred_px": 21567205
+    },
+    "Road-Blocked": {
+      "iou": 0.5456327737306845,
+      "precision": 0.718993192586015,
+      "recall": 0.6935290191003937,
+      "label_px": 18995420,
+      "pred_px": 18322670
+    },
+    "Tree": {
+      "iou": 0.6442170303930118,
+      "precision": 0.737301963455693,
+      "recall": 0.8361375240108289,
+      "label_px": 10262557,
+      "pred_px": 11638256
+    },
+    "Pool": {
+      "iou": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "label_px": 0,
+      "pred_px": 0
+    }
+  },
+  "groups": {
+    "mixed": {
+      "Road-Blocked": {
+        "iou": 0.5750177980850627,
+        "precision": 0.8455163428365023,
+        "recall": 0.6425218295264711,
+        "label_px": 8510377,
+        "pred_px": 6467176
+      },
+      "Road-Clear": {
+        "iou": 0.6771344385406739,
+        "precision": 0.8211879213678571,
+        "recall": 0.79424108674193,
+        "label_px": 7296967,
+        "pred_px": 7057521
+      },
+      "Vehicle": {
+        "iou": 0.45718575701713354,
+        "precision": 0.46360556419147836,
+        "recall": 0.9706017340220466,
+        "label_px": 119837,
+        "pred_px": 250890
+      }
+    },
+    "blocked": {
+      "Road-Blocked": {
+        "iou": 0.6916378722521592,
+        "precision": 0.9215151084636002,
+        "recall": 0.7349299378171362,
+        "label_px": 10485043,
+        "pred_px": 8362068
+      },
+      "Road-Clear": {
+        "iou": 0.6791266161999971,
+        "precision": 0.7058610365743178,
+        "recall": 0.9471759755309452,
+        "label_px": 1900196,
+        "pred_px": 2549822
+      },
+      "Vehicle": {
+        "iou": 0.3301873715549609,
+        "precision": 0.5360343613024421,
+        "recall": 0.4623141444315056,
+        "label_px": 118506,
+        "pred_px": 102208
+      }
+    },
+    "control": {
+      "Road-Blocked": {
+        "iou": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "label_px": 0,
+        "pred_px": 3493426
+      },
+      "Road-Clear": {
+        "iou": 0.5427037698870883,
+        "precision": 0.9390799826954525,
+        "recall": 0.5625075752157571,
+        "label_px": 19966428,
+        "pred_px": 11959862
+      },
+      "Vehicle": {
+        "iou": 0.6045828864777474,
+        "precision": 0.6915732779263647,
+        "recall": 0.8277771849416488,
+        "label_px": 1133909,
+        "pred_px": 1357230
+      }
+    }
+  },
+  "confusion": {
+    "blocked_label_predicted_clear_pct": 7.2303902730237075,
+    "clear_label_predicted_blocked_pct": 12.636434244328827
+  },
+  "blobs": {
+    "label_blobs": 14,
+    "label_blobs_found": 13.0,
+    "pred_blobs": 28,
+    "pred_blobs_real": 17.0,
+    "min_blob_px": 2000,
+    "match_threshold": 0.25
+  },
+  "image_level": {
+    "blocked_images_flagged": 11.0,
+    "blocked_images": 12,
+    "control_images_flagged": 2.0,
+    "control_images": 4,
+    "by_negative_group": {
+      "control": {
+        "flagged": 2.0,
+        "images": 4
+      }
+    },
+    "flag_threshold_pct": 0.5
+  },
+  "mean_iou_present_classes": 0.5978821495139197,
+  "run_info": {
+    "model_file": "segformer_1024x1024_fp16.onnx",
+    "model_mb": 55.1,
+    "model_sha256": "014fb6144040406a4b75aa4ba78b84595b3ddfb68f47d869580f799645b406b6",
+    "provider": "CUDAExecutionProvider",
+    "seconds_per_image_mean": 0.95,
+    "selection": "selection.csv",
+    "images": 16,
+    "tile": 1024,
+    "overlap": 256
+  }
+}

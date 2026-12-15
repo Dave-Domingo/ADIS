@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2563EB"/></marker>
+<style>
+text { font-family: "Segoe UI", Inter, Helvetica, Arial, sans-serif; fill: #1F2933; }
+.t { font-size: 24px; font-weight: 600; }
+.s { font-size: 17px; fill: #616E7C; }
+.lab { font-size: 16px; fill: #A3ACB9; letter-spacing: 2px; }
+.in { fill: #FFFFFF; stroke: #2563EB; stroke-width: 2.5; }
+.pr { fill: #FFFFFF; stroke: #C5D3F5; stroke-width: 2; }
+.out { fill: #EFF4FF; stroke: #2563EB; stroke-width: 2.5; }
+.ln { stroke: #2563EB; stroke-width: 3; fill: none; }
+</style></defs>
+<rect width="1920" height="1080" fill="#FFFFFF"/>
+<text x="80" y="96" style="font-size:22px;font-weight:700;fill:#2563EB">ADIS · STEP 5 OF 6</text>
+<text x="80" y="150" style="font-size:44px;font-weight:700">Deliver</text>
+<text x="80" y="192" class="s" style="font-size:22px">One CSV package that any map or dashboard can read.</text>
+<rect x="1713" y="72" width="127" height="34" rx="17" fill="#F1F4F8"/><text x="1776" y="95" text-anchor="middle" style="font-size:16px;font-weight:600;fill:#8A94A3">Prioritize</text>
+<rect x="1610" y="72" width="96" height="34" rx="17" fill="#2563EB"/><text x="1657" y="95" text-anchor="middle" style="font-size:16px;font-weight:600;fill:#FFFFFF">Deliver</text>
+<rect x="1464" y="72" width="138" height="34" rx="17" fill="#F1F4F8"/><text x="1533" y="95" text-anchor="middle" style="font-size:16px;font-weight:600;fill:#8A94A3">Consolidate</text>
+<rect x="1298" y="72" width="158" height="34" rx="17" fill="#F1F4F8"/><text x="1377" y="95" text-anchor="middle" style="font-size:16px;font-weight:600;fill:#8A94A3">Measure &amp; map</text>
+<rect x="1204" y="72" width="85" height="34" rx="17" fill="#F1F4F8"/><text x="1247" y="95" text-anchor="middle" style="font-size:16px;font-weight:600;fill:#8A94A3">Detect</text>
+<rect x="1048" y="72" width="148" height="34" rx="17" fill="#F1F4F8"/><text x="1122" y="95" text-anchor="middle" style="font-size:16px;font-weight:600;fill:#8A94A3">Georeference</text>
+<text x="80" y="252" class="lab">INPUTS</text>
+<text x="660" y="252" class="lab">PROCESS</text>
+<text x="1400" y="252" class="lab">OUTPUTS</text>
+<rect class="in" x="80" y="490" width="460" height="86" rx="14"/>
+<text x="104" y="532" class="t">Obstacle table</text>
+<text x="104" y="560" class="s">From step 4</text>
+<rect class="in" x="80" y="594" width="460" height="86" rx="14"/>
+<text x="104" y="636" class="t">Reports + audit trail</text>
+<text x="104" y="664" class="s">Evidence behind every obstacle</text>
+<rect class="pr" x="660" y="426" width="620" height="110" rx="14"/>
+<circle cx="690" cy="460" r="15" fill="#2563EB"/><text x="690" y="466" text-anchor="middle" style="font-size:16px;font-weight:700;fill:#FFFFFF">1</text>
+<text x="718" y="468" class="t">Export the CSV package</text>
+<text x="718" y="496" class="s">Obstacles, reports and events as CSV, with latitude/longitude +</text>
+<text x="718" y="520" class="s">outline</text>
+<rect class="pr" x="660" y="554" width="620" height="86" rx="14"/>
+<circle cx="690" cy="588" r="15" fill="#2563EB"/><text x="690" y="594" text-anchor="middle" style="font-size:16px;font-weight:700;fill:#FFFFFF">2</text>
+<text x="718" y="596" class="t">Derive map formats</text>
+<text x="718" y="624" class="s">GeoJSON, GeoPackage, shapefile</text>
+<rect class="pr" x="660" y="658" width="620" height="86" rx="14"/>
+<circle cx="690" cy="692" r="15" fill="#2563EB"/><text x="690" y="698" text-anchor="middle" style="font-size:16px;font-weight:700;fill:#FFFFFF">3</text>
+<text x="718" y="700" class="t">Publish</text>
+<text x="718" y="728" class="s">SAS Cloud Analytic Services table; files the GIS reloads on its own</text>
+<rect class="out" x="1400" y="402" width="440" height="110" rx="14"/>
+<text x="1424" y="444" class="t">EOC map</text>
+<text x="1424" y="472" class="s">SAS Visual Analytics (connected); QGIS or ArcGIS</text>
+<text x="1424" y="496" class="s">(offline)</text>
+<rect class="out" x="1400" y="530" width="440" height="110" rx="14"/>
+<text x="1424" y="572" class="t">Review panel</text>
+<text x="1424" y="600" class="s">In QGIS: a list to verify, reject or correct;</text>
+<text x="1424" y="624" class="s">decisions return to step 4</text>
+<rect class="out" x="1400" y="658" width="440" height="110" rx="14"/>
+<text x="1424" y="700" class="t">Shared obstacle table</text>
+<text x="1424" y="728" class="s">In SAS Cloud Analytic Services, for prioritization</text>
+<text x="1424" y="752" class="s">and dashboards</text>
+<path class="ln" d="M540 533 H 600 V 591 H 652" marker-end="url(#a)"/>
+<path class="ln" d="M540 637 H 600 V 591 H 652" marker-end="url(#a)"/>
+<path class="ln" d="M1280 591 H 1340 V 457 H 1392" marker-end="url(#a)"/>
+<path class="ln" d="M1280 591 H 1340 V 585 H 1392" marker-end="url(#a)"/>
+<path class="ln" d="M1280 591 H 1340 V 713 H 1392" marker-end="url(#a)"/>
+<line x1="80" y1="944" x2="1840" y2="944" stroke="#E4E7EB" stroke-width="2"/>
+<text x="80" y="986" class="s"><tspan style="font-weight:600;fill:#1F2933">Offline:</tspan> Field laptop: CSV / GeoJSON files → QGIS (auto-reload + review panel) or ArcGIS</text>
+<text x="80" y="1020" class="s"><tspan style="font-weight:600;fill:#1F2933">Connected:</tspan> SAS Cloud Analytic Services table → SAS Visual Analytics</text>
+</svg>

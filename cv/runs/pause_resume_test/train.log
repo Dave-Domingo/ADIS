@@ -1,0 +1,6 @@
+2026-10-14 11:57:02 START mode=train init=nvidia/segformer-b2-finetuned-cityscapes-1024-1024 steps/epoch=25
+2026-10-14 11:58:09 checkpoint saved (pause) epoch 0 sample 88 step 11
+2026-10-14 11:58:09 PAUSED. Resume with: cv/train.ps1 resume
+2026-10-14 11:58:23 RESUME epoch 0 sample 88 step 11 gpu_time 0.02 h
+2026-10-14 11:59:24 checkpoint saved (pause) epoch 0 sample 168 step 21
+2026-10-14 11:59:24 PAUSED. Resume with: cv/train.ps1 resume

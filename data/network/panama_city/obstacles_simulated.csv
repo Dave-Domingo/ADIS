@@ -1,0 +1,9 @@
+obstacle_id,type,cause,passability,status,confidence,network_cost_factor,safety_critical,last_confirmed_at,description,lon,lat
+8f063cd2-5e19-4621-b9bd-0ccc21397c1e,road_blocked,SIMULATED,blocked,verified,0.72,1.0,False,2026-10-10T16:20:00+00:00,SIMULATED road blocked on West Government Street,-85.661358,30.1518877
+85527357-a2e6-4647-b03e-2fb81f223f41,road_blocked,SIMULATED,blocked,active,0.77,1.0,False,2026-10-10T16:14:00+00:00,SIMULATED road blocked on East 9th Street,-85.6457788,30.1643569
+1f132a81-8d88-4195-a100-b28d6b236b82,road_blocked,SIMULATED,blocked,active,0.91,1.0,False,2026-10-10T11:03:00+00:00,SIMULATED road blocked on Cactus Avenue,-85.6390277,30.1589477
+b72f45b3-5223-479f-ae79-4d57037e2cfd,road_blocked,SIMULATED,blocked,verified,0.68,1.0,False,2026-10-10T12:33:00+00:00,SIMULATED road blocked on Frankford Avenue,-85.6918397,30.1934853
+e5a70329-6dcb-41db-bf65-cf9c1bdc5d1d,road_blocked,SIMULATED,blocked,active,0.61,1.0,False,2026-10-10T20:34:00+00:00,SIMULATED road blocked on West 17th Street,-85.6863234,30.1789236
+851d3d24-f4c0-4f83-be43-63f82f475977,vehicle_on_road,SIMULATED,partial,active,0.96,3.0,False,2026-10-10T12:46:00+00:00,SIMULATED vehicle on road on East 15th Street,-85.6516303,30.1750629
+c8f814a1-3472-4f70-8e36-9d8385452a44,vehicle_on_road,SIMULATED,partial,verified,0.7,3.0,False,2026-10-10T16:02:00+00:00,SIMULATED vehicle on road on East 8th Street,-85.6496279,30.1624237
+83bc45fe-e9ee-4403-a79b-e11854444131,road_blocked,SIMULATED,blocked,pending_review,0.62,1.0,False,2026-10-10T11:19:00+00:00,SIMULATED road blocked on East 15th Street,-85.6526692,30.175101

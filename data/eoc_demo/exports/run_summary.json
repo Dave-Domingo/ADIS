@@ -1,0 +1,17 @@
+{
+  "as_of": "2026-10-10T21:30:00+00:00",
+  "decisions": 7,
+  "new_reports": 0,
+  "merged": 0,
+  "created": 0,
+  "cleared": 0,
+  "expired": 0,
+  "flagged_for_review": 0,
+  "status_counts": {
+    "pending_review": 29,
+    "active": 21,
+    "reported": 8,
+    "cleared": 3
+  },
+  "events_this_run": 7
+}

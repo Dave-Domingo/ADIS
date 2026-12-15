@@ -1,0 +1,35 @@
+onnxruntime 1.31.0 running on CUDAExecutionProvider
+[1/16] 15119 (mixed): blocked label 24.86% pred 22.71%  IoU 0.64  blobs found 1/1, real 2/4  (1.6 s)
+[2/16] 11401 (mixed): blocked label 22.28% pred 18.61%  IoU 0.558  blobs found 1/1, real 1/2  (0.9 s)
+[3/16] 14786 (mixed): blocked label 12.13% pred 6.37%  IoU 0.514  blobs found 2/2, real 3/3  (0.9 s)
+[4/16] 12306 (mixed): blocked label 10.97% pred 5.58%  IoU 0.508  blobs found 1/1, real 2/2  (0.9 s)
+[5/16] 11358 (blocked): blocked label 32.53% pred 25.23%  IoU 0.685  blobs found 1/1, real 1/2  (0.9 s)
+[6/16] 12198 (blocked): blocked label 17.13% pred 10.73%  IoU 0.581  blobs found 1/1, real 2/2  (0.9 s)
+[7/16] 12131 (blocked): blocked label 11.15% pred 9.75%  IoU 0.797  blobs found 1/1, real 1/1  (0.9 s)
+[8/16] 12280 (blocked): blocked label 9.48% pred 9.42%  IoU 0.921  blobs found 2/2, real 1/1  (0.9 s)
+[9/16] 12495 (blocked): blocked label 7.48% pred 6.85%  IoU 0.79  blobs found 1/1, real 1/2  (0.9 s)
+[10/16] 10923 (blocked): blocked label 5.47% pred 4.51%  IoU 0.427  blobs found 1/1, real 2/3  (0.9 s)
+[11/16] 11272 (blocked): blocked label 3.12% pred 3.19%  IoU 0.831  blobs found 1/1, real 1/1  (0.9 s)
+[12/16] 14317 (blocked): blocked label 1.02% pred 0.0%  IoU 0.0  blobs found 0/1, real 0/0  (0.9 s)
+[13/16] 12382 (control): blocked label 0.0% pred 27.21%  IoU 0.0  blobs found 0/0, real 0/2  (0.9 s)
+[14/16] 16088 (control): blocked label 0.0% pred 0.0%  IoU   blobs found 0/0, real 0/0  (0.9 s)
+[15/16] 13076 (control): blocked label 0.0% pred 0.0%  IoU   blobs found 0/0, real 0/0  (0.9 s)
+[16/16] 12438 (control): blocked label 0.0% pred 1.9%  IoU 0.0  blobs found 0/0, real 0/3  (1.0 s)
+
+=== Pixel metrics (all images) ===
+  Background                   IoU 0.794  precision 0.866  recall 0.906
+  Water                        IoU 0.810  precision 0.878  recall 0.913
+  Building_No_Damage           IoU 0.758  precision 0.790  recall 0.949
+  Building_Minor_Damage        IoU 0.193  precision 0.372  recall 0.286
+  Building_Major_Damage        IoU 0.535  precision 0.615  recall 0.803
+  Building_Total_Destruction   IoU 0.546  precision 0.782  recall 0.644
+  Vehicle                      IoU 0.562  precision 0.649  recall 0.809
+  Road-Clear                   IoU 0.590  precision 0.873  recall 0.646
+  Road-Blocked                 IoU 0.546  precision 0.719  recall 0.694
+  Tree                         IoU 0.644  precision 0.737  recall 0.836
+  mean IoU (classes present): 0.598
+
+Blocked road labelled pixels predicted as CLEAR road: 7.2%
+Clear road labelled pixels predicted as BLOCKED road: 12.6%
+Blockage blobs found: 13/14   predicted blobs that are real: 17/28
+Images with blockage flagged: 11/12   no-blockage images falsely flagged: 2/4  [control: 2/4]

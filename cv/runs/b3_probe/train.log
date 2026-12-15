@@ -1,0 +1,3 @@
+2026-10-15 09:41:05 START mode=probe init=nvidia/segformer-b3-finetuned-cityscapes-1024-1024 steps/epoch=450
+2026-10-15 09:45:39 PROBE 40 steps: 1.85 s/step (0.231 s/crop), peak VRAM 8.2 GB, val-fast 3.3 min (113 imgs), est. epoch 17.2 min incl. val, epochs in 8 h budget: 27
+2026-10-15 09:45:39 PROBE val-fast after 40 steps: RB IoU 0.026 RC IoU 0.116 Veh IoU 0.001 mIoU 0.036 (not meaningful yet, wiring check only)

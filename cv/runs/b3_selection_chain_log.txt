@@ -1,0 +1,52 @@
+[training finished] 17:18:26
+[candidates by raw full-val RB IoU] epochs 27 25 19 21
+[calibrate] cv/runs/b3_cityscapes_balanced/best/epoch27_rb0.329 on selection_val_all.csv 17:18:26
+         1   0.329  0.400   0.652   0.730  0.658  65/83    115/546      94/386
+         2   0.337  0.455   0.565   0.733  0.658  58/83    107/400      75/386
+         3   0.333  0.484   0.516   0.735  0.658  55/83     98/315      60/386
+         5   0.323  0.530   0.452   0.740  0.658  48/83    107/320      51/386
+        10   0.293  0.594   0.366   0.744  0.658  40/83     98/241      39/386
+        24   0.196  0.641   0.221   0.738  0.658  28/83    117/218      26/386
+        50   0.109  0.686   0.115   0.733  0.658  16/83     92/141      14/386
+baseline (val-fast 163):  RB IoU 0.496  Prec 0.700  Recall 0.630  RC 0.732  Veh 0.668  found 60/83  real 80/132  neg 13/100
+[calibrate] cv/runs/b3_cityscapes_balanced/best/epoch25_rb0.325 on selection_val_all.csv 17:30:45
+         1   0.325  0.400   0.636   0.727  0.657  65/83    106/485      92/386
+         2   0.330  0.452   0.549   0.731  0.657  58/83    109/381      75/386
+         3   0.330  0.490   0.502   0.735  0.657  54/83    104/340      63/386
+         5   0.319  0.539   0.439   0.738  0.658  49/83    102/304      51/386
+        10   0.285  0.601   0.352   0.742  0.658  40/83    105/240      38/386
+        24   0.186  0.657   0.206   0.738  0.658  26/83     94/181      22/386
+        50   0.093  0.679   0.097   0.734  0.658  14/83     88/138      12/386
+baseline (val-fast 163):  RB IoU 0.496  Prec 0.700  Recall 0.630  RC 0.732  Veh 0.668  found 60/83  real 80/132  neg 13/100
+[calibrate] cv/runs/b3_cityscapes_balanced/best/epoch19_rb0.306 on selection_val_all.csv 17:42:40
+         1   0.306  0.378   0.615   0.733  0.639  61/83    101/532      85/386
+         2   0.320  0.447   0.528   0.741  0.639  55/83    102/382      64/386
+         3   0.320  0.495   0.475   0.743  0.639  51/83     97/332      52/386
+         5   0.294  0.558   0.383   0.746  0.639  42/83    123/298      36/386
+        10   0.212  0.626   0.243   0.739  0.639  33/83    101/206      26/386
+        24   0.059  0.777   0.060   0.730  0.639   7/83    100/150       4/386
+        50   0.002  0.653   0.002   0.725  0.639   0/83     15/22        0/386
+baseline (val-fast 163):  RB IoU 0.496  Prec 0.700  Recall 0.630  RC 0.732  Veh 0.668  found 60/83  real 80/132  neg 13/100
+[calibrate] cv/runs/b3_cityscapes_balanced/best/epoch21_rb0.303 on selection_val_all.csv 17:54:16
+         1   0.303  0.368   0.633   0.721  0.656  62/83    112/610     102/386
+         2   0.328  0.450   0.546   0.734  0.656  56/83    108/443      71/386
+         3   0.324  0.492   0.487   0.736  0.656  49/83    109/361      58/386
+         5   0.305  0.553   0.406   0.740  0.656  43/83    115/322      48/386
+        10   0.251  0.614   0.298   0.741  0.656  35/83    103/227      37/386
+        24   0.148  0.664   0.160   0.736  0.656  24/83     93/157      19/386
+        50   0.077  0.650   0.081   0.733  0.656   9/83     77/107       9/386
+baseline (val-fast 163):  RB IoU 0.496  Prec 0.700  Recall 0.630  RC 0.732  Veh 0.668  found 60/83  real 80/132  neg 13/100
+[winner] cv/runs/b3_cityscapes_balanced/best/epoch27_rb0.329|2|0.3366|P 0.455 R 0.565 RC 0.733 Veh 0.658 found 58/83 real 107/400 neg 75/386
+[gate reference] baseline full val: RB IoU 0.392 P 0.509 R 0.630 | RC 0.761 | Veh 0.730 | neg 55/386 | guardrails RC>=0.711 Veh>=0.680
+[done] 18:05:53
+[per-image] cv/runs/b3_cityscapes_balanced/best/epoch27_rb0.329 at k=2 18:05:53
+per-image counts at k=2 -> cv/runs/b3_cityscapes_balanced/selection/paired_winner_per_image_k2.csv
+[paired vs baseline]
+449 images | baseline IoU 0.392 | b3_cityscapes_balanced IoU 0.337 | difference -0.055
+95% interval of the difference: [-0.099, -0.012] | b3_cityscapes_balanced better in 0.6% of resamples
+interpretation: real gap (interval excludes 0)
+[paired vs b2_run1b]
+449 images | b2_run1b IoU 0.361 | b3_cityscapes_balanced IoU 0.337 | difference -0.024
+95% interval of the difference: [-0.058, +0.011] | b3_cityscapes_balanced better in 9.0% of resamples
+interpretation: not distinguishable from noise (interval includes 0)
+[done] 18:17:32

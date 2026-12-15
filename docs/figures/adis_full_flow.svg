@@ -1,0 +1,578 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 8460" width="1920" height="8460">
+<defs><marker id="flow-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2563EB"/></marker></defs>
+<rect width="1920" height="8460" fill="#FFFFFF"/>
+<g>
+  <defs>
+    <marker id="ov-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#2563EB"/>
+    </marker>
+    <marker id="ov-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#A3ACB9"/>
+    </marker>
+    <style>
+      text { font-family: "Segoe UI", Inter, Helvetica, Arial, sans-serif; fill: #1F2933; }
+      .ov-t { font-size: 26px; font-weight: 600; }
+      .ov-s { font-size: 17px; fill: #616E7C; }
+      .ov-m { font-size: 20px; font-weight: 600; fill: #8A94A3; }
+      .ov-ms { font-size: 15px; fill: #A3ACB9; }
+      .ov-box { fill: #FFFFFF; stroke: #2563EB; stroke-width: 2.5; }
+      .ov-hub { fill: #EFF4FF; stroke: #2563EB; stroke-width: 2.5; }
+      .ov-fut { fill: #F7F8FA; stroke: #C5CCD6; stroke-width: 2; stroke-dasharray: 7 6; }
+      .ov-ln { stroke: #2563EB; stroke-width: 3; fill: none; }
+      .ov-lg { stroke: #A3ACB9; stroke-width: 2.5; fill: none; stroke-dasharray: 8 7; }
+    </style>
+  </defs>
+
+  <rect width="1920" height="1080" fill="#FFFFFF"/>
+
+  <!-- title -->
+  <text x="80" y="104" style="font-size:44px;font-weight:700">ADIS</text>
+  <text x="200" y="104" style="font-size:30px;fill:#616E7C">AI Disaster Intelligence System</text>
+  <text x="80" y="148" class="ov-s" style="font-size:21px">From field reports to a self-maintaining map of blocked roads, and which one to clear first</text>
+
+  <!-- section labels -->
+  <text x="80" y="208" class="ov-ms" style="font-size:16px;letter-spacing:2px">CAPTURE &amp; DETECT</text>
+  <text x="80" y="694" class="ov-ms" style="font-size:16px;letter-spacing:2px">DECIDE &amp; DELIVER</text>
+
+  <!-- ===== row 1: drone lane ===== -->
+  <rect class="ov-box" x="80" y="230" width="300" height="140" rx="16"/>
+  <text x="104" y="270" class="ov-t">Drone imagery</text>
+  <text x="104" y="302" class="ov-s">dropped in one inbox folder</text>
+  <text x="104" y="328" class="ov-s">single photo · fast lane</text>
+  <text x="104" y="354" class="ov-s">photo set · survey lane</text>
+
+  <line class="ov-ln" x1="380" y1="300" x2="466" y2="300" marker-end="url(#ov-a)"/>
+  <rect class="ov-box" x="470" y="255" width="300" height="90" rx="16"/>
+  <text x="494" y="293" class="ov-t">Georeference</text>
+  <text x="494" y="324" class="ov-s">position + ground scale</text>
+
+  <line class="ov-ln" x1="770" y1="300" x2="856" y2="300" marker-end="url(#ov-a)"/>
+  <rect class="ov-box" x="860" y="255" width="300" height="90" rx="16"/>
+  <text x="884" y="293" class="ov-t">Detect</text>
+  <text x="884" y="324" class="ov-s">AI segmentation model</text>
+
+  <line class="ov-ln" x1="1160" y1="300" x2="1246" y2="300" marker-end="url(#ov-a)"/>
+  <rect class="ov-box" x="1250" y="255" width="300" height="90" rx="16"/>
+  <text x="1274" y="293" class="ov-t">Measure &amp; map</text>
+  <text x="1274" y="324" class="ov-s">obstacle shape, size, location</text>
+
+  <line class="ov-ln" x1="1550" y1="300" x2="1636" y2="300" marker-end="url(#ov-a)"/>
+
+  <!-- reports hub -->
+  <rect class="ov-hub" x="1640" y="230" width="200" height="420" rx="16"/>
+  <text x="1740" y="420" class="ov-t" text-anchor="middle">Reports</text>
+  <text x="1740" y="452" class="ov-s" text-anchor="middle">one shared</text>
+  <text x="1740" y="476" class="ov-s" text-anchor="middle">format</text>
+
+  <!-- ===== future inputs ===== -->
+  <text x="80" y="420" class="ov-ms" style="letter-spacing:1px">FUTURE INPUT CHANNELS · NOT IN THIS PROTOTYPE · LIVE FEEDS VIA SAS EVENT STREAM PROCESSING</text>
+  <rect class="ov-fut" x="80" y="438" width="300" height="56" rx="12"/>
+  <text x="104" y="473" class="ov-m">Voice calls · AI transcription</text>
+  <rect class="ov-fut" x="80" y="514" width="300" height="56" rx="12"/>
+  <text x="104" y="549" class="ov-m">Tip lines &amp; text reports</text>
+  <rect class="ov-fut" x="80" y="590" width="300" height="56" rx="12"/>
+  <text x="104" y="625" class="ov-m">Other sensors &amp; data feeds</text>
+
+  <line class="ov-lg" x1="380" y1="466" x2="1636" y2="466" marker-end="url(#ov-g)"/>
+  <line class="ov-lg" x1="380" y1="542" x2="1636" y2="542" marker-end="url(#ov-g)"/>
+  <line class="ov-lg" x1="380" y1="618" x2="1636" y2="618" marker-end="url(#ov-g)"/>
+  <text x="1010" y="452" class="ov-ms" text-anchor="middle">transcribe · extract · geocode</text>
+
+  <!-- ===== connector to row 2 ===== -->
+  <path class="ov-ln" d="M1740 650 V 700 Q 1740 712 1728 712 H 222 Q 210 712 210 724 V 756" marker-end="url(#ov-a)"/>
+
+  <!-- ===== row 2: ledger -> consolidate -> obstacle table -> outputs ===== -->
+  <rect class="ov-hub" x="80" y="760" width="260" height="120" rx="16"/>
+  <text x="104" y="802" class="ov-t">Ledger</text>
+  <text x="104" y="836" class="ov-s">every flight + decision</text>
+  <text x="104" y="862" class="ov-s">in sync: laptop ⇄ SAS</text>
+
+  <line class="ov-ln" x1="340" y1="820" x2="396" y2="820" marker-end="url(#ov-a)"/>
+  <rect class="ov-box" x="400" y="760" width="260" height="120" rx="16"/>
+  <text x="424" y="802" class="ov-t">Consolidate</text>
+  <text x="424" y="836" class="ov-s">match · confirm · expire</text>
+  <text x="424" y="862" class="ov-s">same answer on every node</text>
+
+  <line class="ov-ln" x1="660" y1="820" x2="716" y2="820" marker-end="url(#ov-a)"/>
+  <rect class="ov-box" x="720" y="760" width="260" height="120" rx="16"/>
+  <text x="744" y="802" class="ov-t">Obstacle table</text>
+  <text x="744" y="836" class="ov-s">CSV · one record per</text>
+  <text x="744" y="862" class="ov-s">obstacle, always current</text>
+
+  <!-- outputs: map and review queue read the table directly; prioritization runs alongside -->
+  <path class="ov-ln" d="M980 820 H 1010 V 766 H 1036" marker-end="url(#ov-a)"/>
+  <path class="ov-ln" d="M1010 820 V 834 H 1036" marker-end="url(#ov-a)"/>
+  <path class="ov-ln" d="M1010 820 V 902 H 1036" marker-end="url(#ov-a)"/>
+  <rect class="ov-hub" x="1040" y="742" width="340" height="48" rx="12"/>
+  <text x="1062" y="774" style="font-size:21px;font-weight:600">EOC map · any GIS</text>
+  <rect class="ov-box" x="1040" y="810" width="340" height="48" rx="12"/>
+  <text x="1062" y="842" style="font-size:21px;font-weight:600">Prioritize</text>
+  <text x="1180" y="842" class="ov-s">network optimization</text>
+  <rect class="ov-hub" x="1040" y="878" width="340" height="48" rx="12"/>
+  <text x="1062" y="910" style="font-size:21px;font-weight:600">Review queue</text>
+  <text x="1210" y="910" class="ov-s">QGIS review panel</text>
+  <line class="ov-ln" x1="1380" y1="834" x2="1436" y2="834" marker-end="url(#ov-a)"/>
+  <rect class="ov-hub" x="1440" y="810" width="340" height="48" rx="12"/>
+  <text x="1462" y="842" style="font-size:21px;font-weight:600">Clearing priority list</text>
+  <path d="M1610 810 V 778 Q 1610 766 1598 766 H 1384" stroke="#7FA3F0" stroke-width="2" fill="none" marker-end="url(#ov-a)"/>
+  <path d="M1610 858 V 890 Q 1610 902 1598 902 H 1384" stroke="#7FA3F0" stroke-width="2" fill="none" marker-end="url(#ov-a)"/>
+  <text x="1624" y="784" class="ov-ms">priority scores added</text>
+  <text x="1624" y="900" class="ov-ms">to map &amp; review order</text>
+
+  <!-- human loop: reviewer decisions are recorded in the ledger and applied on the next run -->
+  <path class="ov-ln" d="M1210 926 V 938 Q 1210 950 1198 950 H 222 Q 210 950 210 938 V 884" marker-end="url(#ov-a)"/>
+  <text x="700" y="940" class="ov-ms" text-anchor="middle">reviewer decisions: verify · reject · correct</text>
+
+  <!-- footer -->
+  <line x1="80" y1="972" x2="1840" y2="972" stroke="#E4E7EB" stroke-width="2"/>
+  <line class="ov-ln" x1="80" y1="1014" x2="130" y2="1014"/>
+  <text x="144" y="1020" class="ov-s">in this prototype</text>
+  <line class="ov-lg" x1="330" y1="1014" x2="380" y2="1014"/>
+  <text x="394" y="1020" class="ov-s">future channels, same report format</text>
+  <text x="1840" y="1004" class="ov-s" text-anchor="end"><tspan style="font-weight:600;fill:#1F2933">Offline:</tspan> field laptop runs every step: OpenDroneMap · ONNX Runtime · ADIS Python · networkx · QGIS</text>
+  <text x="1840" y="1036" class="ov-s" text-anchor="end"><tspan style="font-weight:600;fill:#1F2933">Connected:</tspan> SAS Model Manager · SAS Cloud Analytic Services · SAS Optimization · SAS Visual Analytics</text>
+
+<circle cx="770" cy="255" r="19" fill="#1F2933"/><text x="770" y="262" text-anchor="middle" style="font-size:19px;font-weight:700;fill:#FFFFFF">1</text>
+<circle cx="1160" cy="255" r="19" fill="#1F2933"/><text x="1160" y="262" text-anchor="middle" style="font-size:19px;font-weight:700;fill:#FFFFFF">2</text>
+<circle cx="1550" cy="255" r="19" fill="#1F2933"/><text x="1550" y="262" text-anchor="middle" style="font-size:19px;font-weight:700;fill:#FFFFFF">3</text>
+<circle cx="660" cy="760" r="19" fill="#1F2933"/><text x="660" y="767" text-anchor="middle" style="font-size:19px;font-weight:700;fill:#FFFFFF">4</text>
+<circle cx="1380" cy="742" r="19" fill="#1F2933"/><text x="1380" y="749" text-anchor="middle" style="font-size:19px;font-weight:700;fill:#FFFFFF">5</text>
+<circle cx="1380" cy="810" r="19" fill="#1F2933"/><text x="1380" y="817" text-anchor="middle" style="font-size:19px;font-weight:700;fill:#FFFFFF">6</text>
+</g>
+<rect x="0" y="1080" width="1920" height="150" fill="#F1F4F8"/><line x1="960.0" y1="1094" x2="960.0" y2="1212" stroke="#2563EB" stroke-width="4" marker-end="url(#flow-a)"/><text x="990.0" y="1142" style="font-size:18px;font-weight:700;fill:#2563EB;letter-spacing:2px">INTO STEP 1</text><text x="990.0" y="1174" style="font-size:24px;fill:#1F2933">Drone imagery: a single photo or a survey photo set</text>
+<g transform="translate(0 1230)">
+<defs><marker id="s1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2563EB"/></marker>
+<style>
+text { font-family: "Segoe UI", Inter, Helvetica, Arial, sans-serif; fill: #1F2933; }
+.s1-t { font-size: 24px; font-weight: 600; }
+.s1-s { font-size: 17px; fill: #616E7C; }
+.s1-lab { font-size: 16px; fill: #A3ACB9; letter-spacing: 2px; }
+.s1-in { fill: #FFFFFF; stroke: #2563EB; stroke-width: 2.5; }
+.s1-pr { fill: #FFFFFF; stroke: #C5D3F5; stroke-width: 2; }
+.s1-out { fill: #EFF4FF; stroke: #2563EB; stroke-width: 2.5; }
+.s1-ln { stroke: #2563EB; stroke-width: 3; fill: none; }
+</style></defs>
+<rect width="1920" height="1080" fill="#FFFFFF"/>
+<text x="80" y="96" style="font-size:22px;font-weight:700;fill:#2563EB">ADIS · STEP 1 OF 6</text>
+<text x="80" y="150" style="font-size:44px;font-weight:700">Georeference</text>
+<text x="80" y="192" class="s1-s" style="font-size:22px">Turn drone photos into an image with a known map position and ground scale.</text>
+<rect x="1713" y="72" width="127" height="34" rx="17" fill="#F1F4F8"/><text x="1776" y="95" text-anchor="middle" style="font-size:16px;font-weight:600;fill:#8A94A3">Prioritize</text>
+<rect x="1610" y="72" width="96" height="34" rx="17" fill="#F1F4F8"/><text x="1657" y="95" text-anchor="middle" style="font-size:16px;font-weight:600;fill:#8A94A3">Deliver</text>
+<rect x="1464" y="72" width="138" height="34" rx="17" fill="#F1F4F8"/><text x="1533" y="95" text-anchor="middle" style="font-size:16px;font-weight:600;fill:#8A94A3">Consolidate</text>
+<rect x="1298" y="72" width="158" height="34" rx="17" fill="#F1F4F8"/><text x="1377" y="95" text-anchor="middle" style="font-size:16px;font-weight:600;fill:#8A94A3">Measure &amp; map</text>
+<rect x="1204" y="72" width="85" height="34" rx="17" fill="#F1F4F8"/><text x="1247" y="95" text-anchor="middle" style="font-size:16px;font-weight:600;fill:#8A94A3">Detect</text>
+<rect x="1048" y="72" width="148" height="34" rx="17" fill="#2563EB"/><text x="1122" y="95" text-anchor="middle" style="font-size:16px;font-weight:600;fill:#FFFFFF">Georeference</text>
+<text x="80" y="252" class="s1-lab">INPUTS</text>
+<text x="660" y="252" class="s1-lab">PROCESS</text>
+<text x="1400" y="252" class="s1-lab">OUTPUTS</text>
+<rect class="s1-in" x="80" y="426" width="460" height="110" rx="14"/>
+<text x="104" y="468" class="s1-t">Single photo · fast lane</text>
+<text x="104" y="496" class="s1-s">JPEG + drone metadata: GPS, altitude, camera angle,</text>
+<text x="104" y="520" class="s1-s">heading</text>
+<rect class="s1-in" x="80" y="554" width="460" height="86" rx="14"/>
+<text x="104" y="596" class="s1-t">Photo set · survey lane</text>
+<text x="104" y="624" class="s1-s">Overlapping photos from a lawn-mower flight</text>
+<rect class="s1-in" x="80" y="658" width="460" height="86" rx="14"/>
+<text x="104" y="700" class="s1-t">Georeferenced image</text>
+<text x="104" y="728" class="s1-s">A GeoTIFF from another source passes through</text>
+<rect class="s1-pr" x="660" y="390" width="620" height="110" rx="14"/>
+<circle cx="690" cy="424" r="15" fill="#2563EB"/><text x="690" y="430" text-anchor="middle" style="font-size:16px;font-weight:700;fill:#FFFFFF">1</text>
+<text x="718" y="432" class="s1-t">Drop in the inbox</text>
+<text x="718" y="460" class="s1-s">The folder picks the lane (fast or survey); photos whose scale can't</text>
+<text x="718" y="484" class="s1-s">be measured are set aside</text>
+<rect class="s1-pr" x="660" y="518" width="282" height="158" rx="14"/>
+<circle cx="690" cy="552" r="15" fill="#2563EB"/><text x="690" y="558" text-anchor="middle" style="font-size:15px;font-weight:700;fill:#FFFFFF">2a</text>
+<text x="718" y="560" class="s1-t">Fast lane</text>
+<text x="718" y="588" class="s1-s">One photo: scale from</text>
+<text x="718" y="612" class="s1-s">altitude + camera, position</text>
+<text x="718" y="636" class="s1-s">from GPS, rotated north-up,</text>
+<text x="718" y="660" class="s1-s">resampled to 2 cm</text>
+<rect class="s1-pr" x="998" y="518" width="282" height="158" rx="14"/>
+<circle cx="1028" cy="552" r="15" fill="#2563EB"/><text x="1028" y="558" text-anchor="middle" style="font-size:15px;font-weight:700;fill:#FFFFFF">2b</text>
+<text x="1056" y="560" class="s1-t">Survey lane</text>
+<text x="1056" y="588" class="s1-s">Photo set: OpenDroneMap</text>
+<text x="1056" y="612" class="s1-s">stitches an orthomosaic at</text>
+<text x="1056" y="636" class="s1-s">~2 cm per pixel</text>
+<rect x="948" y="582" width="44" height="30" rx="15" fill="#1F2933"/><text x="970" y="603" text-anchor="middle" style="font-size:15px;font-weight:700;fill:#FFFFFF">OR</text>
+<rect class="s1-pr" x="660" y="694" width="620" height="86" rx="14"/>
+<circle cx="690" cy="728" r="15" fill="#2563EB"/><text x="690" y="734" text-anchor="middle" style="font-size:16px;font-weight:700;fill:#FFFFFF">3</text>
+<text x="718" y="736" class="s1-t">Validate</text>
+<text x="718" y="764" class="s1-s">Map projection, pixel size, north-up orientation, coverage</text>
+<rect class="s1-out" x="1400" y="438" width="440" height="86" rx="14"/>
+<text x="1424" y="480" class="s1-t">Georeferenced image</text>
+<text x="1424" y="508" class="s1-s">GeoTIFF: pixels + map position + scale</text>
+<rect class="s1-out" x="1400" y="542" width="440" height="86" rx="14"/>
+<text x="1424" y="584" class="s1-t">Provenance</text>
+<text x="1424" y="612" class="s1-s">Lane, source fingerprint, scale, location error</text>
+<rect class="s1-out" x="1400" y="646" width="440" height="86" rx="14"/>
+<text x="1424" y="688" class="s1-t">Original photos</text>
+<text x="1424" y="716" class="s1-s">Kept unchanged as evidence</text>
+<path class="s1-ln" d="M540 481 H 600 V 591 H 652" marker-end="url(#s1-a)"/>
+<path class="s1-ln" d="M540 597 H 600 V 591 H 652" marker-end="url(#s1-a)"/>
+<path class="s1-ln" d="M540 701 H 600 V 591 H 652" marker-end="url(#s1-a)"/>
+<path class="s1-ln" d="M1280 591 H 1340 V 481 H 1392" marker-end="url(#s1-a)"/>
+<path class="s1-ln" d="M1280 591 H 1340 V 585 H 1392" marker-end="url(#s1-a)"/>
+<path class="s1-ln" d="M1280 591 H 1340 V 689 H 1392" marker-end="url(#s1-a)"/>
+<line x1="80" y1="944" x2="1840" y2="944" stroke="#E4E7EB" stroke-width="2"/>
+<text x="80" y="986" class="s1-s"><tspan style="font-weight:600;fill:#1F2933">Offline:</tspan> Field laptop: ADIS inbox → fast-lane georeferencing (single photo) or OpenDroneMap (survey)</text>
+<text x="80" y="1020" class="s1-s"><tspan style="font-weight:600;fill:#1F2933">Connected:</tspan> Field laptop (photogrammetry needs no cloud)</text>
+</g>
+<rect x="0" y="2310" width="1920" height="150" fill="#F1F4F8"/><line x1="960.0" y1="2324" x2="960.0" y2="2442" stroke="#2563EB" stroke-width="4" marker-end="url(#flow-a)"/><text x="990.0" y="2372" style="font-size:18px;font-weight:700;fill:#2563EB;letter-spacing:2px">INTO STEP 2</text><text x="990.0" y="2404" style="font-size:24px;fill:#1F2933">Georeferenced image (GeoTIFF): pixels + map position + scale</text>
+<g transform="translate(0 2460)">
+<defs><marker id="s2-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2563EB"/></marker>
+<style>
+text { font-family: "Segoe UI", Inter, Helvetica, Arial, sans-serif; fill: #1F2933; }
+.s2-t { font-size: 24px; font-weight: 600; }
+.s2-s { font-size: 17px; fill: #616E7C; }
+.s2-lab { font-size: 16px; fill: #A3ACB9; letter-spacing: 2px; }
+.s2-in { fill: #FFFFFF; stroke: #2563EB; stroke-width: 2.5; }
+.s2-pr { fill: #FFFFFF; stroke: #C5D3F5; stroke-width: 2; }
+.s2-out { fill: #EFF4FF; stroke: #2563EB; stroke-width: 2.5; }
+.s2-ln { stroke: #2563EB; stroke-width: 3; fill: none; }
+</style></defs>
+<rect width="1920" height="1080" fill="#FFFFFF"/>
+<text x="80" y="96" style="font-size:22px;font-weight:700;fill:#2563EB">ADIS · STEP 2 OF 6</text>
+<text x="80" y="150" style="font-size:44px;font-weight:700">Detect</text>
+<text x="80" y="192" class="s2-s" style="font-size:22px">Label every pixel: blocked road, clear road, vehicle, and eight other classes.</text>
+<rect x="1713" y="72" width="127" height="34" rx="17" fill="#F1F4F8"/><text x="1776" y="95" text-anchor="middle" style="font-size:16px;font-weight:600;fill:#8A94A3">Prioritize</text>
+<rect x="1610" y="72" width="96" height="34" rx="17" fill="#F1F4F8"/><text x="1657" y="95" text-anchor="middle" style="font-size:16px;font-weight:600;fill:#8A94A3">Deliver</text>
+<rect x="1464" y="72" width="138" height="34" rx="17" fill="#F1F4F8"/><text x="1533" y="95" text-anchor="middle" style="font-size:16px;font-weight:600;fill:#8A94A3">Consolidate</text>
+<rect x="1298" y="72" width="158" height="34" rx="17" fill="#F1F4F8"/><text x="1377" y="95" text-anchor="middle" style="font-size:16px;font-weight:600;fill:#8A94A3">Measure &amp; map</text>
+<rect x="1204" y="72" width="85" height="34" rx="17" fill="#2563EB"/><text x="1247" y="95" text-anchor="middle" style="font-size:16px;font-weight:600;fill:#FFFFFF">Detect</text>
+<rect x="1048" y="72" width="148" height="34" rx="17" fill="#F1F4F8"/><text x="1122" y="95" text-anchor="middle" style="font-size:16px;font-weight:600;fill:#8A94A3">Georeference</text>
+<text x="80" y="252" class="s2-lab">INPUTS</text>
+<text x="660" y="252" class="s2-lab">PROCESS</text>
+<text x="1400" y="252" class="s2-lab">OUTPUTS</text>
+<rect class="s2-in" x="80" y="478" width="460" height="86" rx="14"/>
+<text x="104" y="520" class="s2-t">Georeferenced image</text>
+<text x="104" y="548" class="s2-s">GeoTIFF from step 1</text>
+<rect class="s2-in" x="80" y="582" width="460" height="110" rx="14"/>
+<text x="104" y="624" class="s2-t">Champion model</text>
+<text x="104" y="652" class="s2-s">SegFormer-B2 ONNX, 55 MB: from SAS Model Manager</text>
+<text x="104" y="676" class="s2-s">(connected) or a local copy (offline)</text>
+<rect class="s2-pr" x="660" y="386" width="620" height="86" rx="14"/>
+<circle cx="690" cy="420" r="15" fill="#2563EB"/><text x="690" y="426" text-anchor="middle" style="font-size:16px;font-weight:700;fill:#FFFFFF">1</text>
+<text x="718" y="428" class="s2-t">Tile</text>
+<text x="718" y="456" class="s2-s">1024 px tiles with 256 px overlap, so nothing is cut at an edge</text>
+<rect class="s2-pr" x="660" y="490" width="620" height="86" rx="14"/>
+<circle cx="690" cy="524" r="15" fill="#2563EB"/><text x="690" y="530" text-anchor="middle" style="font-size:16px;font-weight:700;fill:#FFFFFF">2</text>
+<text x="718" y="532" class="s2-t">Score each tile</text>
+<text x="718" y="560" class="s2-s">11 classes per pixel, trained on post-hurricane drone imagery</text>
+<rect class="s2-pr" x="660" y="594" width="620" height="86" rx="14"/>
+<circle cx="690" cy="628" r="15" fill="#2563EB"/><text x="690" y="634" text-anchor="middle" style="font-size:16px;font-weight:700;fill:#FFFFFF">3</text>
+<text x="718" y="636" class="s2-t">Lean toward safety</text>
+<text x="718" y="664" class="s2-s">Threshold tuned so fewer blocked roads are called clear</text>
+<rect class="s2-pr" x="660" y="698" width="620" height="86" rx="14"/>
+<circle cx="690" cy="732" r="15" fill="#2563EB"/><text x="690" y="738" text-anchor="middle" style="font-size:16px;font-weight:700;fill:#FFFFFF">4</text>
+<text x="718" y="740" class="s2-t">Stitch</text>
+<text x="718" y="768" class="s2-s">Tiles merged back onto the map grid</text>
+<rect class="s2-out" x="1400" y="490" width="440" height="86" rx="14"/>
+<text x="1424" y="532" class="s2-t">Class map</text>
+<text x="1424" y="560" class="s2-s">One class per pixel, georeferenced</text>
+<rect class="s2-out" x="1400" y="594" width="440" height="86" rx="14"/>
+<text x="1424" y="636" class="s2-t">Confidence map</text>
+<text x="1424" y="664" class="s2-s">How sure the model is, per pixel</text>
+<path class="s2-ln" d="M540 521 H 600 V 585 H 652" marker-end="url(#s2-a)"/>
+<path class="s2-ln" d="M540 637 H 600 V 585 H 652" marker-end="url(#s2-a)"/>
+<path class="s2-ln" d="M1280 585 H 1340 V 533 H 1392" marker-end="url(#s2-a)"/>
+<path class="s2-ln" d="M1280 585 H 1340 V 637 H 1392" marker-end="url(#s2-a)"/>
+<line x1="80" y1="944" x2="1840" y2="944" stroke="#E4E7EB" stroke-width="2"/>
+<text x="80" y="986" class="s2-s"><tspan style="font-weight:600;fill:#1F2933">Offline:</tspan> Field laptop: ONNX Runtime (GPU or CPU)</text>
+<text x="80" y="1020" class="s2-s"><tspan style="font-weight:600;fill:#1F2933">Connected:</tspan> ADIS process batch on SAS Cloud Analytic Services, model from SAS Model Manager · way ahead: live scoring in SAS Event Stream Processing</text>
+</g>
+<rect x="0" y="3540" width="1920" height="150" fill="#F1F4F8"/><line x1="960.0" y1="3554" x2="960.0" y2="3672" stroke="#2563EB" stroke-width="4" marker-end="url(#flow-a)"/><text x="990.0" y="3602" style="font-size:18px;font-weight:700;fill:#2563EB;letter-spacing:2px">INTO STEP 3</text><text x="990.0" y="3634" style="font-size:24px;fill:#1F2933">Class map + confidence map</text>
+<g transform="translate(0 3690)">
+<defs><marker id="s3-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2563EB"/></marker>
+<style>
+text { font-family: "Segoe UI", Inter, Helvetica, Arial, sans-serif; fill: #1F2933; }
+.s3-t { font-size: 24px; font-weight: 600; }
+.s3-s { font-size: 17px; fill: #616E7C; }
+.s3-lab { font-size: 16px; fill: #A3ACB9; letter-spacing: 2px; }
+.s3-in { fill: #FFFFFF; stroke: #2563EB; stroke-width: 2.5; }
+.s3-pr { fill: #FFFFFF; stroke: #C5D3F5; stroke-width: 2; }
+.s3-out { fill: #EFF4FF; stroke: #2563EB; stroke-width: 2.5; }
+.s3-ln { stroke: #2563EB; stroke-width: 3; fill: none; }
+</style></defs>
+<rect width="1920" height="1080" fill="#FFFFFF"/>
+<text x="80" y="96" style="font-size:22px;font-weight:700;fill:#2563EB">ADIS · STEP 3 OF 6</text>
+<text x="80" y="150" style="font-size:44px;font-weight:700">Measure &amp; map</text>
+<text x="80" y="192" class="s3-s" style="font-size:22px">Turn flagged pixels into obstacles with a shape, a size and a location.</text>
+<rect x="1713" y="72" width="127" height="34" rx="17" fill="#F1F4F8"/><text x="1776" y="95" text-anchor="middle" style="font-size:16px;font-weight:600;fill:#8A94A3">Prioritize</text>
+<rect x="1610" y="72" width="96" height="34" rx="17" fill="#F1F4F8"/><text x="1657" y="95" text-anchor="middle" style="font-size:16px;font-weight:600;fill:#8A94A3">Deliver</text>
+<rect x="1464" y="72" width="138" height="34" rx="17" fill="#F1F4F8"/><text x="1533" y="95" text-anchor="middle" style="font-size:16px;font-weight:600;fill:#8A94A3">Consolidate</text>
+<rect x="1298" y="72" width="158" height="34" rx="17" fill="#2563EB"/><text x="1377" y="95" text-anchor="middle" style="font-size:16px;font-weight:600;fill:#FFFFFF">Measure &amp; map</text>
+<rect x="1204" y="72" width="85" height="34" rx="17" fill="#F1F4F8"/><text x="1247" y="95" text-anchor="middle" style="font-size:16px;font-weight:600;fill:#8A94A3">Detect</text>
+<rect x="1048" y="72" width="148" height="34" rx="17" fill="#F1F4F8"/><text x="1122" y="95" text-anchor="middle" style="font-size:16px;font-weight:600;fill:#8A94A3">Georeference</text>
+<text x="80" y="252" class="s3-lab">INPUTS</text>
+<text x="660" y="252" class="s3-lab">PROCESS</text>
+<text x="1400" y="252" class="s3-lab">OUTPUTS</text>
+<rect class="s3-in" x="80" y="438" width="460" height="86" rx="14"/>
+<text x="104" y="480" class="s3-t">Class map + confidence map</text>
+<text x="104" y="508" class="s3-s">From step 2</text>
+<rect class="s3-in" x="80" y="542" width="460" height="86" rx="14"/>
+<text x="104" y="584" class="s3-t">Road centrelines</text>
+<text x="104" y="612" class="s3-s">OpenStreetMap or a local road file</text>
+<rect class="s3-in" x="80" y="646" width="460" height="86" rx="14"/>
+<text x="104" y="688" class="s3-t">Capture time</text>
+<text x="104" y="716" class="s3-s">From the photos or the flight log</text>
+<rect class="s3-pr" x="660" y="386" width="620" height="86" rx="14"/>
+<circle cx="690" cy="420" r="15" fill="#2563EB"/><text x="690" y="426" text-anchor="middle" style="font-size:16px;font-weight:700;fill:#FFFFFF">1</text>
+<text x="718" y="428" class="s3-t">Group pixels</text>
+<text x="718" y="456" class="s3-s">Connected areas of each obstacle class become one candidate</text>
+<rect class="s3-pr" x="660" y="490" width="620" height="86" rx="14"/>
+<circle cx="690" cy="524" r="15" fill="#2563EB"/><text x="690" y="530" text-anchor="middle" style="font-size:16px;font-weight:700;fill:#FFFFFF">2</text>
+<text x="718" y="532" class="s3-t">Outline and measure</text>
+<text x="718" y="560" class="s3-s">Footprint polygon + point; size in m² from the image scale</text>
+<rect class="s3-pr" x="660" y="594" width="620" height="86" rx="14"/>
+<circle cx="690" cy="628" r="15" fill="#2563EB"/><text x="690" y="634" text-anchor="middle" style="font-size:16px;font-weight:700;fill:#FFFFFF">3</text>
+<text x="718" y="636" class="s3-t">Keep road obstacles</text>
+<text x="718" y="664" class="s3-s">Within 5 m of a drivable road; parking lots and footpaths dropped</text>
+<rect class="s3-pr" x="660" y="698" width="620" height="86" rx="14"/>
+<circle cx="690" cy="732" r="15" fill="#2563EB"/><text x="690" y="738" text-anchor="middle" style="font-size:16px;font-weight:700;fill:#FFFFFF">4</text>
+<text x="718" y="740" class="s3-t">Attach evidence</text>
+<text x="718" y="768" class="s3-s">Type, confidence, location error, time, model version, source image</text>
+<rect class="s3-out" x="1400" y="426" width="440" height="86" rx="14"/>
+<text x="1424" y="468" class="s3-t">Reports</text>
+<text x="1424" y="496" class="s3-s">One per obstacle: point + footprint + evidence</text>
+<rect class="s3-out" x="1400" y="530" width="440" height="110" rx="14"/>
+<text x="1424" y="572" class="s3-t">Coverage area</text>
+<text x="1424" y="600" class="s3-s">Where the flight looked; a clean pass clears old</text>
+<text x="1424" y="624" class="s3-s">ones</text>
+<rect class="s3-out" x="1400" y="658" width="440" height="86" rx="14"/>
+<text x="1424" y="700" class="s3-t">Filtered-out features</text>
+<text x="1424" y="728" class="s3-s">Kept for audit</text>
+<path class="s3-ln" d="M540 481 H 600 V 585 H 652" marker-end="url(#s3-a)"/>
+<path class="s3-ln" d="M540 585 H 600 V 585 H 652" marker-end="url(#s3-a)"/>
+<path class="s3-ln" d="M540 689 H 600 V 585 H 652" marker-end="url(#s3-a)"/>
+<path class="s3-ln" d="M1280 585 H 1340 V 469 H 1392" marker-end="url(#s3-a)"/>
+<path class="s3-ln" d="M1280 585 H 1340 V 585 H 1392" marker-end="url(#s3-a)"/>
+<path class="s3-ln" d="M1280 585 H 1340 V 701 H 1392" marker-end="url(#s3-a)"/>
+<line x1="80" y1="944" x2="1840" y2="944" stroke="#E4E7EB" stroke-width="2"/>
+<text x="80" y="986" class="s3-s"><tspan style="font-weight:600;fill:#1F2933">Offline:</tspan> Field laptop: ADIS Python</text>
+<text x="80" y="1020" class="s3-s"><tspan style="font-weight:600;fill:#1F2933">Connected:</tspan> ADIS process batch: SAS Cloud Analytic Services (gateway action set), launched from SAS Studio</text>
+</g>
+<rect x="0" y="4770" width="1920" height="150" fill="#F1F4F8"/><line x1="960.0" y1="4784" x2="960.0" y2="4902" stroke="#2563EB" stroke-width="4" marker-end="url(#flow-a)"/><text x="990.0" y="4832" style="font-size:18px;font-weight:700;fill:#2563EB;letter-spacing:2px">INTO STEP 4</text><text x="990.0" y="4864" style="font-size:24px;fill:#1F2933">Reports + coverage area, one shared format</text>
+<g transform="translate(0 4920)">
+<defs><marker id="s4-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2563EB"/></marker>
+<style>
+text { font-family: "Segoe UI", Inter, Helvetica, Arial, sans-serif; fill: #1F2933; }
+.s4-t { font-size: 24px; font-weight: 600; }
+.s4-s { font-size: 17px; fill: #616E7C; }
+.s4-lab { font-size: 16px; fill: #A3ACB9; letter-spacing: 2px; }
+.s4-in { fill: #FFFFFF; stroke: #2563EB; stroke-width: 2.5; }
+.s4-pr { fill: #FFFFFF; stroke: #C5D3F5; stroke-width: 2; }
+.s4-out { fill: #EFF4FF; stroke: #2563EB; stroke-width: 2.5; }
+.s4-ln { stroke: #2563EB; stroke-width: 3; fill: none; }
+</style></defs>
+<rect width="1920" height="1080" fill="#FFFFFF"/>
+<text x="80" y="96" style="font-size:22px;font-weight:700;fill:#2563EB">ADIS · STEP 4 OF 6</text>
+<text x="80" y="150" style="font-size:44px;font-weight:700">Consolidate</text>
+<text x="80" y="192" class="s4-s" style="font-size:22px">Keep one current record per obstacle as reports keep arriving.</text>
+<rect x="1713" y="72" width="127" height="34" rx="17" fill="#F1F4F8"/><text x="1776" y="95" text-anchor="middle" style="font-size:16px;font-weight:600;fill:#8A94A3">Prioritize</text>
+<rect x="1610" y="72" width="96" height="34" rx="17" fill="#F1F4F8"/><text x="1657" y="95" text-anchor="middle" style="font-size:16px;font-weight:600;fill:#8A94A3">Deliver</text>
+<rect x="1464" y="72" width="138" height="34" rx="17" fill="#2563EB"/><text x="1533" y="95" text-anchor="middle" style="font-size:16px;font-weight:600;fill:#FFFFFF">Consolidate</text>
+<rect x="1298" y="72" width="158" height="34" rx="17" fill="#F1F4F8"/><text x="1377" y="95" text-anchor="middle" style="font-size:16px;font-weight:600;fill:#8A94A3">Measure &amp; map</text>
+<rect x="1204" y="72" width="85" height="34" rx="17" fill="#F1F4F8"/><text x="1247" y="95" text-anchor="middle" style="font-size:16px;font-weight:600;fill:#8A94A3">Detect</text>
+<rect x="1048" y="72" width="148" height="34" rx="17" fill="#F1F4F8"/><text x="1122" y="95" text-anchor="middle" style="font-size:16px;font-weight:600;fill:#8A94A3">Georeference</text>
+<text x="80" y="252" class="s4-lab">INPUTS</text>
+<text x="660" y="252" class="s4-lab">PROCESS</text>
+<text x="1400" y="252" class="s4-lab">OUTPUTS</text>
+<rect class="s4-in" x="80" y="402" width="460" height="110" rx="14"/>
+<text x="104" y="444" class="s4-t">New reports + coverage</text>
+<text x="104" y="472" class="s4-s">From step 3; the same format future voice, text and</text>
+<text x="104" y="496" class="s4-s">sensor channels will use</text>
+<rect class="s4-in" x="80" y="530" width="460" height="110" rx="14"/>
+<text x="104" y="572" class="s4-t">Reviewer decisions</text>
+<text x="104" y="600" class="s4-s">Verify, reject or correct the type, from the QGIS</text>
+<text x="104" y="624" class="s4-s">review panel</text>
+<rect class="s4-in" x="80" y="658" width="460" height="110" rx="14"/>
+<text x="104" y="700" class="s4-t">Ledger</text>
+<text x="104" y="728" class="s4-s">Every flight and decision recorded once; the same on</text>
+<text x="104" y="752" class="s4-s">the laptop and in SAS</text>
+<rect class="s4-pr" x="660" y="270" width="620" height="86" rx="14"/>
+<circle cx="690" cy="304" r="15" fill="#2563EB"/><text x="690" y="310" text-anchor="middle" style="font-size:16px;font-weight:700;fill:#FFFFFF">1</text>
+<text x="718" y="312" class="s4-t">Replay the ledger</text>
+<text x="718" y="340" class="s4-s">In time order, so every node reaches the same obstacle table</text>
+<rect class="s4-pr" x="660" y="374" width="620" height="86" rx="14"/>
+<circle cx="690" cy="408" r="15" fill="#2563EB"/><text x="690" y="414" text-anchor="middle" style="font-size:16px;font-weight:700;fill:#FFFFFF">2</text>
+<text x="718" y="416" class="s4-t">Apply reviewer decisions</text>
+<text x="718" y="444" class="s4-s">Human decisions always come first</text>
+<rect class="s4-pr" x="660" y="478" width="620" height="86" rx="14"/>
+<circle cx="690" cy="512" r="15" fill="#2563EB"/><text x="690" y="518" text-anchor="middle" style="font-size:16px;font-weight:700;fill:#FFFFFF">3</text>
+<text x="718" y="520" class="s4-t">Match or create</text>
+<text x="718" y="548" class="s4-s">Same type, within location error, still current → merge</text>
+<rect class="s4-pr" x="660" y="582" width="620" height="86" rx="14"/>
+<circle cx="690" cy="616" r="15" fill="#2563EB"/><text x="690" y="622" text-anchor="middle" style="font-size:16px;font-weight:700;fill:#FFFFFF">4</text>
+<text x="718" y="624" class="s4-t">Update confidence</text>
+<text x="718" y="652" class="s4-s">Combined across sightings; fades as evidence ages</text>
+<rect class="s4-pr" x="660" y="686" width="620" height="86" rx="14"/>
+<circle cx="690" cy="720" r="15" fill="#2563EB"/><text x="690" y="726" text-anchor="middle" style="font-size:16px;font-weight:700;fill:#FFFFFF">5</text>
+<text x="718" y="728" class="s4-t">Set status</text>
+<text x="718" y="756" class="s4-s">≥ 0.95 EOC map · 0.50–0.95 review queue · lower: held</text>
+<rect class="s4-pr" x="660" y="790" width="620" height="110" rx="14"/>
+<circle cx="690" cy="824" r="15" fill="#2563EB"/><text x="690" y="830" text-anchor="middle" style="font-size:16px;font-weight:700;fill:#FFFFFF">6</text>
+<text x="718" y="832" class="s4-t">Clear and expire</text>
+<text x="718" y="860" class="s4-s">A clean later pass closes it; stale ones expire; safety-critical never</text>
+<text x="718" y="884" class="s4-s">auto-closed</text>
+<rect class="s4-out" x="1400" y="426" width="440" height="110" rx="14"/>
+<text x="1424" y="468" class="s4-t">Obstacle table</text>
+<text x="1424" y="496" class="s4-s">One record per obstacle, always current; identical</text>
+<text x="1424" y="520" class="s4-s">offline and online</text>
+<rect class="s4-out" x="1400" y="554" width="440" height="86" rx="14"/>
+<text x="1424" y="596" class="s4-t">Review queue</text>
+<text x="1424" y="624" class="s4-s">Uncertain obstacles for a human decision</text>
+<rect class="s4-out" x="1400" y="658" width="440" height="86" rx="14"/>
+<text x="1424" y="700" class="s4-t">Audit trail</text>
+<text x="1424" y="728" class="s4-s">Every change, with its reason</text>
+<path class="s4-ln" d="M540 457 H 600 V 579 H 652" marker-end="url(#s4-a)"/>
+<path class="s4-ln" d="M540 585 H 600 V 579 H 652" marker-end="url(#s4-a)"/>
+<path class="s4-ln" d="M540 713 H 600 V 579 H 652" marker-end="url(#s4-a)"/>
+<path class="s4-ln" d="M1280 579 H 1340 V 481 H 1392" marker-end="url(#s4-a)"/>
+<path class="s4-ln" d="M1280 579 H 1340 V 597 H 1392" marker-end="url(#s4-a)"/>
+<path class="s4-ln" d="M1280 579 H 1340 V 701 H 1392" marker-end="url(#s4-a)"/>
+<line x1="80" y1="944" x2="1840" y2="944" stroke="#E4E7EB" stroke-width="2"/>
+<text x="80" y="986" class="s4-s"><tspan style="font-weight:600;fill:#1F2933">Offline:</tspan> Field laptop: ADIS Python</text>
+<text x="80" y="1020" class="s4-s"><tspan style="font-weight:600;fill:#1F2933">Connected:</tspan> ADIS process batch: SAS Cloud Analytic Services (gateway action set); obstacle tables in CAS; ledger synced through SAS Viya content</text>
+</g>
+<rect x="0" y="6000" width="1920" height="150" fill="#F1F4F8"/><line x1="960.0" y1="6014" x2="960.0" y2="6132" stroke="#2563EB" stroke-width="4" marker-end="url(#flow-a)"/><text x="990.0" y="6062" style="font-size:18px;font-weight:700;fill:#2563EB;letter-spacing:2px">INTO STEP 5</text><text x="990.0" y="6094" style="font-size:24px;fill:#1F2933">Obstacle table + review queue (reviewer decisions come back to step 4)</text>
+<g transform="translate(0 6150)">
+<defs><marker id="s5-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2563EB"/></marker>
+<style>
+text { font-family: "Segoe UI", Inter, Helvetica, Arial, sans-serif; fill: #1F2933; }
+.s5-t { font-size: 24px; font-weight: 600; }
+.s5-s { font-size: 17px; fill: #616E7C; }
+.s5-lab { font-size: 16px; fill: #A3ACB9; letter-spacing: 2px; }
+.s5-in { fill: #FFFFFF; stroke: #2563EB; stroke-width: 2.5; }
+.s5-pr { fill: #FFFFFF; stroke: #C5D3F5; stroke-width: 2; }
+.s5-out { fill: #EFF4FF; stroke: #2563EB; stroke-width: 2.5; }
+.s5-ln { stroke: #2563EB; stroke-width: 3; fill: none; }
+</style></defs>
+<rect width="1920" height="1080" fill="#FFFFFF"/>
+<text x="80" y="96" style="font-size:22px;font-weight:700;fill:#2563EB">ADIS · STEP 5 OF 6</text>
+<text x="80" y="150" style="font-size:44px;font-weight:700">Deliver</text>
+<text x="80" y="192" class="s5-s" style="font-size:22px">One CSV package that any map or dashboard can read.</text>
+<rect x="1713" y="72" width="127" height="34" rx="17" fill="#F1F4F8"/><text x="1776" y="95" text-anchor="middle" style="font-size:16px;font-weight:600;fill:#8A94A3">Prioritize</text>
+<rect x="1610" y="72" width="96" height="34" rx="17" fill="#2563EB"/><text x="1657" y="95" text-anchor="middle" style="font-size:16px;font-weight:600;fill:#FFFFFF">Deliver</text>
+<rect x="1464" y="72" width="138" height="34" rx="17" fill="#F1F4F8"/><text x="1533" y="95" text-anchor="middle" style="font-size:16px;font-weight:600;fill:#8A94A3">Consolidate</text>
+<rect x="1298" y="72" width="158" height="34" rx="17" fill="#F1F4F8"/><text x="1377" y="95" text-anchor="middle" style="font-size:16px;font-weight:600;fill:#8A94A3">Measure &amp; map</text>
+<rect x="1204" y="72" width="85" height="34" rx="17" fill="#F1F4F8"/><text x="1247" y="95" text-anchor="middle" style="font-size:16px;font-weight:600;fill:#8A94A3">Detect</text>
+<rect x="1048" y="72" width="148" height="34" rx="17" fill="#F1F4F8"/><text x="1122" y="95" text-anchor="middle" style="font-size:16px;font-weight:600;fill:#8A94A3">Georeference</text>
+<text x="80" y="252" class="s5-lab">INPUTS</text>
+<text x="660" y="252" class="s5-lab">PROCESS</text>
+<text x="1400" y="252" class="s5-lab">OUTPUTS</text>
+<rect class="s5-in" x="80" y="490" width="460" height="86" rx="14"/>
+<text x="104" y="532" class="s5-t">Obstacle table</text>
+<text x="104" y="560" class="s5-s">From step 4</text>
+<rect class="s5-in" x="80" y="594" width="460" height="86" rx="14"/>
+<text x="104" y="636" class="s5-t">Reports + audit trail</text>
+<text x="104" y="664" class="s5-s">Evidence behind every obstacle</text>
+<rect class="s5-pr" x="660" y="426" width="620" height="110" rx="14"/>
+<circle cx="690" cy="460" r="15" fill="#2563EB"/><text x="690" y="466" text-anchor="middle" style="font-size:16px;font-weight:700;fill:#FFFFFF">1</text>
+<text x="718" y="468" class="s5-t">Export the CSV package</text>
+<text x="718" y="496" class="s5-s">Obstacles, reports and events as CSV, with latitude/longitude +</text>
+<text x="718" y="520" class="s5-s">outline</text>
+<rect class="s5-pr" x="660" y="554" width="620" height="86" rx="14"/>
+<circle cx="690" cy="588" r="15" fill="#2563EB"/><text x="690" y="594" text-anchor="middle" style="font-size:16px;font-weight:700;fill:#FFFFFF">2</text>
+<text x="718" y="596" class="s5-t">Derive map formats</text>
+<text x="718" y="624" class="s5-s">GeoJSON, GeoPackage, shapefile</text>
+<rect class="s5-pr" x="660" y="658" width="620" height="86" rx="14"/>
+<circle cx="690" cy="692" r="15" fill="#2563EB"/><text x="690" y="698" text-anchor="middle" style="font-size:16px;font-weight:700;fill:#FFFFFF">3</text>
+<text x="718" y="700" class="s5-t">Publish</text>
+<text x="718" y="728" class="s5-s">SAS Cloud Analytic Services table; files the GIS reloads on its own</text>
+<rect class="s5-out" x="1400" y="402" width="440" height="110" rx="14"/>
+<text x="1424" y="444" class="s5-t">EOC map</text>
+<text x="1424" y="472" class="s5-s">SAS Visual Analytics (connected); QGIS or ArcGIS</text>
+<text x="1424" y="496" class="s5-s">(offline)</text>
+<rect class="s5-out" x="1400" y="530" width="440" height="110" rx="14"/>
+<text x="1424" y="572" class="s5-t">Review panel</text>
+<text x="1424" y="600" class="s5-s">In QGIS: a list to verify, reject or correct;</text>
+<text x="1424" y="624" class="s5-s">decisions return to step 4</text>
+<rect class="s5-out" x="1400" y="658" width="440" height="110" rx="14"/>
+<text x="1424" y="700" class="s5-t">Shared obstacle table</text>
+<text x="1424" y="728" class="s5-s">In SAS Cloud Analytic Services, for prioritization</text>
+<text x="1424" y="752" class="s5-s">and dashboards</text>
+<path class="s5-ln" d="M540 533 H 600 V 591 H 652" marker-end="url(#s5-a)"/>
+<path class="s5-ln" d="M540 637 H 600 V 591 H 652" marker-end="url(#s5-a)"/>
+<path class="s5-ln" d="M1280 591 H 1340 V 457 H 1392" marker-end="url(#s5-a)"/>
+<path class="s5-ln" d="M1280 591 H 1340 V 585 H 1392" marker-end="url(#s5-a)"/>
+<path class="s5-ln" d="M1280 591 H 1340 V 713 H 1392" marker-end="url(#s5-a)"/>
+<line x1="80" y1="944" x2="1840" y2="944" stroke="#E4E7EB" stroke-width="2"/>
+<text x="80" y="986" class="s5-s"><tspan style="font-weight:600;fill:#1F2933">Offline:</tspan> Field laptop: CSV / GeoJSON files → QGIS (auto-reload + review panel) or ArcGIS</text>
+<text x="80" y="1020" class="s5-s"><tspan style="font-weight:600;fill:#1F2933">Connected:</tspan> SAS Cloud Analytic Services table → SAS Visual Analytics</text>
+</g>
+<rect x="0" y="7230" width="1920" height="150" fill="#F1F4F8"/><line x1="960.0" y1="7244" x2="960.0" y2="7362" stroke="#2563EB" stroke-width="4" marker-end="url(#flow-a)"/><text x="990.0" y="7292" style="font-size:18px;font-weight:700;fill:#2563EB;letter-spacing:2px">INTO STEP 6</text><text x="990.0" y="7324" style="font-size:24px;fill:#1F2933">Obstacles on the map, for the clearing order</text>
+<g transform="translate(0 7380)">
+<defs><marker id="s6-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2563EB"/></marker>
+<style>
+text { font-family: "Segoe UI", Inter, Helvetica, Arial, sans-serif; fill: #1F2933; }
+.s6-t { font-size: 24px; font-weight: 600; }
+.s6-s { font-size: 17px; fill: #616E7C; }
+.s6-lab { font-size: 16px; fill: #A3ACB9; letter-spacing: 2px; }
+.s6-in { fill: #FFFFFF; stroke: #2563EB; stroke-width: 2.5; }
+.s6-pr { fill: #FFFFFF; stroke: #C5D3F5; stroke-width: 2; }
+.s6-out { fill: #EFF4FF; stroke: #2563EB; stroke-width: 2.5; }
+.s6-ln { stroke: #2563EB; stroke-width: 3; fill: none; }
+</style></defs>
+<rect width="1920" height="1080" fill="#FFFFFF"/>
+<text x="80" y="96" style="font-size:22px;font-weight:700;fill:#2563EB">ADIS · STEP 6 OF 6</text>
+<text x="80" y="150" style="font-size:44px;font-weight:700">Prioritize</text>
+<text x="80" y="192" class="s6-s" style="font-size:22px">Rank which obstacle to clear first by its effect on emergency response.</text>
+<rect x="1713" y="72" width="127" height="34" rx="17" fill="#2563EB"/><text x="1776" y="95" text-anchor="middle" style="font-size:16px;font-weight:600;fill:#FFFFFF">Prioritize</text>
+<rect x="1610" y="72" width="96" height="34" rx="17" fill="#F1F4F8"/><text x="1657" y="95" text-anchor="middle" style="font-size:16px;font-weight:600;fill:#8A94A3">Deliver</text>
+<rect x="1464" y="72" width="138" height="34" rx="17" fill="#F1F4F8"/><text x="1533" y="95" text-anchor="middle" style="font-size:16px;font-weight:600;fill:#8A94A3">Consolidate</text>
+<rect x="1298" y="72" width="158" height="34" rx="17" fill="#F1F4F8"/><text x="1377" y="95" text-anchor="middle" style="font-size:16px;font-weight:600;fill:#8A94A3">Measure &amp; map</text>
+<rect x="1204" y="72" width="85" height="34" rx="17" fill="#F1F4F8"/><text x="1247" y="95" text-anchor="middle" style="font-size:16px;font-weight:600;fill:#8A94A3">Detect</text>
+<rect x="1048" y="72" width="148" height="34" rx="17" fill="#F1F4F8"/><text x="1122" y="95" text-anchor="middle" style="font-size:16px;font-weight:600;fill:#8A94A3">Georeference</text>
+<text x="80" y="252" class="s6-lab">INPUTS</text>
+<text x="660" y="252" class="s6-lab">PROCESS</text>
+<text x="1400" y="252" class="s6-lab">OUTPUTS</text>
+<rect class="s6-in" x="80" y="426" width="460" height="86" rx="14"/>
+<text x="104" y="468" class="s6-t">Obstacles on the map</text>
+<text x="104" y="496" class="s6-s">Active and verified only, from the obstacle table</text>
+<rect class="s6-in" x="80" y="530" width="460" height="110" rx="14"/>
+<text x="104" y="572" class="s6-t">Road network</text>
+<text x="104" y="600" class="s6-s">OpenStreetMap roads with travel times, prepared on the</text>
+<text x="104" y="624" class="s6-s">laptop</text>
+<rect class="s6-in" x="80" y="658" width="460" height="86" rx="14"/>
+<text x="104" y="700" class="s6-t">Emergency facilities</text>
+<text x="104" y="728" class="s6-s">Hospitals, fire and EMS stations</text>
+<rect class="s6-pr" x="660" y="334" width="620" height="86" rx="14"/>
+<circle cx="690" cy="368" r="15" fill="#2563EB"/><text x="690" y="374" text-anchor="middle" style="font-size:16px;font-weight:700;fill:#FFFFFF">1</text>
+<text x="718" y="376" class="s6-t">Snap to roads</text>
+<text x="718" y="404" class="s6-s">Each obstacle to its road segment (within 25 m)</text>
+<rect class="s6-pr" x="660" y="438" width="620" height="86" rx="14"/>
+<circle cx="690" cy="472" r="15" fill="#2563EB"/><text x="690" y="478" text-anchor="middle" style="font-size:16px;font-weight:700;fill:#FFFFFF">2</text>
+<text x="718" y="480" class="s6-t">Apply obstacles</text>
+<text x="718" y="508" class="s6-s">Blocked segments closed; partly blocked ones slowed 3×</text>
+<rect class="s6-pr" x="660" y="542" width="620" height="86" rx="14"/>
+<circle cx="690" cy="576" r="15" fill="#2563EB"/><text x="690" y="582" text-anchor="middle" style="font-size:16px;font-weight:700;fill:#FFFFFF">3</text>
+<text x="718" y="584" class="s6-t">Measure response</text>
+<text x="718" y="612" class="s6-s">Shortest time from the nearest facility to every intersection</text>
+<rect class="s6-pr" x="660" y="646" width="620" height="86" rx="14"/>
+<circle cx="690" cy="680" r="15" fill="#2563EB"/><text x="690" y="686" text-anchor="middle" style="font-size:16px;font-weight:700;fill:#FFFFFF">4</text>
+<text x="718" y="688" class="s6-t">Score each obstacle</text>
+<text x="718" y="716" class="s6-s">Its impact on its own → priority score 0–100</text>
+<rect class="s6-pr" x="660" y="750" width="620" height="86" rx="14"/>
+<circle cx="690" cy="784" r="15" fill="#2563EB"/><text x="690" y="790" text-anchor="middle" style="font-size:16px;font-weight:700;fill:#FFFFFF">5</text>
+<text x="718" y="792" class="s6-t">Plan the clearing order</text>
+<text x="718" y="820" class="s6-s">Repeatedly pick the obstacle whose clearing helps most</text>
+<rect class="s6-out" x="1400" y="438" width="440" height="86" rx="14"/>
+<text x="1424" y="480" class="s6-t">Clearing priority list</text>
+<text x="1424" y="508" class="s6-s">Which road first, second, third</text>
+<rect class="s6-out" x="1400" y="542" width="440" height="86" rx="14"/>
+<text x="1424" y="584" class="s6-t">Priority scores</text>
+<text x="1424" y="612" class="s6-s">Back in the obstacle table: map + review order</text>
+<rect class="s6-out" x="1400" y="646" width="440" height="86" rx="14"/>
+<text x="1424" y="688" class="s6-t">Recovery curve</text>
+<text x="1424" y="716" class="s6-s">Response time as each obstacle is cleared</text>
+<path class="s6-ln" d="M540 469 H 600 V 585 H 652" marker-end="url(#s6-a)"/>
+<path class="s6-ln" d="M540 585 H 600 V 585 H 652" marker-end="url(#s6-a)"/>
+<path class="s6-ln" d="M540 701 H 600 V 585 H 652" marker-end="url(#s6-a)"/>
+<path class="s6-ln" d="M1280 585 H 1340 V 481 H 1392" marker-end="url(#s6-a)"/>
+<path class="s6-ln" d="M1280 585 H 1340 V 585 H 1392" marker-end="url(#s6-a)"/>
+<path class="s6-ln" d="M1280 585 H 1340 V 689 H 1392" marker-end="url(#s6-a)"/>
+<line x1="80" y1="944" x2="1840" y2="944" stroke="#E4E7EB" stroke-width="2"/>
+<text x="80" y="986" class="s6-s"><tspan style="font-weight:600;fill:#1F2933">Offline:</tspan> Field laptop: networkx (same method)</text>
+<text x="80" y="1020" class="s6-s"><tspan style="font-weight:600;fill:#1F2933">Connected:</tspan> SAS Optimization: optNetwork action set in SAS Cloud Analytic Services</text>
+</g>
+</svg>

@@ -1,0 +1,12 @@
+class_id,class,pct_of_valid,area_m2
+0,Background,33.66,1615.7
+1,Water,21.18,1016.4
+2,Building_No_Damage,1.89,90.9
+3,Building_Minor_Damage,7.27,349.1
+4,Building_Major_Damage,7.75,372.2
+5,Building_Total_Destruction,0.01,0.4
+6,Vehicle,0.3,14.6
+7,Road-Clear,2.7,129.8
+8,Road-Blocked,25.23,1210.9
+9,Tree,0.0,0.0
+10,Pool,0.0,0.0

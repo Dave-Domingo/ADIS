@@ -1,0 +1,1 @@
+cv/runs/b3_cityscapes_balanced/best/epoch27_rb0.329|2|0.3366|P 0.455 R 0.565 RC 0.733 Veh 0.658 found 58/83 real 107/400 neg 75/386

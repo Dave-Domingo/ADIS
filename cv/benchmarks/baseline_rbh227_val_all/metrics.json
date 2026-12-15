@@ -1,0 +1,155 @@
+{
+  "classes": {
+    "Background": {
+      "iou": 0.8486089343068925,
+      "precision": 0.9337781129534429,
+      "recall": 0.9029501348556919,
+      "label_px": 2764409086,
+      "pred_px": 2673144211
+    },
+    "Water": {
+      "iou": 0.8618087857138875,
+      "precision": 0.9043197463674506,
+      "recall": 0.9482747978659584,
+      "label_px": 468215048,
+      "pred_px": 490972946
+    },
+    "Building_No_Damage": {
+      "iou": 0.6498796696361145,
+      "precision": 0.8323937939038959,
+      "recall": 0.7477239658628191,
+      "label_px": 131636646,
+      "pred_px": 118246767
+    },
+    "Building_Minor_Damage": {
+      "iou": 0.5500372483024191,
+      "precision": 0.6710243421574619,
+      "recall": 0.7531255905631721,
+      "label_px": 131791574,
+      "pred_px": 147916552
+    },
+    "Building_Major_Damage": {
+      "iou": 0.573085513470776,
+      "precision": 0.7029690770918291,
+      "recall": 0.7561993564813361,
+      "label_px": 90302276,
+      "pred_px": 97140152
+    },
+    "Building_Total_Destruction": {
+      "iou": 0.5820189647803264,
+      "precision": 0.6339438544054875,
+      "recall": 0.8766313910160825,
+      "label_px": 67007694,
+      "pred_px": 92659701
+    },
+    "Vehicle": {
+      "iou": 0.7298298230595205,
+      "precision": 0.8262089841559057,
+      "recall": 0.8621916767198486,
+      "label_px": 19348766,
+      "pred_px": 20191435
+    },
+    "Road-Clear": {
+      "iou": 0.7606198126475165,
+      "precision": 0.8879217439760303,
+      "recall": 0.841402460590677,
+      "label_px": 381574558,
+      "pred_px": 361583410
+    },
+    "Road-Blocked": {
+      "iou": 0.3916677274004713,
+      "precision": 0.5086539920693045,
+      "recall": 0.6300357165233947,
+      "label_px": 76354576,
+      "pred_px": 94575312
+    },
+    "Tree": {
+      "iou": 0.8145651732047253,
+      "precision": 0.8862308512263691,
+      "recall": 0.9096907396291588,
+      "label_px": 1261653761,
+      "pred_px": 1295051669
+    },
+    "Pool": {
+      "iou": 0.6922947898801219,
+      "precision": 0.7219898722372741,
+      "recall": 0.943921273884868,
+      "label_px": 2641055,
+      "pred_px": 3452885
+    }
+  },
+  "groups": {
+    "blocked": {
+      "Road-Blocked": {
+        "iou": 0.5305054200015569,
+        "precision": 0.7705446810698575,
+        "recall": 0.6300357165233947,
+        "label_px": 76354576,
+        "pred_px": 62431305
+      },
+      "Road-Clear": {
+        "iou": 0.5529879666687859,
+        "precision": 0.6742776551689333,
+        "recall": 0.754552380039572,
+        "label_px": 29464258,
+        "pred_px": 32972064
+      },
+      "Vehicle": {
+        "iou": 0.5813727849922096,
+        "precision": 0.7066068546912602,
+        "recall": 0.766370067342659,
+        "label_px": 2130596,
+        "pred_px": 2310797
+      }
+    },
+    "control": {
+      "Road-Blocked": {
+        "iou": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "label_px": 0,
+        "pred_px": 32144007
+      },
+      "Road-Clear": {
+        "iou": 0.7824781864810386,
+        "precision": 0.9093582727359633,
+        "recall": 0.848669993465116,
+        "label_px": 352110300,
+        "pred_px": 328611346
+      },
+      "Vehicle": {
+        "iou": 0.7506261568989383,
+        "precision": 0.8416657168497008,
+        "recall": 0.8740487519869998,
+        "label_px": 17218170,
+        "pred_px": 17880638
+      }
+    }
+  },
+  "confusion": {
+    "blocked_label_predicted_clear_pct": 10.722701151532817,
+    "clear_label_predicted_blocked_pct": 5.758076774080939
+  },
+  "blobs": {
+    "label_blobs": 83,
+    "label_blobs_found": 60.0,
+    "pred_blobs": 216,
+    "pred_blobs_real": 80.0,
+    "min_blob_px": 2000,
+    "match_threshold": 0.25
+  },
+  "image_level": {
+    "blocked_images_flagged": 54.0,
+    "blocked_images": 63,
+    "control_images_flagged": 55.0,
+    "control_images": 386,
+    "by_negative_group": {
+      "control": {
+        "flagged": 55.0,
+        "images": 386
+      }
+    },
+    "flag_threshold_pct": 0.5
+  },
+  "mean_iou_present_classes": 0.6776742220366155
+}

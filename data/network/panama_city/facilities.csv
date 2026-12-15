@@ -1,0 +1,10 @@
+facility_id,kind,name,node_id,lon,lat,snap_m
+F1,hospital,Ascension Sacred Heart Bay Hospital,N95848426,-85.6483558,30.1594034,78.1
+F2,hospital,,N95847406,-85.666296,30.1863859,233.6
+F3,hospital,,N95789369,-85.6649155,30.1868894,172.3
+F4,fire_station,Panama City Fire Prevention,N95830222,-85.6520163,30.1578205,40.1
+F5,hospital,Emerald Coast Behavioral Hospital,N13121276738,-85.6571009,30.1844237,266.8
+F6,fire_station,,N95830222,-85.6520047,30.1576638,46.7
+F7,fire_station,,N95842702,-85.632684,30.1588093,42.6
+F8,fire_station,,N95853846,-85.6633957,30.1821105,72.5
+F9,hospital,,N7406474301,-85.6658917,30.1882773,65.8

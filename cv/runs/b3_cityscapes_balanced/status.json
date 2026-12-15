@@ -1,0 +1,65 @@
+{
+  "state": "finished",
+  "epochs": 28,
+  "steps": 12572,
+  "gpu_hours": 7.509399763147036,
+  "best": [
+    [
+      0.32930634377879386,
+      "epoch27_rb0.329"
+    ],
+    [
+      0.3253299761426298,
+      "epoch25_rb0.325"
+    ],
+    [
+      0.3055919055474678,
+      "epoch19_rb0.306"
+    ],
+    [
+      0.3030432467481338,
+      "epoch21_rb0.303"
+    ],
+    [
+      0.3000651758583101,
+      "epoch17_rb0.300"
+    ],
+    [
+      0.2910161139232541,
+      "epoch23_rb0.291"
+    ],
+    [
+      0.28077785281899226,
+      "epoch05_rb0.281"
+    ],
+    [
+      0.26088947417598124,
+      "epoch11_rb0.261"
+    ],
+    [
+      0.2560725992089256,
+      "epoch15_rb0.256"
+    ],
+    [
+      0.24170728920590656,
+      "epoch09_rb0.242"
+    ]
+  ],
+  "model_parameters": 47230923,
+  "init_weights": "nvidia/segformer-b3-finetuned-cityscapes-1024-1024",
+  "init_license": "NVIDIA Source Code License for SegFormer (non-commercial; D12)",
+  "parent_checkpoint_sha256": null,
+  "training_data": "RescueNet train split, 3,595 images (Figshare, CC0)",
+  "crop_mix": {
+    "mix_blocked": 0.3,
+    "mix_vehicle": 0.15,
+    "mix_road": 0.2,
+    "mix_hardneg": 0.35
+  },
+  "validation_data": "RescueNet val split; per-epoch selection on selection_val_all.csv",
+  "code_sha256": "12530e347352dadd20ab2a4ba3131c081920ce2f2fd1f32b598fc61fd9a39213",
+  "config_sha256": "86cdfeb22108ee19273548b14ef6533ed0059302874d61132be5e42453d55432",
+  "torch": "2.14.1+cu130",
+  "gpu": "NVIDIA GeForce RTX 5070 Ti",
+  "updated": "2026-10-15T17:18:01"
+}

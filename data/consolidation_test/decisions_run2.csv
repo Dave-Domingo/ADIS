@@ -1,0 +1,3 @@
+obstacle_id,decision,reviewer,decided_at,note
+0c4efe03-1a5b-4c6e-bdab-11b8aaa6b6f8,verify,reviewer_1,2026-10-10T19:00:00+00:00,confirmed on imagery
+91f2bccf-8a4b-4658-b25a-fdbf94fa6d27,reject,reviewer_1,2026-10-10T19:05:00+00:00,"parked, not obstructing"

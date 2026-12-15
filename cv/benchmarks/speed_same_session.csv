@@ -1,0 +1,4 @@
+model,file,file_mb,provider,images,sec_mean,sec_median
+baseline,cv/models/rescuenet-segformer/segformer_1024x1024.onnx,256.7,CUDAExecutionProvider,60,1.62,1.612
+champion,cv/models/keylucent-b2-run1b-ep07/segformer_1024x1024_fp16.onnx,55.1,CUDAExecutionProvider,60,0.738,0.738
+challenger_b3,cv/models/adis-b3-balanced-ep27/segformer_1024x1024_fp16.onnx,95.2,CUDAExecutionProvider,60,0.91,0.911

@@ -1,0 +1,1 @@
+cv/runs/b2_cityscapes_rb3/best/epoch39_rb0.455|5|0.4781

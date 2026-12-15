@@ -1,0 +1,9 @@
+2026-10-14 12:12:21 START mode=probe init=nvidia/segformer-b2-finetuned-cityscapes-1024-1024 steps/epoch=450
+2026-10-14 12:13:19 epoch 0 step 50 sample 400/3595 loss 2.3686 lr 6.67e-06 peakVRAM 11.4GB
+2026-10-14 12:13:51 epoch 0 step 100 sample 800/3595 loss 2.0508 lr 1.33e-05 peakVRAM 11.4GB
+2026-10-14 12:14:25 epoch 0 step 150 sample 1200/3595 loss 1.8096 lr 2.00e-05 peakVRAM 11.4GB
+2026-10-14 12:14:58 epoch 0 step 200 sample 1600/3595 loss 1.6482 lr 2.67e-05 peakVRAM 11.4GB
+2026-10-14 12:15:32 epoch 0 step 250 sample 2000/3595 loss 1.5337 lr 3.33e-05 peakVRAM 11.4GB
+2026-10-14 12:16:05 epoch 0 step 300 sample 2400/3595 loss 1.4529 lr 4.00e-05 peakVRAM 11.4GB
+2026-10-14 12:18:46 PROBE 300 steps: 0.75 s/step (0.094 s/crop), peak VRAM 11.4 GB, val-fast 2.7 min (163 imgs), est. epoch 8.3 min incl. val, epochs in 8 h budget: 40
+2026-10-14 12:18:46 PROBE val-fast after 300 steps: RB IoU 0.162 RC IoU 0.377 Veh IoU 0.000 mIoU 0.196 (not meaningful yet, wiring check only)

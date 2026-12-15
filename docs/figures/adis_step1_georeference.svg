@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2563EB"/></marker>
+<style>
+text { font-family: "Segoe UI", Inter, Helvetica, Arial, sans-serif; fill: #1F2933; }
+.t { font-size: 24px; font-weight: 600; }
+.s { font-size: 17px; fill: #616E7C; }
+.lab { font-size: 16px; fill: #A3ACB9; letter-spacing: 2px; }
+.in { fill: #FFFFFF; stroke: #2563EB; stroke-width: 2.5; }
+.pr { fill: #FFFFFF; stroke: #C5D3F5; stroke-width: 2; }
+.out { fill: #EFF4FF; stroke: #2563EB; stroke-width: 2.5; }
+.ln { stroke: #2563EB; stroke-width: 3; fill: none; }
+</style></defs>
+<rect width="1920" height="1080" fill="#FFFFFF"/>
+<text x="80" y="96" style="font-size:22px;font-weight:700;fill:#2563EB">ADIS · STEP 1 OF 6</text>
+<text x="80" y="150" style="font-size:44px;font-weight:700">Georeference</text>
+<text x="80" y="192" class="s" style="font-size:22px">Turn drone photos into an image with a known map position and ground scale.</text>
+<rect x="1713" y="72" width="127" height="34" rx="17" fill="#F1F4F8"/><text x="1776" y="95" text-anchor="middle" style="font-size:16px;font-weight:600;fill:#8A94A3">Prioritize</text>
+<rect x="1610" y="72" width="96" height="34" rx="17" fill="#F1F4F8"/><text x="1657" y="95" text-anchor="middle" style="font-size:16px;font-weight:600;fill:#8A94A3">Deliver</text>
+<rect x="1464" y="72" width="138" height="34" rx="17" fill="#F1F4F8"/><text x="1533" y="95" text-anchor="middle" style="font-size:16px;font-weight:600;fill:#8A94A3">Consolidate</text>
+<rect x="1298" y="72" width="158" height="34" rx="17" fill="#F1F4F8"/><text x="1377" y="95" text-anchor="middle" style="font-size:16px;font-weight:600;fill:#8A94A3">Measure &amp; map</text>
+<rect x="1204" y="72" width="85" height="34" rx="17" fill="#F1F4F8"/><text x="1247" y="95" text-anchor="middle" style="font-size:16px;font-weight:600;fill:#8A94A3">Detect</text>
+<rect x="1048" y="72" width="148" height="34" rx="17" fill="#2563EB"/><text x="1122" y="95" text-anchor="middle" style="font-size:16px;font-weight:600;fill:#FFFFFF">Georeference</text>
+<text x="80" y="252" class="lab">INPUTS</text>
+<text x="660" y="252" class="lab">PROCESS</text>
+<text x="1400" y="252" class="lab">OUTPUTS</text>
+<rect class="in" x="80" y="426" width="460" height="110" rx="14"/>
+<text x="104" y="468" class="t">Single photo · fast lane</text>
+<text x="104" y="496" class="s">JPEG + drone metadata: GPS, altitude, camera angle,</text>
+<text x="104" y="520" class="s">heading</text>
+<rect class="in" x="80" y="554" width="460" height="86" rx="14"/>
+<text x="104" y="596" class="t">Photo set · survey lane</text>
+<text x="104" y="624" class="s">Overlapping photos from a lawn-mower flight</text>
+<rect class="in" x="80" y="658" width="460" height="86" rx="14"/>
+<text x="104" y="700" class="t">Georeferenced image</text>
+<text x="104" y="728" class="s">A GeoTIFF from another source passes through</text>
+<rect class="pr" x="660" y="390" width="620" height="110" rx="14"/>
+<circle cx="690" cy="424" r="15" fill="#2563EB"/><text x="690" y="430" text-anchor="middle" style="font-size:16px;font-weight:700;fill:#FFFFFF">1</text>
+<text x="718" y="432" class="t">Drop in the inbox</text>
+<text x="718" y="460" class="s">The folder picks the lane (fast or survey); photos whose scale can't</text>
+<text x="718" y="484" class="s">be measured are set aside</text>
+<rect class="pr" x="660" y="518" width="282" height="158" rx="14"/>
+<circle cx="690" cy="552" r="15" fill="#2563EB"/><text x="690" y="558" text-anchor="middle" style="font-size:15px;font-weight:700;fill:#FFFFFF">2a</text>
+<text x="718" y="560" class="t">Fast lane</text>
+<text x="718" y="588" class="s">One photo: scale from</text>
+<text x="718" y="612" class="s">altitude + camera, position</text>
+<text x="718" y="636" class="s">from GPS, rotated north-up,</text>
+<text x="718" y="660" class="s">resampled to 2 cm</text>
+<rect class="pr" x="998" y="518" width="282" height="158" rx="14"/>
+<circle cx="1028" cy="552" r="15" fill="#2563EB"/><text x="1028" y="558" text-anchor="middle" style="font-size:15px;font-weight:700;fill:#FFFFFF">2b</text>
+<text x="1056" y="560" class="t">Survey lane</text>
+<text x="1056" y="588" class="s">Photo set: OpenDroneMap</text>
+<text x="1056" y="612" class="s">stitches an orthomosaic at</text>
+<text x="1056" y="636" class="s">~2 cm per pixel</text>
+<rect x="948" y="582" width="44" height="30" rx="15" fill="#1F2933"/><text x="970" y="603" text-anchor="middle" style="font-size:15px;font-weight:700;fill:#FFFFFF">OR</text>
+<rect class="pr" x="660" y="694" width="620" height="86" rx="14"/>
+<circle cx="690" cy="728" r="15" fill="#2563EB"/><text x="690" y="734" text-anchor="middle" style="font-size:16px;font-weight:700;fill:#FFFFFF">3</text>
+<text x="718" y="736" class="t">Validate</text>
+<text x="718" y="764" class="s">Map projection, pixel size, north-up orientation, coverage</text>
+<rect class="out" x="1400" y="438" width="440" height="86" rx="14"/>
+<text x="1424" y="480" class="t">Georeferenced image</text>
+<text x="1424" y="508" class="s">GeoTIFF: pixels + map position + scale</text>
+<rect class="out" x="1400" y="542" width="440" height="86" rx="14"/>
+<text x="1424" y="584" class="t">Provenance</text>
+<text x="1424" y="612" class="s">Lane, source fingerprint, scale, location error</text>
+<rect class="out" x="1400" y="646" width="440" height="86" rx="14"/>
+<text x="1424" y="688" class="t">Original photos</text>
+<text x="1424" y="716" class="s">Kept unchanged as evidence</text>
+<path class="ln" d="M540 481 H 600 V 591 H 652" marker-end="url(#a)"/>
+<path class="ln" d="M540 597 H 600 V 591 H 652" marker-end="url(#a)"/>
+<path class="ln" d="M540 701 H 600 V 591 H 652" marker-end="url(#a)"/>
+<path class="ln" d="M1280 591 H 1340 V 481 H 1392" marker-end="url(#a)"/>
+<path class="ln" d="M1280 591 H 1340 V 585 H 1392" marker-end="url(#a)"/>
+<path class="ln" d="M1280 591 H 1340 V 689 H 1392" marker-end="url(#a)"/>
+<line x1="80" y1="944" x2="1840" y2="944" stroke="#E4E7EB" stroke-width="2"/>
+<text x="80" y="986" class="s"><tspan style="font-weight:600;fill:#1F2933">Offline:</tspan> Field laptop: ADIS inbox → fast-lane georeferencing (single photo) or OpenDroneMap (survey)</text>
+<text x="80" y="1020" class="s"><tspan style="font-weight:600;fill:#1F2933">Connected:</tspan> Field laptop (photogrammetry needs no cloud)</text>
+</svg>

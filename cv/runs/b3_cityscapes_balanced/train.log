@@ -1,0 +1,371 @@
+2026-10-15 09:46:33 START mode=train init=nvidia/segformer-b3-finetuned-cityscapes-1024-1024 steps/epoch=450
+2026-10-15 09:47:58 epoch 0 step 50 sample 400/3595 loss 2.4027 lr 6.67e-06 peakVRAM 8.2GB GPU 62.0C 179.38W
+2026-10-15 09:49:04 epoch 0 step 100 sample 800/3595 loss 2.1468 lr 1.33e-05 peakVRAM 8.2GB GPU 61.0C 173.51W
+2026-10-15 09:50:09 epoch 0 step 150 sample 1200/3595 loss 1.9233 lr 2.00e-05 peakVRAM 8.2GB GPU 61.0C 177.19W
+2026-10-15 09:51:15 epoch 0 step 200 sample 1600/3595 loss 1.7640 lr 2.67e-05 peakVRAM 8.2GB GPU 61.0C 178.67W
+2026-10-15 09:51:16 checkpoint saved (safety) epoch 0 sample 1600 step 200
+2026-10-15 09:52:23 epoch 0 step 250 sample 2000/3595 loss 1.6635 lr 3.33e-05 peakVRAM 8.2GB GPU 61.0C 175.75W
+2026-10-15 09:53:29 epoch 0 step 300 sample 2400/3595 loss 1.5831 lr 4.00e-05 peakVRAM 8.2GB GPU 61.0C 172.82W
+2026-10-15 09:54:35 epoch 0 step 350 sample 2800/3595 loss 1.5193 lr 4.67e-05 peakVRAM 8.2GB GPU 60.0C 177.91W
+2026-10-15 09:55:40 epoch 0 step 400 sample 3200/3595 loss 1.4645 lr 5.33e-05 peakVRAM 8.2GB GPU 61.0C 180.12W
+2026-10-15 09:55:40 checkpoint saved (safety) epoch 0 sample 3200 step 400
+2026-10-15 09:56:56 EPOCH 0 done: train loss 1.4216 | validation skipped (val_every=2) | 10.4 min | GPU 0.17 h
+2026-10-15 09:56:56 checkpoint saved (epoch end) epoch 1 sample 0 step 449
+2026-10-15 09:57:16 epoch 1 step 450 sample 8/3595 loss 0.8915 lr 6.00e-05 peakVRAM 8.2GB GPU 59.0C 175.7W
+2026-10-15 09:58:38 epoch 1 step 500 sample 408/3595 loss 1.0239 lr 5.98e-05 peakVRAM 8.2GB GPU 61.0C 178.14W
+2026-10-15 09:59:59 epoch 1 step 550 sample 808/3595 loss 1.0224 lr 5.95e-05 peakVRAM 8.2GB GPU 60.0C 177.24W
+2026-10-15 10:01:20 epoch 1 step 600 sample 1208/3595 loss 1.0117 lr 5.93e-05 peakVRAM 8.2GB GPU 61.0C 179.03W
+2026-10-15 10:01:21 checkpoint saved (safety) epoch 1 sample 1208 step 600
+2026-10-15 10:02:42 epoch 1 step 650 sample 1608/3595 loss 1.0032 lr 5.90e-05 peakVRAM 8.2GB GPU 61.0C 179.14W
+2026-10-15 10:04:03 epoch 1 step 700 sample 2008/3595 loss 0.9999 lr 5.88e-05 peakVRAM 8.2GB GPU 61.0C 178.86W
+2026-10-15 10:05:25 epoch 1 step 750 sample 2408/3595 loss 0.9833 lr 5.85e-05 peakVRAM 8.2GB GPU 61.0C 176.41W
+2026-10-15 10:06:47 epoch 1 step 800 sample 2808/3595 loss 0.9632 lr 5.83e-05 peakVRAM 8.2GB GPU 61.0C 178.95W
+2026-10-15 10:06:47 checkpoint saved (safety) epoch 1 sample 2808 step 800
+2026-10-15 10:08:08 epoch 1 step 850 sample 3208/3595 loss 0.9542 lr 5.80e-05 peakVRAM 8.2GB GPU 60.0C 178.1W
+2026-10-15 10:20:28 EPOCH 1 done: train loss 0.9435 | val-fast RB IoU 0.190 (P 0.338 R 0.302) RC 0.665 Veh 0.593 mIoU 0.354 | blockages found 37/83, blobs real 123/579, no-blockage imgs flagged 93/386 | 23.5 min | GPU 0.56 h
+2026-10-15 10:20:29 checkpoint saved (epoch end) epoch 2 sample 0 step 898
+2026-10-15 10:20:51 epoch 2 step 900 sample 16/3595 loss 0.9963 lr 5.78e-05 peakVRAM 8.2GB GPU 61.0C 177.31W
+2026-10-15 10:22:13 epoch 2 step 950 sample 416/3595 loss 0.8475 lr 5.75e-05 peakVRAM 8.2GB GPU 61.0C 177.15W
+2026-10-15 10:23:34 epoch 2 step 1000 sample 816/3595 loss 0.8190 lr 5.73e-05 peakVRAM 8.2GB GPU 62.0C 177.44W
+2026-10-15 10:23:35 checkpoint saved (safety) epoch 2 sample 816 step 1000
+2026-10-15 10:24:56 epoch 2 step 1050 sample 1216/3595 loss 0.8022 lr 5.70e-05 peakVRAM 8.2GB GPU 61.0C 177.8W
+2026-10-15 10:26:18 epoch 2 step 1100 sample 1616/3595 loss 0.8061 lr 5.68e-05 peakVRAM 8.2GB GPU 61.0C 179.71W
+2026-10-15 10:27:39 epoch 2 step 1150 sample 2016/3595 loss 0.8013 lr 5.65e-05 peakVRAM 8.2GB GPU 61.0C 178.86W
+2026-10-15 10:29:00 epoch 2 step 1200 sample 2416/3595 loss 0.8013 lr 5.63e-05 peakVRAM 8.2GB GPU 61.0C 177.3W
+2026-10-15 10:29:01 checkpoint saved (safety) epoch 2 sample 2416 step 1200
+2026-10-15 10:30:22 epoch 2 step 1250 sample 2816/3595 loss 0.8056 lr 5.61e-05 peakVRAM 8.2GB GPU 61.0C 179.48W
+2026-10-15 10:31:43 epoch 2 step 1300 sample 3216/3595 loss 0.7951 lr 5.58e-05 peakVRAM 8.2GB GPU 61.0C 177.12W
+2026-10-15 10:33:01 EPOCH 2 done: train loss 0.7902 | validation skipped (val_every=2) | 12.5 min | GPU 0.77 h
+2026-10-15 10:33:02 checkpoint saved (epoch end) epoch 3 sample 0 step 1347
+2026-10-15 10:33:25 epoch 3 step 1350 sample 24/3595 loss 0.6973 lr 5.56e-05 peakVRAM 8.2GB GPU 59.0C 176.67W
+2026-10-15 10:34:47 epoch 3 step 1400 sample 424/3595 loss 0.7424 lr 5.53e-05 peakVRAM 8.2GB GPU 60.0C 178.08W
+2026-10-15 10:34:47 checkpoint saved (safety) epoch 3 sample 424 step 1400
+2026-10-15 10:36:08 epoch 3 step 1450 sample 824/3595 loss 0.7211 lr 5.51e-05 peakVRAM 8.2GB GPU 60.0C 177.88W
+2026-10-15 10:37:30 epoch 3 step 1500 sample 1224/3595 loss 0.7199 lr 5.48e-05 peakVRAM 8.2GB GPU 60.0C 177.96W
+2026-10-15 10:38:51 epoch 3 step 1550 sample 1624/3595 loss 0.7072 lr 5.46e-05 peakVRAM 8.2GB GPU 60.0C 178.13W
+2026-10-15 10:40:12 epoch 3 step 1600 sample 2024/3595 loss 0.7019 lr 5.43e-05 peakVRAM 8.2GB GPU 61.0C 176.68W
+2026-10-15 10:40:13 checkpoint saved (safety) epoch 3 sample 2024 step 1600
+2026-10-15 10:41:34 epoch 3 step 1650 sample 2424/3595 loss 0.7014 lr 5.41e-05 peakVRAM 8.2GB GPU 60.0C 177.97W
+2026-10-15 10:42:55 epoch 3 step 1700 sample 2824/3595 loss 0.6978 lr 5.38e-05 peakVRAM 8.2GB GPU 61.0C 177.78W
+2026-10-15 10:44:16 epoch 3 step 1750 sample 3224/3595 loss 0.6995 lr 5.36e-05 peakVRAM 8.2GB GPU 61.0C 178.3W
+2026-10-15 10:56:31 EPOCH 3 done: train loss 0.6987 | val-fast RB IoU 0.166 (P 0.216 R 0.418) RC 0.660 Veh 0.604 mIoU 0.420 | blockages found 44/83, blobs real 153/1313, no-blockage imgs flagged 140/386 | 23.5 min | GPU 1.16 h
+2026-10-15 10:56:32 checkpoint saved (epoch end) epoch 4 sample 0 step 1796
+2026-10-15 10:56:56 epoch 4 step 1800 sample 32/3595 loss 0.6780 lr 5.33e-05 peakVRAM 8.2GB GPU 60.0C 176.23W
+2026-10-15 10:56:56 checkpoint saved (safety) epoch 4 sample 32 step 1800
+2026-10-15 10:58:09 epoch 4 step 1850 sample 432/3595 loss 0.6197 lr 5.31e-05 peakVRAM 8.2GB GPU 59.0C 178.81W
+2026-10-15 10:59:24 epoch 4 step 1900 sample 832/3595 loss 0.6315 lr 5.28e-05 peakVRAM 8.2GB GPU 60.0C 176.06W
+2026-10-15 11:00:37 epoch 4 step 1950 sample 1232/3595 loss 0.6313 lr 5.26e-05 peakVRAM 8.2GB GPU 60.0C 179.24W
+2026-10-15 11:01:55 epoch 4 step 2000 sample 1632/3595 loss 0.6394 lr 5.24e-05 peakVRAM 8.2GB GPU 59.0C 177.18W
+2026-10-15 11:01:55 checkpoint saved (safety) epoch 4 sample 1632 step 2000
+2026-10-15 11:03:10 epoch 4 step 2050 sample 2032/3595 loss 0.6481 lr 5.21e-05 peakVRAM 8.2GB GPU 61.0C 180.09W
+2026-10-15 11:04:28 epoch 4 step 2100 sample 2432/3595 loss 0.6464 lr 5.19e-05 peakVRAM 8.2GB GPU 59.0C 176.29W
+2026-10-15 11:05:44 epoch 4 step 2150 sample 2832/3595 loss 0.6557 lr 5.16e-05 peakVRAM 8.2GB GPU 60.0C 176.46W
+2026-10-15 11:07:02 epoch 4 step 2200 sample 3232/3595 loss 0.6561 lr 5.14e-05 peakVRAM 8.2GB GPU 59.0C 177.54W
+2026-10-15 11:07:02 checkpoint saved (safety) epoch 4 sample 3232 step 2200
+2026-10-15 11:08:07 EPOCH 4 done: train loss 0.6594 | validation skipped (val_every=2) | 11.6 min | GPU 1.36 h
+2026-10-15 11:08:08 checkpoint saved (epoch end) epoch 5 sample 0 step 2245
+2026-10-15 11:08:34 epoch 5 step 2250 sample 40/3595 loss 0.7557 lr 5.11e-05 peakVRAM 8.2GB GPU 58.0C 175.74W
+2026-10-15 11:09:47 epoch 5 step 2300 sample 440/3595 loss 0.6874 lr 5.09e-05 peakVRAM 8.2GB GPU 61.0C 177.15W
+2026-10-15 11:10:59 epoch 5 step 2350 sample 840/3595 loss 0.6682 lr 5.06e-05 peakVRAM 8.2GB GPU 61.0C 180.26W
+2026-10-15 11:12:12 epoch 5 step 2400 sample 1240/3595 loss 0.6589 lr 5.04e-05 peakVRAM 8.2GB GPU 61.0C 178.92W
+2026-10-15 11:12:12 checkpoint saved (safety) epoch 5 sample 1240 step 2400
+2026-10-15 11:13:24 epoch 5 step 2450 sample 1640/3595 loss 0.6560 lr 5.01e-05 peakVRAM 8.2GB GPU 60.0C 176.7W
+2026-10-15 11:14:35 epoch 5 step 2500 sample 2040/3595 loss 0.6594 lr 4.99e-05 peakVRAM 8.2GB GPU 63.0C 181.46W
+2026-10-15 11:15:46 epoch 5 step 2550 sample 2440/3595 loss 0.6600 lr 4.96e-05 peakVRAM 8.2GB GPU 62.0C 178.46W
+2026-10-15 11:16:58 epoch 5 step 2600 sample 2840/3595 loss 0.6492 lr 4.94e-05 peakVRAM 8.2GB GPU 60.0C 177.71W
+2026-10-15 11:16:58 checkpoint saved (safety) epoch 5 sample 2840 step 2600
+2026-10-15 11:18:11 epoch 5 step 2650 sample 3240/3595 loss 0.6470 lr 4.91e-05 peakVRAM 8.2GB GPU 61.0C 178.68W
+2026-10-15 11:30:05 EPOCH 5 done: train loss 0.6448 | val-fast RB IoU 0.281 (P 0.364 R 0.551) RC 0.700 Veh 0.601 mIoU 0.420 | blockages found 57/83, blobs real 125/732, no-blockage imgs flagged 106/386 | 22.0 min | GPU 1.72 h
+2026-10-15 11:30:06 checkpoint saved (epoch end) epoch 6 sample 0 step 2694
+2026-10-15 11:30:33 epoch 6 step 2700 sample 48/3595 loss 0.5693 lr 4.89e-05 peakVRAM 8.2GB GPU 58.0C 177.31W
+2026-10-15 11:31:45 epoch 6 step 2750 sample 448/3595 loss 0.5972 lr 4.86e-05 peakVRAM 8.2GB GPU 62.0C 177.06W
+2026-10-15 11:32:59 epoch 6 step 2800 sample 848/3595 loss 0.5959 lr 4.84e-05 peakVRAM 8.2GB GPU 61.0C 178.49W
+2026-10-15 11:32:59 checkpoint saved (safety) epoch 6 sample 848 step 2800
+2026-10-15 11:34:13 epoch 6 step 2850 sample 1248/3595 loss 0.6076 lr 4.82e-05 peakVRAM 8.2GB GPU 61.0C 178.63W
+2026-10-15 11:35:25 epoch 6 step 2900 sample 1648/3595 loss 0.5967 lr 4.79e-05 peakVRAM 8.2GB GPU 62.0C 178.52W
+2026-10-15 11:36:40 epoch 6 step 2950 sample 2048/3595 loss 0.5972 lr 4.77e-05 peakVRAM 8.2GB GPU 61.0C 179.18W
+2026-10-15 11:37:52 epoch 6 step 3000 sample 2448/3595 loss 0.6030 lr 4.74e-05 peakVRAM 8.2GB GPU 61.0C 177.51W
+2026-10-15 11:37:53 checkpoint saved (safety) epoch 6 sample 2448 step 3000
+2026-10-15 11:39:06 epoch 6 step 3050 sample 2848/3595 loss 0.6067 lr 4.72e-05 peakVRAM 8.2GB GPU 61.0C 177.76W
+2026-10-15 11:40:20 epoch 6 step 3100 sample 3248/3595 loss 0.6068 lr 4.69e-05 peakVRAM 8.2GB GPU 61.0C 179.91W
+2026-10-15 11:41:23 EPOCH 6 done: train loss 0.6047 | validation skipped (val_every=2) | 11.3 min | GPU 1.91 h
+2026-10-15 11:41:24 checkpoint saved (epoch end) epoch 7 sample 0 step 3143
+2026-10-15 11:41:52 epoch 7 step 3150 sample 56/3595 loss 0.7920 lr 4.67e-05 peakVRAM 8.2GB GPU 58.0C 174.55W
+2026-10-15 11:43:05 epoch 7 step 3200 sample 456/3595 loss 0.6039 lr 4.64e-05 peakVRAM 8.2GB GPU 61.0C 176.82W
+2026-10-15 11:43:05 checkpoint saved (safety) epoch 7 sample 456 step 3200
+2026-10-15 11:44:18 epoch 7 step 3250 sample 856/3595 loss 0.5985 lr 4.62e-05 peakVRAM 8.2GB GPU 61.0C 180.24W
+2026-10-15 11:45:30 epoch 7 step 3300 sample 1256/3595 loss 0.5957 lr 4.59e-05 peakVRAM 8.2GB GPU 64.0C 177.74W
+2026-10-15 11:46:43 epoch 7 step 3350 sample 1656/3595 loss 0.5884 lr 4.57e-05 peakVRAM 8.2GB GPU 60.0C 177.1W
+2026-10-15 11:47:55 epoch 7 step 3400 sample 2056/3595 loss 0.5853 lr 4.54e-05 peakVRAM 8.2GB GPU 61.0C 175.3W
+2026-10-15 11:47:56 checkpoint saved (safety) epoch 7 sample 2056 step 3400
+2026-10-15 11:49:09 epoch 7 step 3450 sample 2456/3595 loss 0.5813 lr 4.52e-05 peakVRAM 8.2GB GPU 61.0C 179.53W
+2026-10-15 11:50:19 epoch 7 step 3500 sample 2856/3595 loss 0.5878 lr 4.49e-05 peakVRAM 8.2GB GPU 60.0C 179.17W
+2026-10-15 11:51:30 epoch 7 step 3550 sample 3256/3595 loss 0.5881 lr 4.47e-05 peakVRAM 8.2GB GPU 62.0C 180.04W
+2026-10-15 12:03:22 EPOCH 7 done: train loss 0.5865 | val-fast RB IoU 0.231 (P 0.313 R 0.468) RC 0.712 Veh 0.631 mIoU 0.426 | blockages found 52/83, blobs real 149/978, no-blockage imgs flagged 145/386 | 22.0 min | GPU 2.28 h
+2026-10-15 12:03:22 checkpoint saved (epoch end) epoch 8 sample 0 step 3592
+2026-10-15 12:03:53 epoch 8 step 3600 sample 64/3595 loss 0.6136 lr 4.44e-05 peakVRAM 8.2GB GPU 60.0C 178.81W
+2026-10-15 12:03:53 checkpoint saved (safety) epoch 8 sample 64 step 3600
+2026-10-15 12:05:04 epoch 8 step 3650 sample 464/3595 loss 0.5982 lr 4.42e-05 peakVRAM 8.2GB GPU 62.0C 178.69W
+2026-10-15 12:06:17 epoch 8 step 3700 sample 864/3595 loss 0.5905 lr 4.40e-05 peakVRAM 8.2GB GPU 62.0C 177.57W
+2026-10-15 12:07:29 epoch 8 step 3750 sample 1264/3595 loss 0.5872 lr 4.37e-05 peakVRAM 8.2GB GPU 61.0C 177.99W
+2026-10-15 12:08:42 epoch 8 step 3800 sample 1664/3595 loss 0.5812 lr 4.35e-05 peakVRAM 8.2GB GPU 61.0C 178.2W
+2026-10-15 12:08:42 checkpoint saved (safety) epoch 8 sample 1664 step 3800
+2026-10-15 12:09:51 epoch 8 step 3850 sample 2064/3595 loss 0.5776 lr 4.32e-05 peakVRAM 8.2GB GPU 64.0C 178.57W
+2026-10-15 12:11:02 epoch 8 step 3900 sample 2464/3595 loss 0.5823 lr 4.30e-05 peakVRAM 8.2GB GPU 61.0C 175.16W
+2026-10-15 12:12:15 epoch 8 step 3950 sample 2864/3595 loss 0.5787 lr 4.27e-05 peakVRAM 8.2GB GPU 62.0C 177.52W
+2026-10-15 12:13:27 epoch 8 step 4000 sample 3264/3595 loss 0.5740 lr 4.25e-05 peakVRAM 8.2GB GPU 62.0C 179.96W
+2026-10-15 12:13:27 checkpoint saved (safety) epoch 8 sample 3264 step 4000
+2026-10-15 12:14:25 EPOCH 8 done: train loss 0.5786 | validation skipped (val_every=2) | 11.0 min | GPU 2.46 h
+2026-10-15 12:14:25 checkpoint saved (epoch end) epoch 9 sample 0 step 4041
+2026-10-15 12:14:56 epoch 9 step 4050 sample 72/3595 loss 0.5603 lr 4.22e-05 peakVRAM 8.2GB GPU 61.0C 177.77W
+2026-10-15 12:16:07 epoch 9 step 4100 sample 472/3595 loss 0.5936 lr 4.20e-05 peakVRAM 8.2GB GPU 65.0C 182.08W
+2026-10-15 12:17:19 epoch 9 step 4150 sample 872/3595 loss 0.5788 lr 4.17e-05 peakVRAM 8.2GB GPU 62.0C 179.47W
+2026-10-15 12:18:31 epoch 9 step 4200 sample 1272/3595 loss 0.5807 lr 4.15e-05 peakVRAM 8.2GB GPU 62.0C 177.62W
+2026-10-15 12:18:31 checkpoint saved (safety) epoch 9 sample 1272 step 4200
+2026-10-15 12:19:43 epoch 9 step 4250 sample 1672/3595 loss 0.5743 lr 4.12e-05 peakVRAM 8.2GB GPU 61.0C 178.3W
+2026-10-15 12:20:54 epoch 9 step 4300 sample 2072/3595 loss 0.5721 lr 4.10e-05 peakVRAM 8.2GB GPU 62.0C 179.74W
+2026-10-15 12:22:06 epoch 9 step 4350 sample 2472/3595 loss 0.5801 lr 4.07e-05 peakVRAM 8.2GB GPU 60.0C 177.72W
+2026-10-15 12:23:20 epoch 9 step 4400 sample 2872/3595 loss 0.5730 lr 4.05e-05 peakVRAM 8.2GB GPU 61.0C 178.33W
+2026-10-15 12:23:20 checkpoint saved (safety) epoch 9 sample 2872 step 4400
+2026-10-15 12:24:29 epoch 9 step 4450 sample 3272/3595 loss 0.5651 lr 4.03e-05 peakVRAM 8.2GB GPU 60.0C 179.19W
+2026-10-15 12:36:28 EPOCH 9 done: train loss 0.5633 | val-fast RB IoU 0.242 (P 0.307 R 0.531) RC 0.721 Veh 0.624 mIoU 0.390 | blockages found 55/83, blobs real 131/828, no-blockage imgs flagged 123/386 | 22.0 min | GPU 2.83 h
+2026-10-15 12:36:28 checkpoint saved (epoch end) epoch 10 sample 0 step 4490
+2026-10-15 12:37:01 epoch 10 step 4500 sample 80/3595 loss 0.4711 lr 4.00e-05 peakVRAM 8.2GB GPU 61.0C 176.68W
+2026-10-15 12:38:14 epoch 10 step 4550 sample 480/3595 loss 0.5774 lr 3.98e-05 peakVRAM 8.2GB GPU 61.0C 175.7W
+2026-10-15 12:39:24 epoch 10 step 4600 sample 880/3595 loss 0.5616 lr 3.95e-05 peakVRAM 8.2GB GPU 60.0C 175.93W
+2026-10-15 12:39:25 checkpoint saved (safety) epoch 10 sample 880 step 4600
+2026-10-15 12:40:34 epoch 10 step 4650 sample 1280/3595 loss 0.5560 lr 3.93e-05 peakVRAM 8.2GB GPU 62.0C 177.08W
+2026-10-15 12:41:46 epoch 10 step 4700 sample 1680/3595 loss 0.5559 lr 3.90e-05 peakVRAM 8.2GB GPU 60.0C 176.67W
+2026-10-15 12:42:57 epoch 10 step 4750 sample 2080/3595 loss 0.5523 lr 3.88e-05 peakVRAM 8.2GB GPU 63.0C 179.76W
+2026-10-15 12:44:09 epoch 10 step 4800 sample 2480/3595 loss 0.5529 lr 3.85e-05 peakVRAM 8.2GB GPU 62.0C 178.38W
+2026-10-15 12:44:10 checkpoint saved (safety) epoch 10 sample 2480 step 4800
+2026-10-15 12:45:19 epoch 10 step 4850 sample 2880/3595 loss 0.5513 lr 3.83e-05 peakVRAM 8.2GB GPU 62.0C 179.21W
+2026-10-15 12:46:29 epoch 10 step 4900 sample 3280/3595 loss 0.5497 lr 3.80e-05 peakVRAM 8.2GB GPU 62.0C 179.09W
+2026-10-15 12:47:25 EPOCH 10 done: train loss 0.5475 | validation skipped (val_every=2) | 10.9 min | GPU 3.01 h
+2026-10-15 12:47:25 checkpoint saved (epoch end) epoch 11 sample 0 step 4939
+2026-10-15 12:47:59 epoch 11 step 4950 sample 88/3595 loss 0.4575 lr 3.78e-05 peakVRAM 8.2GB GPU 60.0C 178.82W
+2026-10-15 12:49:10 epoch 11 step 5000 sample 488/3595 loss 0.5245 lr 3.75e-05 peakVRAM 8.2GB GPU 61.0C 178.06W
+2026-10-15 12:49:10 checkpoint saved (safety) epoch 11 sample 488 step 5000
+2026-10-15 12:50:18 epoch 11 step 5050 sample 888/3595 loss 0.5172 lr 3.73e-05 peakVRAM 8.2GB GPU 62.0C 178.43W
+2026-10-15 12:51:30 epoch 11 step 5100 sample 1288/3595 loss 0.5187 lr 3.70e-05 peakVRAM 8.2GB GPU 64.0C 179.91W
+2026-10-15 12:52:43 epoch 11 step 5150 sample 1688/3595 loss 0.5290 lr 3.68e-05 peakVRAM 8.2GB GPU 61.0C 179.81W
+2026-10-15 12:53:54 epoch 11 step 5200 sample 2088/3595 loss 0.5340 lr 3.65e-05 peakVRAM 8.2GB GPU 60.0C 176.78W
+2026-10-15 12:53:54 checkpoint saved (safety) epoch 11 sample 2088 step 5200
+2026-10-15 12:55:03 epoch 11 step 5250 sample 2488/3595 loss 0.5370 lr 3.63e-05 peakVRAM 8.2GB GPU 60.0C 177.9W
+2026-10-15 12:56:12 epoch 11 step 5300 sample 2888/3595 loss 0.5436 lr 3.61e-05 peakVRAM 8.2GB GPU 63.0C 178.39W
+2026-10-15 12:57:20 epoch 11 step 5350 sample 3288/3595 loss 0.5427 lr 3.58e-05 peakVRAM 8.2GB GPU 62.0C 181.21W
+2026-10-15 13:09:05 EPOCH 11 done: train loss 0.5429 | val-fast RB IoU 0.261 (P 0.318 R 0.592) RC 0.700 Veh 0.637 mIoU 0.406 | blockages found 59/83, blobs real 121/696, no-blockage imgs flagged 125/386 | 21.7 min | GPU 3.37 h
+2026-10-15 13:09:06 checkpoint saved (epoch end) epoch 12 sample 0 step 5388
+2026-10-15 13:09:40 epoch 12 step 5400 sample 96/3595 loss 0.6063 lr 3.56e-05 peakVRAM 8.2GB GPU 59.0C 175.48W
+2026-10-15 13:09:40 checkpoint saved (safety) epoch 12 sample 96 step 5400
+2026-10-15 13:10:48 epoch 12 step 5450 sample 496/3595 loss 0.5405 lr 3.53e-05 peakVRAM 8.2GB GPU 63.0C 177.58W
+2026-10-15 13:11:59 epoch 12 step 5500 sample 896/3595 loss 0.5161 lr 3.51e-05 peakVRAM 8.2GB GPU 62.0C 178.52W
+2026-10-15 13:13:12 epoch 12 step 5550 sample 1296/3595 loss 0.5010 lr 3.48e-05 peakVRAM 8.2GB GPU 61.0C 177.89W
+2026-10-15 13:14:23 epoch 12 step 5600 sample 1696/3595 loss 0.5051 lr 3.46e-05 peakVRAM 8.2GB GPU 61.0C 177.55W
+2026-10-15 13:14:23 checkpoint saved (safety) epoch 12 sample 1696 step 5600
+2026-10-15 13:15:32 epoch 12 step 5650 sample 2096/3595 loss 0.5166 lr 3.43e-05 peakVRAM 8.2GB GPU 64.0C 176.04W
+2026-10-15 13:16:43 epoch 12 step 5700 sample 2496/3595 loss 0.5212 lr 3.41e-05 peakVRAM 8.2GB GPU 61.0C 177.59W
+2026-10-15 13:17:54 epoch 12 step 5750 sample 2896/3595 loss 0.5149 lr 3.38e-05 peakVRAM 8.2GB GPU 61.0C 179.05W
+2026-10-15 13:19:04 epoch 12 step 5800 sample 3296/3595 loss 0.5137 lr 3.36e-05 peakVRAM 8.2GB GPU 62.0C 178.14W
+2026-10-15 13:19:04 checkpoint saved (safety) epoch 12 sample 3296 step 5800
+2026-10-15 13:19:54 EPOCH 12 done: train loss 0.5085 | validation skipped (val_every=2) | 10.8 min | GPU 3.55 h
+2026-10-15 13:19:55 checkpoint saved (epoch end) epoch 13 sample 0 step 5837
+2026-10-15 13:20:31 epoch 13 step 5850 sample 104/3595 loss 0.4783 lr 3.33e-05 peakVRAM 8.2GB GPU 59.0C 176.61W
+2026-10-15 13:21:40 epoch 13 step 5900 sample 504/3595 loss 0.5132 lr 3.31e-05 peakVRAM 8.2GB GPU 61.0C 179.37W
+2026-10-15 13:22:50 epoch 13 step 5950 sample 904/3595 loss 0.5128 lr 3.28e-05 peakVRAM 8.2GB GPU 62.0C 177.17W
+2026-10-15 13:24:00 epoch 13 step 6000 sample 1304/3595 loss 0.5277 lr 3.26e-05 peakVRAM 8.2GB GPU 63.0C 179.29W
+2026-10-15 13:24:00 checkpoint saved (safety) epoch 13 sample 1304 step 6000
+2026-10-15 13:25:08 epoch 13 step 6050 sample 1704/3595 loss 0.5213 lr 3.24e-05 peakVRAM 8.2GB GPU 61.0C 179.86W
+2026-10-15 13:26:19 epoch 13 step 6100 sample 2104/3595 loss 0.5128 lr 3.21e-05 peakVRAM 8.2GB GPU 61.0C 179.75W
+2026-10-15 13:27:28 epoch 13 step 6150 sample 2504/3595 loss 0.5120 lr 3.19e-05 peakVRAM 8.2GB GPU 61.0C 178.26W
+2026-10-15 13:28:36 epoch 13 step 6200 sample 2904/3595 loss 0.5098 lr 3.16e-05 peakVRAM 8.2GB GPU 62.0C 178.9W
+2026-10-15 13:28:36 checkpoint saved (safety) epoch 13 sample 2904 step 6200
+2026-10-15 13:29:44 epoch 13 step 6250 sample 3304/3595 loss 0.5130 lr 3.14e-05 peakVRAM 8.2GB GPU 61.0C 176.5W
+2026-10-15 13:41:32 EPOCH 13 done: train loss 0.5127 | val-fast RB IoU 0.223 (P 0.244 R 0.716) RC 0.699 Veh 0.646 mIoU 0.403 | blockages found 72/83, blobs real 127/1600, no-blockage imgs flagged 224/386 | 21.6 min | GPU 3.91 h
+2026-10-15 13:41:33 checkpoint saved (epoch end) epoch 14 sample 0 step 6286
+2026-10-15 13:42:10 epoch 14 step 6300 sample 112/3595 loss 0.4491 lr 3.11e-05 peakVRAM 8.2GB GPU 60.0C 177.06W
+2026-10-15 13:43:16 epoch 14 step 6350 sample 512/3595 loss 0.5024 lr 3.09e-05 peakVRAM 8.2GB GPU 61.0C 177.34W
+2026-10-15 13:44:20 epoch 14 step 6400 sample 912/3595 loss 0.5221 lr 3.06e-05 peakVRAM 8.2GB GPU 65.0C 178.9W
+2026-10-15 13:44:21 checkpoint saved (safety) epoch 14 sample 912 step 6400
+2026-10-15 13:45:26 epoch 14 step 6450 sample 1312/3595 loss 0.5063 lr 3.04e-05 peakVRAM 8.2GB GPU 63.0C 182.5W
+2026-10-15 13:46:30 epoch 14 step 6500 sample 1712/3595 loss 0.5150 lr 3.01e-05 peakVRAM 8.2GB GPU 62.0C 180.01W
+2026-10-15 13:47:35 epoch 14 step 6550 sample 2112/3595 loss 0.5134 lr 2.99e-05 peakVRAM 8.2GB GPU 62.0C 179.07W
+2026-10-15 13:48:40 epoch 14 step 6600 sample 2512/3595 loss 0.5167 lr 2.96e-05 peakVRAM 8.2GB GPU 61.0C 179.03W
+2026-10-15 13:48:40 checkpoint saved (safety) epoch 14 sample 2512 step 6600
+2026-10-15 13:49:45 epoch 14 step 6650 sample 2912/3595 loss 0.5147 lr 2.94e-05 peakVRAM 8.2GB GPU 62.0C 179.03W
+2026-10-15 13:50:50 epoch 14 step 6700 sample 3312/3595 loss 0.5154 lr 2.91e-05 peakVRAM 8.2GB GPU 63.0C 180.01W
+2026-10-15 13:51:36 EPOCH 14 done: train loss 0.5137 | validation skipped (val_every=2) | 10.1 min | GPU 4.08 h
+2026-10-15 13:51:37 checkpoint saved (epoch end) epoch 15 sample 0 step 6735
+2026-10-15 13:52:15 epoch 15 step 6750 sample 120/3595 loss 0.5047 lr 2.89e-05 peakVRAM 8.2GB GPU 59.0C 177.26W
+2026-10-15 13:53:22 epoch 15 step 6800 sample 520/3595 loss 0.4739 lr 2.86e-05 peakVRAM 8.2GB GPU 62.0C 180.15W
+2026-10-15 13:53:23 checkpoint saved (safety) epoch 15 sample 520 step 6800
+2026-10-15 13:54:28 epoch 15 step 6850 sample 920/3595 loss 0.4807 lr 2.84e-05 peakVRAM 8.2GB GPU 62.0C 179.09W
+2026-10-15 13:55:33 epoch 15 step 6900 sample 1320/3595 loss 0.4990 lr 2.82e-05 peakVRAM 8.2GB GPU 61.0C 180.26W
+2026-10-15 13:56:37 epoch 15 step 6950 sample 1720/3595 loss 0.4858 lr 2.79e-05 peakVRAM 8.2GB GPU 62.0C 181.04W
+2026-10-15 13:57:42 epoch 15 step 7000 sample 2120/3595 loss 0.4898 lr 2.77e-05 peakVRAM 8.2GB GPU 62.0C 178.44W
+2026-10-15 13:57:43 checkpoint saved (safety) epoch 15 sample 2120 step 7000
+2026-10-15 13:58:47 epoch 15 step 7050 sample 2520/3595 loss 0.4873 lr 2.74e-05 peakVRAM 8.2GB GPU 62.0C 178.92W
+2026-10-15 13:59:52 epoch 15 step 7100 sample 2920/3595 loss 0.4961 lr 2.72e-05 peakVRAM 8.2GB GPU 63.0C 179.39W
+2026-10-15 14:00:57 epoch 15 step 7150 sample 3320/3595 loss 0.4966 lr 2.69e-05 peakVRAM 8.2GB GPU 62.0C 177.79W
+2026-10-15 14:12:36 EPOCH 15 done: train loss 0.4982 | val-fast RB IoU 0.256 (P 0.290 R 0.684) RC 0.668 Veh 0.660 mIoU 0.411 | blockages found 70/83, blobs real 102/1021, no-blockage imgs flagged 147/386 | 21.0 min | GPU 4.43 h
+2026-10-15 14:12:36 checkpoint saved (epoch end) epoch 16 sample 0 step 7184
+2026-10-15 14:13:16 epoch 16 step 7200 sample 128/3595 loss 0.5044 lr 2.67e-05 peakVRAM 8.2GB GPU 59.0C 176.11W
+2026-10-15 14:13:17 checkpoint saved (safety) epoch 16 sample 128 step 7200
+2026-10-15 14:14:22 epoch 16 step 7250 sample 528/3595 loss 0.5134 lr 2.64e-05 peakVRAM 8.2GB GPU 60.0C 177.74W
+2026-10-15 14:15:27 epoch 16 step 7300 sample 928/3595 loss 0.4978 lr 2.62e-05 peakVRAM 8.2GB GPU 62.0C 181.0W
+2026-10-15 14:16:32 epoch 16 step 7350 sample 1328/3595 loss 0.4931 lr 2.59e-05 peakVRAM 8.2GB GPU 61.0C 179.18W
+2026-10-15 14:17:36 epoch 16 step 7400 sample 1728/3595 loss 0.4874 lr 2.57e-05 peakVRAM 8.2GB GPU 61.0C 179.09W
+2026-10-15 14:17:37 checkpoint saved (safety) epoch 16 sample 1728 step 7400
+2026-10-15 14:18:42 epoch 16 step 7450 sample 2128/3595 loss 0.4832 lr 2.54e-05 peakVRAM 8.2GB GPU 61.0C 177.77W
+2026-10-15 14:19:46 epoch 16 step 7500 sample 2528/3595 loss 0.4800 lr 2.52e-05 peakVRAM 8.2GB GPU 62.0C 180.01W
+2026-10-15 14:20:51 epoch 16 step 7550 sample 2928/3595 loss 0.4847 lr 2.49e-05 peakVRAM 8.2GB GPU 60.0C 177.46W
+2026-10-15 14:21:56 epoch 16 step 7600 sample 3328/3595 loss 0.4876 lr 2.47e-05 peakVRAM 8.2GB GPU 59.0C 175.52W
+2026-10-15 14:21:56 checkpoint saved (safety) epoch 16 sample 3328 step 7600
+2026-10-15 14:22:42 EPOCH 16 done: train loss 0.4870 | validation skipped (val_every=2) | 10.1 min | GPU 4.59 h
+2026-10-15 14:22:42 checkpoint saved (epoch end) epoch 17 sample 0 step 7633
+2026-10-15 14:23:23 epoch 17 step 7650 sample 136/3595 loss 0.4782 lr 2.44e-05 peakVRAM 8.2GB GPU 61.0C 175.35W
+2026-10-15 14:24:30 epoch 17 step 7700 sample 536/3595 loss 0.4934 lr 2.42e-05 peakVRAM 8.2GB GPU 62.0C 178.51W
+2026-10-15 14:25:36 epoch 17 step 7750 sample 936/3595 loss 0.4728 lr 2.40e-05 peakVRAM 8.2GB GPU 63.0C 177.83W
+2026-10-15 14:26:41 epoch 17 step 7800 sample 1336/3595 loss 0.4742 lr 2.37e-05 peakVRAM 8.2GB GPU 65.0C 179.35W
+2026-10-15 14:26:41 checkpoint saved (safety) epoch 17 sample 1336 step 7800
+2026-10-15 14:27:46 epoch 17 step 7850 sample 1736/3595 loss 0.4749 lr 2.35e-05 peakVRAM 8.2GB GPU 62.0C 179.38W
+2026-10-15 14:28:51 epoch 17 step 7900 sample 2136/3595 loss 0.4800 lr 2.32e-05 peakVRAM 8.2GB GPU 62.0C 178.93W
+2026-10-15 14:29:55 epoch 17 step 7950 sample 2536/3595 loss 0.4825 lr 2.30e-05 peakVRAM 8.2GB GPU 60.0C 179.06W
+2026-10-15 14:31:00 epoch 17 step 8000 sample 2936/3595 loss 0.4793 lr 2.27e-05 peakVRAM 8.2GB GPU 62.0C 178.41W
+2026-10-15 14:31:01 checkpoint saved (safety) epoch 17 sample 2936 step 8000
+2026-10-15 14:32:06 epoch 17 step 8050 sample 3336/3595 loss 0.4768 lr 2.25e-05 peakVRAM 8.2GB GPU 61.0C 177.46W
+2026-10-15 14:43:45 EPOCH 17 done: train loss 0.4741 | val-fast RB IoU 0.300 (P 0.367 R 0.622) RC 0.736 Veh 0.644 mIoU 0.398 | blockages found 61/83, blobs real 97/565, no-blockage imgs flagged 95/386 | 21.0 min | GPU 4.94 h
+2026-10-15 14:43:45 checkpoint saved (epoch end) epoch 18 sample 0 step 8082
+2026-10-15 14:44:28 epoch 18 step 8100 sample 144/3595 loss 0.3865 lr 2.22e-05 peakVRAM 8.2GB GPU 61.0C 178.1W
+2026-10-15 14:45:32 epoch 18 step 8150 sample 544/3595 loss 0.4365 lr 2.20e-05 peakVRAM 8.2GB GPU 61.0C 178.15W
+2026-10-15 14:46:38 epoch 18 step 8200 sample 944/3595 loss 0.4425 lr 2.17e-05 peakVRAM 8.2GB GPU 62.0C 178.46W
+2026-10-15 14:46:38 checkpoint saved (safety) epoch 18 sample 944 step 8200
+2026-10-15 14:47:45 epoch 18 step 8250 sample 1344/3595 loss 0.4433 lr 2.15e-05 peakVRAM 8.2GB GPU 61.0C 174.35W
+2026-10-15 14:48:51 epoch 18 step 8300 sample 1744/3595 loss 0.4449 lr 2.12e-05 peakVRAM 8.2GB GPU 60.0C 176.95W
+2026-10-15 14:49:57 epoch 18 step 8350 sample 2144/3595 loss 0.4553 lr 2.10e-05 peakVRAM 8.2GB GPU 63.0C 176.29W
+2026-10-15 14:51:02 epoch 18 step 8400 sample 2544/3595 loss 0.4534 lr 2.07e-05 peakVRAM 8.2GB GPU 62.0C 177.23W
+2026-10-15 14:51:02 checkpoint saved (safety) epoch 18 sample 2544 step 8400
+2026-10-15 14:52:08 epoch 18 step 8450 sample 2944/3595 loss 0.4528 lr 2.05e-05 peakVRAM 8.2GB GPU 62.0C 177.85W
+2026-10-15 14:53:13 epoch 18 step 8500 sample 3344/3595 loss 0.4526 lr 2.03e-05 peakVRAM 8.2GB GPU 60.0C 178.57W
+2026-10-15 14:53:54 EPOCH 18 done: train loss 0.4477 | validation skipped (val_every=2) | 10.1 min | GPU 5.11 h
+2026-10-15 14:53:54 checkpoint saved (epoch end) epoch 19 sample 0 step 8531
+2026-10-15 14:54:37 epoch 19 step 8550 sample 152/3595 loss 0.4026 lr 2.00e-05 peakVRAM 8.2GB GPU 63.0C 179.5W
+2026-10-15 14:55:42 epoch 19 step 8600 sample 552/3595 loss 0.4515 lr 1.98e-05 peakVRAM 8.2GB GPU 63.0C 178.64W
+2026-10-15 14:55:42 checkpoint saved (safety) epoch 19 sample 552 step 8600
+2026-10-15 14:56:47 epoch 19 step 8650 sample 952/3595 loss 0.4736 lr 1.95e-05 peakVRAM 8.2GB GPU 63.0C 181.14W
+2026-10-15 14:57:52 epoch 19 step 8700 sample 1352/3595 loss 0.4652 lr 1.93e-05 peakVRAM 8.2GB GPU 62.0C 177.93W
+2026-10-15 14:58:57 epoch 19 step 8750 sample 1752/3595 loss 0.4698 lr 1.90e-05 peakVRAM 8.2GB GPU 62.0C 177.21W
+2026-10-15 15:00:02 epoch 19 step 8800 sample 2152/3595 loss 0.4669 lr 1.88e-05 peakVRAM 8.2GB GPU 60.0C 176.23W
+2026-10-15 15:00:02 checkpoint saved (safety) epoch 19 sample 2152 step 8800
+2026-10-15 15:01:07 epoch 19 step 8850 sample 2552/3595 loss 0.4637 lr 1.85e-05 peakVRAM 8.2GB GPU 61.0C 179.3W
+2026-10-15 15:02:13 epoch 19 step 8900 sample 2952/3595 loss 0.4607 lr 1.83e-05 peakVRAM 8.2GB GPU 59.0C 178.7W
+2026-10-15 15:03:18 epoch 19 step 8950 sample 3352/3595 loss 0.4586 lr 1.80e-05 peakVRAM 8.2GB GPU 60.0C 179.79W
+2026-10-15 15:14:49 EPOCH 19 done: train loss 0.4581 | val-fast RB IoU 0.306 (P 0.378 R 0.616) RC 0.733 Veh 0.639 mIoU 0.404 | blockages found 61/83, blobs real 101/533, no-blockage imgs flagged 85/386 | 20.9 min | GPU 5.46 h
+2026-10-15 15:14:50 checkpoint saved (epoch end) epoch 20 sample 0 step 8980
+2026-10-15 15:15:35 epoch 20 step 9000 sample 160/3595 loss 0.5412 lr 1.78e-05 peakVRAM 8.2GB GPU 61.0C 177.2W
+2026-10-15 15:15:35 checkpoint saved (safety) epoch 20 sample 160 step 9000
+2026-10-15 15:16:41 epoch 20 step 9050 sample 560/3595 loss 0.4732 lr 1.75e-05 peakVRAM 8.2GB GPU 65.0C 177.75W
+2026-10-15 15:17:46 epoch 20 step 9100 sample 960/3595 loss 0.4532 lr 1.73e-05 peakVRAM 8.2GB GPU 64.0C 180.4W
+2026-10-15 15:18:50 epoch 20 step 9150 sample 1360/3595 loss 0.4517 lr 1.70e-05 peakVRAM 8.2GB GPU 61.0C 179.69W
+2026-10-15 15:19:55 epoch 20 step 9200 sample 1760/3595 loss 0.4553 lr 1.68e-05 peakVRAM 8.2GB GPU 61.0C 179.5W
+2026-10-15 15:19:55 checkpoint saved (safety) epoch 20 sample 1760 step 9200
+2026-10-15 15:21:00 epoch 20 step 9250 sample 2160/3595 loss 0.4615 lr 1.65e-05 peakVRAM 8.2GB GPU 62.0C 178.89W
+2026-10-15 15:22:05 epoch 20 step 9300 sample 2560/3595 loss 0.4619 lr 1.63e-05 peakVRAM 8.2GB GPU 60.0C 175.45W
+2026-10-15 15:23:11 epoch 20 step 9350 sample 2960/3595 loss 0.4586 lr 1.61e-05 peakVRAM 8.2GB GPU 61.0C 178.04W
+2026-10-15 15:24:16 epoch 20 step 9400 sample 3360/3595 loss 0.4546 lr 1.58e-05 peakVRAM 8.2GB GPU 62.0C 177.04W
+2026-10-15 15:24:17 checkpoint saved (safety) epoch 20 sample 3360 step 9400
+2026-10-15 15:24:55 EPOCH 20 done: train loss 0.4548 | validation skipped (val_every=2) | 10.1 min | GPU 5.63 h
+2026-10-15 15:24:55 checkpoint saved (epoch end) epoch 21 sample 0 step 9429
+2026-10-15 15:25:40 epoch 21 step 9450 sample 168/3595 loss 0.4541 lr 1.56e-05 peakVRAM 8.2GB GPU 59.0C 177.43W
+2026-10-15 15:26:45 epoch 21 step 9500 sample 568/3595 loss 0.4433 lr 1.53e-05 peakVRAM 8.2GB GPU 62.0C 179.46W
+2026-10-15 15:27:49 epoch 21 step 9550 sample 968/3595 loss 0.4349 lr 1.51e-05 peakVRAM 8.2GB GPU 62.0C 179.71W
+2026-10-15 15:28:54 epoch 21 step 9600 sample 1368/3595 loss 0.4297 lr 1.48e-05 peakVRAM 8.2GB GPU 62.0C 179.37W
+2026-10-15 15:28:54 checkpoint saved (safety) epoch 21 sample 1368 step 9600
+2026-10-15 15:29:59 epoch 21 step 9650 sample 1768/3595 loss 0.4285 lr 1.46e-05 peakVRAM 8.2GB GPU 61.0C 179.0W
+2026-10-15 15:31:04 epoch 21 step 9700 sample 2168/3595 loss 0.4376 lr 1.43e-05 peakVRAM 8.2GB GPU 62.0C 175.78W
+2026-10-15 15:32:09 epoch 21 step 9750 sample 2568/3595 loss 0.4393 lr 1.41e-05 peakVRAM 8.2GB GPU 61.0C 180.02W
+2026-10-15 15:33:15 epoch 21 step 9800 sample 2968/3595 loss 0.4417 lr 1.38e-05 peakVRAM 8.2GB GPU 62.0C 179.1W
+2026-10-15 15:33:15 checkpoint saved (safety) epoch 21 sample 2968 step 9800
+2026-10-15 15:34:20 epoch 21 step 9850 sample 3368/3595 loss 0.4427 lr 1.36e-05 peakVRAM 8.2GB GPU 60.0C 175.58W
+2026-10-15 15:45:48 EPOCH 21 done: train loss 0.4434 | val-fast RB IoU 0.303 (P 0.368 R 0.633) RC 0.721 Veh 0.655 mIoU 0.407 | blockages found 62/83, blobs real 111/609, no-blockage imgs flagged 102/386 | 20.9 min | GPU 5.98 h
+2026-10-15 15:45:49 checkpoint saved (epoch end) epoch 22 sample 0 step 9878
+2026-10-15 15:46:37 epoch 22 step 9900 sample 176/3595 loss 0.4160 lr 1.33e-05 peakVRAM 8.2GB GPU 62.0C 176.73W
+2026-10-15 15:47:43 epoch 22 step 9950 sample 576/3595 loss 0.4462 lr 1.31e-05 peakVRAM 8.2GB GPU 63.0C 178.3W
+2026-10-15 15:48:49 epoch 22 step 10000 sample 976/3595 loss 0.4526 lr 1.28e-05 peakVRAM 8.2GB GPU 61.0C 178.09W
+2026-10-15 15:48:49 checkpoint saved (safety) epoch 22 sample 976 step 10000
+2026-10-15 15:49:55 epoch 22 step 10050 sample 1376/3595 loss 0.4382 lr 1.26e-05 peakVRAM 8.2GB GPU 62.0C 179.7W
+2026-10-15 15:51:00 epoch 22 step 10100 sample 1776/3595 loss 0.4407 lr 1.24e-05 peakVRAM 8.2GB GPU 60.0C 178.05W
+2026-10-15 15:52:05 epoch 22 step 10150 sample 2176/3595 loss 0.4347 lr 1.21e-05 peakVRAM 8.2GB GPU 62.0C 177.84W
+2026-10-15 15:53:11 epoch 22 step 10200 sample 2576/3595 loss 0.4309 lr 1.19e-05 peakVRAM 8.2GB GPU 61.0C 178.65W
+2026-10-15 15:53:11 checkpoint saved (safety) epoch 22 sample 2576 step 10200
+2026-10-15 15:54:16 epoch 22 step 10250 sample 2976/3595 loss 0.4316 lr 1.16e-05 peakVRAM 8.2GB GPU 62.0C 179.43W
+2026-10-15 15:55:21 epoch 22 step 10300 sample 3376/3595 loss 0.4344 lr 1.14e-05 peakVRAM 8.2GB GPU 62.0C 179.36W
+2026-10-15 15:55:57 EPOCH 22 done: train loss 0.4329 | validation skipped (val_every=2) | 10.1 min | GPU 6.14 h
+2026-10-15 15:55:57 checkpoint saved (epoch end) epoch 23 sample 0 step 10327
+2026-10-15 15:56:45 epoch 23 step 10350 sample 184/3595 loss 0.4604 lr 1.11e-05 peakVRAM 8.2GB GPU 61.0C 179.28W
+2026-10-15 15:57:50 epoch 23 step 10400 sample 584/3595 loss 0.4353 lr 1.09e-05 peakVRAM 8.2GB GPU 60.0C 180.43W
+2026-10-15 15:57:50 checkpoint saved (safety) epoch 23 sample 584 step 10400
+2026-10-15 15:58:55 epoch 23 step 10450 sample 984/3595 loss 0.4267 lr 1.06e-05 peakVRAM 8.2GB GPU 62.0C 181.09W
+2026-10-15 15:59:59 epoch 23 step 10500 sample 1384/3595 loss 0.4278 lr 1.04e-05 peakVRAM 8.2GB GPU 62.0C 179.98W
+2026-10-15 16:01:04 epoch 23 step 10550 sample 1784/3595 loss 0.4340 lr 1.01e-05 peakVRAM 8.2GB GPU 62.0C 179.98W
+2026-10-15 16:02:09 epoch 23 step 10600 sample 2184/3595 loss 0.4333 lr 9.88e-06 peakVRAM 8.2GB GPU 61.0C 177.29W
+2026-10-15 16:02:09 checkpoint saved (safety) epoch 23 sample 2184 step 10600
+2026-10-15 16:03:15 epoch 23 step 10650 sample 2584/3595 loss 0.4345 lr 9.63e-06 peakVRAM 8.2GB GPU 59.0C 177.38W
+2026-10-15 16:04:20 epoch 23 step 10700 sample 2984/3595 loss 0.4398 lr 9.39e-06 peakVRAM 8.2GB GPU 62.0C 179.75W
+2026-10-15 16:05:24 epoch 23 step 10750 sample 3384/3595 loss 0.4398 lr 9.14e-06 peakVRAM 8.2GB GPU 61.0C 178.36W
+2026-10-15 16:16:47 EPOCH 23 done: train loss 0.4391 | val-fast RB IoU 0.291 (P 0.339 R 0.673) RC 0.726 Veh 0.662 mIoU 0.419 | blockages found 64/83, blobs real 112/599, no-blockage imgs flagged 104/386 | 20.8 min | GPU 6.49 h
+2026-10-15 16:16:48 checkpoint saved (epoch end) epoch 24 sample 0 step 10776
+2026-10-15 16:17:43 epoch 24 step 10800 sample 192/3595 loss 0.4449 lr 8.89e-06 peakVRAM 8.2GB GPU 62.0C 178.58W
+2026-10-15 16:17:44 checkpoint saved (safety) epoch 24 sample 192 step 10800
+2026-10-15 16:18:50 epoch 24 step 10850 sample 592/3595 loss 0.4043 lr 8.65e-06 peakVRAM 8.2GB GPU 63.0C 175.98W
+2026-10-15 16:19:56 epoch 24 step 10900 sample 992/3595 loss 0.4100 lr 8.40e-06 peakVRAM 8.2GB GPU 62.0C 177.89W
+2026-10-15 16:21:01 epoch 24 step 10950 sample 1392/3595 loss 0.4129 lr 8.15e-06 peakVRAM 8.2GB GPU 62.0C 180.31W
+2026-10-15 16:22:06 epoch 24 step 11000 sample 1792/3595 loss 0.4152 lr 7.91e-06 peakVRAM 8.2GB GPU 62.0C 179.35W
+2026-10-15 16:22:06 checkpoint saved (safety) epoch 24 sample 1792 step 11000
+2026-10-15 16:23:12 epoch 24 step 11050 sample 2192/3595 loss 0.4149 lr 7.66e-06 peakVRAM 8.2GB GPU 61.0C 179.9W
+2026-10-15 16:24:17 epoch 24 step 11100 sample 2592/3595 loss 0.4178 lr 7.41e-06 peakVRAM 8.2GB GPU 62.0C 179.43W
+2026-10-15 16:25:22 epoch 24 step 11150 sample 2992/3595 loss 0.4164 lr 7.17e-06 peakVRAM 8.2GB GPU 61.0C 178.76W
+2026-10-15 16:26:26 epoch 24 step 11200 sample 3392/3595 loss 0.4178 lr 6.92e-06 peakVRAM 8.2GB GPU 61.0C 179.25W
+2026-10-15 16:26:27 checkpoint saved (safety) epoch 24 sample 3392 step 11200
+2026-10-15 16:27:00 EPOCH 24 done: train loss 0.4151 | validation skipped (val_every=2) | 10.2 min | GPU 6.66 h
+2026-10-15 16:27:00 checkpoint saved (epoch end) epoch 25 sample 0 step 11225
+2026-10-15 16:27:50 epoch 25 step 11250 sample 200/3595 loss 0.5082 lr 6.67e-06 peakVRAM 8.2GB GPU 60.0C 176.48W
+2026-10-15 16:28:55 epoch 25 step 11300 sample 600/3595 loss 0.4480 lr 6.42e-06 peakVRAM 8.2GB GPU 63.0C 181.15W
+2026-10-15 16:29:59 epoch 25 step 11350 sample 1000/3595 loss 0.4524 lr 6.18e-06 peakVRAM 8.2GB GPU 61.0C 179.27W
+2026-10-15 16:31:04 epoch 25 step 11400 sample 1400/3595 loss 0.4459 lr 5.93e-06 peakVRAM 8.2GB GPU 61.0C 177.05W
+2026-10-15 16:31:05 checkpoint saved (safety) epoch 25 sample 1400 step 11400
+2026-10-15 16:32:10 epoch 25 step 11450 sample 1800/3595 loss 0.4357 lr 5.68e-06 peakVRAM 8.2GB GPU 61.0C 178.55W
+2026-10-15 16:33:15 epoch 25 step 11500 sample 2200/3595 loss 0.4316 lr 5.44e-06 peakVRAM 8.2GB GPU 61.0C 178.99W
+2026-10-15 16:34:20 epoch 25 step 11550 sample 2600/3595 loss 0.4292 lr 5.19e-06 peakVRAM 8.2GB GPU 62.0C 179.19W
+2026-10-15 16:35:24 epoch 25 step 11600 sample 3000/3595 loss 0.4274 lr 4.94e-06 peakVRAM 8.2GB GPU 62.0C 179.37W
+2026-10-15 16:35:25 checkpoint saved (safety) epoch 25 sample 3000 step 11600
+2026-10-15 16:36:30 epoch 25 step 11650 sample 3400/3595 loss 0.4271 lr 4.70e-06 peakVRAM 8.2GB GPU 62.0C 178.88W
+2026-10-15 16:47:31 EPOCH 25 done: train loss 0.4268 | val-fast RB IoU 0.325 (P 0.400 R 0.636) RC 0.727 Veh 0.657 mIoU 0.411 | blockages found 65/83, blobs real 106/486, no-blockage imgs flagged 92/386 | 20.5 min | GPU 7.00 h
+2026-10-15 16:47:32 checkpoint saved (epoch end) epoch 26 sample 0 step 11674
+2026-10-15 16:48:24 epoch 26 step 11700 sample 208/3595 loss 0.4162 lr 4.45e-06 peakVRAM 8.2GB GPU 60.0C 177.61W
+2026-10-15 16:49:29 epoch 26 step 11750 sample 608/3595 loss 0.4110 lr 4.20e-06 peakVRAM 8.2GB GPU 63.0C 179.56W
+2026-10-15 16:50:34 epoch 26 step 11800 sample 1008/3595 loss 0.4075 lr 3.96e-06 peakVRAM 8.2GB GPU 62.0C 178.99W
+2026-10-15 16:50:35 checkpoint saved (safety) epoch 26 sample 1008 step 11800
+2026-10-15 16:51:40 epoch 26 step 11850 sample 1408/3595 loss 0.4011 lr 3.71e-06 peakVRAM 8.2GB GPU 60.0C 178.05W
+2026-10-15 16:52:45 epoch 26 step 11900 sample 1808/3595 loss 0.4076 lr 3.46e-06 peakVRAM 8.2GB GPU 61.0C 178.8W
+2026-10-15 16:53:50 epoch 26 step 11950 sample 2208/3595 loss 0.4102 lr 3.21e-06 peakVRAM 8.2GB GPU 61.0C 177.75W
+2026-10-15 16:54:54 epoch 26 step 12000 sample 2608/3595 loss 0.4074 lr 2.97e-06 peakVRAM 8.2GB GPU 62.0C 180.09W
+2026-10-15 16:54:55 checkpoint saved (safety) epoch 26 sample 2608 step 12000
+2026-10-15 16:56:00 epoch 26 step 12050 sample 3008/3595 loss 0.4056 lr 2.72e-06 peakVRAM 8.2GB GPU 61.0C 180.15W
+2026-10-15 16:57:04 epoch 26 step 12100 sample 3408/3595 loss 0.4078 lr 2.47e-06 peakVRAM 8.2GB GPU 62.0C 180.09W
+2026-10-15 16:57:36 EPOCH 26 done: train loss 0.4096 | validation skipped (val_every=2) | 10.1 min | GPU 7.17 h
+2026-10-15 16:57:36 checkpoint saved (epoch end) epoch 27 sample 0 step 12123
+2026-10-15 16:58:30 epoch 27 step 12150 sample 216/3595 loss 0.4028 lr 2.23e-06 peakVRAM 8.2GB GPU 61.0C 178.6W
+2026-10-15 16:59:35 epoch 27 step 12200 sample 616/3595 loss 0.3871 lr 1.98e-06 peakVRAM 8.2GB GPU 62.0C 182.12W
+2026-10-15 16:59:35 checkpoint saved (safety) epoch 27 sample 616 step 12200
+2026-10-15 17:00:40 epoch 27 step 12250 sample 1016/3595 loss 0.4008 lr 1.73e-06 peakVRAM 8.2GB GPU 62.0C 178.13W
+2026-10-15 17:01:45 epoch 27 step 12300 sample 1416/3595 loss 0.4041 lr 1.49e-06 peakVRAM 8.2GB GPU 62.0C 180.03W
+2026-10-15 17:02:50 epoch 27 step 12350 sample 1816/3595 loss 0.4006 lr 1.24e-06 peakVRAM 8.2GB GPU 61.0C 176.82W
+2026-10-15 17:03:55 epoch 27 step 12400 sample 2216/3595 loss 0.4016 lr 9.93e-07 peakVRAM 8.2GB GPU 60.0C 176.78W
+2026-10-15 17:03:55 checkpoint saved (safety) epoch 27 sample 2216 step 12400
+2026-10-15 17:05:00 epoch 27 step 12450 sample 2616/3595 loss 0.4036 lr 7.46e-07 peakVRAM 8.2GB GPU 61.0C 179.96W
+2026-10-15 17:06:05 epoch 27 step 12500 sample 3016/3595 loss 0.4017 lr 4.99e-07 peakVRAM 8.2GB GPU 62.0C 178.63W
+2026-10-15 17:07:10 epoch 27 step 12550 sample 3416/3595 loss 0.4034 lr 2.52e-07 peakVRAM 8.2GB GPU 61.0C 180.52W
+2026-10-15 17:18:00 EPOCH 27 done: train loss 0.4064 | val-fast RB IoU 0.329 (P 0.400 R 0.652) RC 0.730 Veh 0.658 mIoU 0.409 | blockages found 65/83, blobs real 114/550, no-blockage imgs flagged 94/386 | 20.4 min | GPU 7.51 h
+2026-10-15 17:18:01 checkpoint saved (epoch end) epoch 28 sample 0 step 12572
+2026-10-15 17:18:01 FINISHED: best checkpoints [(np.float64(0.32930634377879386), 'epoch27_rb0.329'), (np.float64(0.3253299761426298), 'epoch25_rb0.325'), (np.float64(0.3055919055474678), 'epoch19_rb0.306'), (np.float64(0.3030432467481338), 'epoch21_rb0.303'), (np.float64(0.3000651758583101), 'epoch17_rb0.300'), (np.float64(0.2910161139232541), 'epoch23_rb0.291'), (np.float64(0.28077785281899226), 'epoch05_rb0.281'), (np.float64(0.26088947417598124), 'epoch11_rb0.261'), (np.float64(0.2560725992089256), 'epoch15_rb0.256'), (np.float64(0.24170728920590656), 'epoch09_rb0.242')]

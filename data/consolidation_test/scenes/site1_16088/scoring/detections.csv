@@ -1,0 +1,17 @@
+tile_id,det_idx,label,class_id,score,x,y,w,h,model_name,model_version,scored_at,centroid_x,centroid_y,area_px,road_contact
+1,0,Vehicle,6,0.7565,172,96,344,216,keylucent-b2-run1b-ep07,hf:rbh227@onnx-export,2026-10-26T18:15:16+00:00,345.9,206.7,45433,0.025
+9,1,Vehicle,6,0.9052,732,809,292,215,keylucent-b2-run1b-ep07,hf:rbh227@onnx-export,2026-10-26T18:15:16+00:00,894.2,938.7,45134,1.0
+9,2,Vehicle,6,0.9059,462,918,227,106,keylucent-b2-run1b-ep07,hf:rbh227@onnx-export,2026-10-26T18:15:16+00:00,568.5,979.6,17682,1.0
+10,3,Vehicle,6,0.6684,884,838,140,186,keylucent-b2-run1b-ep07,hf:rbh227@onnx-export,2026-10-26T18:15:16+00:00,968.0,932.7,14577,0.264
+11,4,Vehicle,6,0.6162,115,853,228,171,keylucent-b2-run1b-ep07,hf:rbh227@onnx-export,2026-10-26T18:15:16+00:00,220.3,953.6,21865,0.628
+13,5,Vehicle,6,0.8259,438,554,544,470,keylucent-b2-run1b-ep07,hf:rbh227@onnx-export,2026-10-26T18:15:16+00:00,688.8,826.9,121796,0.0
+14,6,Vehicle,6,0.7906,461,43,563,808,keylucent-b2-run1b-ep07,hf:rbh227@onnx-export,2026-10-26T18:15:16+00:00,804.3,395.8,231532,0.0
+14,7,Vehicle,6,0.7252,0,740,304,284,keylucent-b2-run1b-ep07,hf:rbh227@onnx-export,2026-10-26T18:15:16+00:00,142.1,895.5,50251,0.0
+15,8,Vehicle,6,0.6833,881,400,143,230,keylucent-b2-run1b-ep07,hf:rbh227@onnx-export,2026-10-26T18:15:16+00:00,962.7,498.7,16078,0.184
+16,9,Vehicle,6,0.791,114,415,420,438,keylucent-b2-run1b-ep07,hf:rbh227@onnx-export,2026-10-26T18:15:16+00:00,322.7,636.6,69450,0.561
+18,10,Vehicle,6,0.7967,437,109,550,665,keylucent-b2-run1b-ep07,hf:rbh227@onnx-export,2026-10-26T18:15:16+00:00,715.7,443.5,153899,0.0
+19,11,Vehicle,6,0.5499,665,9,277,233,keylucent-b2-run1b-ep07,hf:rbh227@onnx-export,2026-10-26T18:15:16+00:00,808.8,123.8,30806,0.0
+19,12,Vehicle,6,0.5818,814,277,124,94,keylucent-b2-run1b-ep07,hf:rbh227@onnx-export,2026-10-26T18:15:16+00:00,866.8,324.9,5337,0.0
+19,13,Vehicle,6,0.5264,0,317,79,127,keylucent-b2-run1b-ep07,hf:rbh227@onnx-export,2026-10-26T18:15:16+00:00,30.7,383.7,6089,0.0
+19,14,Vehicle,6,0.563,84,337,119,115,keylucent-b2-run1b-ep07,hf:rbh227@onnx-export,2026-10-26T18:15:16+00:00,141.3,389.7,8383,0.0
+19,15,Vehicle,6,0.5901,0,434,270,366,keylucent-b2-run1b-ep07,hf:rbh227@onnx-export,2026-10-26T18:15:16+00:00,150.2,610.0,37071,0.0

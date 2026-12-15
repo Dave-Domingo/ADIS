@@ -1,0 +1,159 @@
+2026-10-15 02:11:02 START mode=train init=cv/runs/b2_cityscapes_rb3/best/epoch39_rb0.455 steps/epoch=450
+2026-10-15 02:12:00 epoch 0 step 50 sample 400/3595 loss 0.4159 lr 2.67e-06 peakVRAM 11.4GB GPU 62.0C 206.44W
+2026-10-15 02:12:32 epoch 0 step 100 sample 800/3595 loss 0.4381 lr 5.33e-06 peakVRAM 11.4GB GPU 63.0C 209.94W
+2026-10-15 02:13:04 epoch 0 step 150 sample 1200/3595 loss 0.4432 lr 8.00e-06 peakVRAM 11.4GB GPU 65.0C 209.4W
+2026-10-15 02:13:37 epoch 0 step 200 sample 1600/3595 loss 0.4362 lr 1.07e-05 peakVRAM 11.4GB GPU 63.0C 210.15W
+2026-10-15 02:13:37 checkpoint saved (safety) epoch 0 sample 1600 step 200
+2026-10-15 02:14:09 epoch 0 step 250 sample 2000/3595 loss 0.4327 lr 1.19e-05 peakVRAM 11.4GB GPU 63.0C 211.66W
+2026-10-15 02:14:42 epoch 0 step 300 sample 2400/3595 loss 0.4420 lr 1.18e-05 peakVRAM 11.4GB GPU 63.0C 211.26W
+2026-10-15 02:15:14 epoch 0 step 350 sample 2800/3595 loss 0.4394 lr 1.17e-05 peakVRAM 11.4GB GPU 63.0C 210.58W
+2026-10-15 02:15:46 epoch 0 step 400 sample 3200/3595 loss 0.4362 lr 1.16e-05 peakVRAM 11.4GB GPU 62.0C 208.48W
+2026-10-15 02:15:46 checkpoint saved (safety) epoch 0 sample 3200 step 400
+2026-10-15 02:23:38 EPOCH 0 done: train loss 0.4417 | val-fast RB IoU 0.360 (P 0.448 R 0.647) RC 0.730 Veh 0.610 mIoU 0.574 | blockages found 64/83, blobs real 100/455, no-blockage imgs flagged 84/386 | 12.6 min | GPU 0.21 h
+2026-10-15 02:23:38 checkpoint saved (epoch end) epoch 1 sample 0 step 449
+2026-10-15 02:23:57 epoch 1 step 450 sample 8/3595 loss 0.3196 lr 1.15e-05 peakVRAM 11.4GB GPU 55.0C 131.51W
+2026-10-15 02:24:28 epoch 1 step 500 sample 408/3595 loss 0.4462 lr 1.14e-05 peakVRAM 11.4GB GPU 63.0C 209.81W
+2026-10-15 02:25:00 epoch 1 step 550 sample 808/3595 loss 0.4352 lr 1.12e-05 peakVRAM 11.4GB GPU 62.0C 212.91W
+2026-10-15 02:25:32 epoch 1 step 600 sample 1208/3595 loss 0.4345 lr 1.11e-05 peakVRAM 11.4GB GPU 63.0C 212.78W
+2026-10-15 02:25:32 checkpoint saved (safety) epoch 1 sample 1208 step 600
+2026-10-15 02:26:04 epoch 1 step 650 sample 1608/3595 loss 0.4440 lr 1.10e-05 peakVRAM 11.4GB GPU 61.0C 210.26W
+2026-10-15 02:26:35 epoch 1 step 700 sample 2008/3595 loss 0.4458 lr 1.09e-05 peakVRAM 11.4GB GPU 65.0C 211.62W
+2026-10-15 02:27:07 epoch 1 step 750 sample 2408/3595 loss 0.4428 lr 1.08e-05 peakVRAM 11.4GB GPU 67.0C 214.2W
+2026-10-15 02:27:39 epoch 1 step 800 sample 2808/3595 loss 0.4359 lr 1.07e-05 peakVRAM 11.4GB GPU 66.0C 212.61W
+2026-10-15 02:27:39 checkpoint saved (safety) epoch 1 sample 2808 step 800
+2026-10-15 02:28:11 epoch 1 step 850 sample 3208/3595 loss 0.4330 lr 1.06e-05 peakVRAM 11.4GB GPU 62.0C 210.21W
+2026-10-15 02:35:55 EPOCH 1 done: train loss 0.4353 | val-fast RB IoU 0.355 (P 0.449 R 0.629) RC 0.728 Veh 0.635 mIoU 0.551 | blockages found 65/83, blobs real 125/496, no-blockage imgs flagged 78/386 | 12.3 min | GPU 0.41 h
+2026-10-15 02:35:56 checkpoint saved (epoch end) epoch 2 sample 0 step 898
+2026-10-15 02:36:15 epoch 2 step 900 sample 16/3595 loss 0.4715 lr 1.04e-05 peakVRAM 11.4GB GPU 58.0C 205.12W
+2026-10-15 02:36:47 epoch 2 step 950 sample 416/3595 loss 0.4316 lr 1.03e-05 peakVRAM 11.4GB GPU 61.0C 208.49W
+2026-10-15 02:37:18 epoch 2 step 1000 sample 816/3595 loss 0.4277 lr 1.02e-05 peakVRAM 11.4GB GPU 62.0C 210.02W
+2026-10-15 02:37:19 checkpoint saved (safety) epoch 2 sample 816 step 1000
+2026-10-15 02:37:50 epoch 2 step 1050 sample 1216/3595 loss 0.4458 lr 1.01e-05 peakVRAM 11.4GB GPU 65.0C 210.96W
+2026-10-15 02:38:22 epoch 2 step 1100 sample 1616/3595 loss 0.4499 lr 9.97e-06 peakVRAM 11.4GB GPU 66.0C 213.1W
+2026-10-15 02:38:53 epoch 2 step 1150 sample 2016/3595 loss 0.4498 lr 9.86e-06 peakVRAM 11.4GB GPU 62.0C 212.83W
+2026-10-15 02:39:25 epoch 2 step 1200 sample 2416/3595 loss 0.4475 lr 9.74e-06 peakVRAM 11.4GB GPU 64.0C 211.58W
+2026-10-15 02:39:25 checkpoint saved (safety) epoch 2 sample 2416 step 1200
+2026-10-15 02:39:57 epoch 2 step 1250 sample 2816/3595 loss 0.4483 lr 9.63e-06 peakVRAM 11.4GB GPU 64.0C 213.22W
+2026-10-15 02:40:29 epoch 2 step 1300 sample 3216/3595 loss 0.4407 lr 9.51e-06 peakVRAM 11.4GB GPU 66.0C 211.63W
+2026-10-15 02:48:14 EPOCH 2 done: train loss 0.4359 | val-fast RB IoU 0.359 (P 0.444 R 0.653) RC 0.727 Veh 0.620 mIoU 0.569 | blockages found 61/83, blobs real 105/446, no-blockage imgs flagged 83/386 | 12.3 min | GPU 0.62 h
+2026-10-15 02:48:15 checkpoint saved (epoch end) epoch 3 sample 0 step 1347
+2026-10-15 02:48:35 epoch 3 step 1350 sample 24/3595 loss 0.6589 lr 9.39e-06 peakVRAM 11.4GB GPU 60.0C 207.17W
+2026-10-15 02:49:06 epoch 3 step 1400 sample 424/3595 loss 0.4377 lr 9.28e-06 peakVRAM 11.4GB GPU 64.0C 209.87W
+2026-10-15 02:49:06 checkpoint saved (safety) epoch 3 sample 424 step 1400
+2026-10-15 02:49:38 epoch 3 step 1450 sample 824/3595 loss 0.4354 lr 9.16e-06 peakVRAM 11.4GB GPU 62.0C 212.01W
+2026-10-15 02:50:10 epoch 3 step 1500 sample 1224/3595 loss 0.4271 lr 9.05e-06 peakVRAM 11.4GB GPU 65.0C 211.29W
+2026-10-15 02:50:41 epoch 3 step 1550 sample 1624/3595 loss 0.4263 lr 8.93e-06 peakVRAM 11.4GB GPU 64.0C 214.46W
+2026-10-15 02:51:13 epoch 3 step 1600 sample 2024/3595 loss 0.4242 lr 8.81e-06 peakVRAM 11.4GB GPU 64.0C 212.54W
+2026-10-15 02:51:13 checkpoint saved (safety) epoch 3 sample 2024 step 1600
+2026-10-15 02:51:45 epoch 3 step 1650 sample 2424/3595 loss 0.4257 lr 8.70e-06 peakVRAM 11.4GB GPU 62.0C 210.54W
+2026-10-15 02:52:16 epoch 3 step 1700 sample 2824/3595 loss 0.4246 lr 8.58e-06 peakVRAM 11.4GB GPU 63.0C 210.77W
+2026-10-15 02:52:48 epoch 3 step 1750 sample 3224/3595 loss 0.4265 lr 8.47e-06 peakVRAM 11.4GB GPU 64.0C 214.38W
+2026-10-15 03:00:31 EPOCH 3 done: train loss 0.4272 | val-fast RB IoU 0.350 (P 0.453 R 0.607) RC 0.730 Veh 0.633 mIoU 0.564 | blockages found 60/83, blobs real 109/470, no-blockage imgs flagged 79/386 | 12.3 min | GPU 0.82 h
+2026-10-15 03:00:31 checkpoint saved (epoch end) epoch 4 sample 0 step 1796
+2026-10-15 03:00:52 epoch 4 step 1800 sample 32/3595 loss 0.5678 lr 8.35e-06 peakVRAM 11.4GB GPU 59.0C 205.36W
+2026-10-15 03:00:52 checkpoint saved (safety) epoch 4 sample 32 step 1800
+2026-10-15 03:01:24 epoch 4 step 1850 sample 432/3595 loss 0.4343 lr 8.23e-06 peakVRAM 11.4GB GPU 63.0C 212.36W
+2026-10-15 03:01:55 epoch 4 step 1900 sample 832/3595 loss 0.4157 lr 8.12e-06 peakVRAM 11.4GB GPU 64.0C 212.63W
+2026-10-15 03:02:27 epoch 4 step 1950 sample 1232/3595 loss 0.4174 lr 8.00e-06 peakVRAM 11.4GB GPU 67.0C 214.85W
+2026-10-15 03:02:59 epoch 4 step 2000 sample 1632/3595 loss 0.4199 lr 7.89e-06 peakVRAM 11.4GB GPU 64.0C 212.42W
+2026-10-15 03:02:59 checkpoint saved (safety) epoch 4 sample 1632 step 2000
+2026-10-15 03:03:30 epoch 4 step 2050 sample 2032/3595 loss 0.4242 lr 7.77e-06 peakVRAM 11.4GB GPU 63.0C 212.16W
+2026-10-15 03:04:02 epoch 4 step 2100 sample 2432/3595 loss 0.4196 lr 7.65e-06 peakVRAM 11.4GB GPU 62.0C 212.58W
+2026-10-15 03:04:34 epoch 4 step 2150 sample 2832/3595 loss 0.4247 lr 7.54e-06 peakVRAM 11.4GB GPU 63.0C 213.7W
+2026-10-15 03:05:05 epoch 4 step 2200 sample 3232/3595 loss 0.4228 lr 7.42e-06 peakVRAM 11.4GB GPU 62.0C 213.12W
+2026-10-15 03:05:06 checkpoint saved (safety) epoch 4 sample 3232 step 2200
+2026-10-15 03:12:52 EPOCH 4 done: train loss 0.4213 | val-fast RB IoU 0.348 (P 0.452 R 0.601) RC 0.725 Veh 0.642 mIoU 0.560 | blockages found 63/83, blobs real 107/457, no-blockage imgs flagged 82/386 | 12.3 min | GPU 1.03 h
+2026-10-15 03:12:52 checkpoint saved (epoch end) epoch 5 sample 0 step 2245
+2026-10-15 03:13:14 epoch 5 step 2250 sample 40/3595 loss 0.4799 lr 7.31e-06 peakVRAM 11.4GB GPU 60.0C 210.54W
+2026-10-15 03:13:45 epoch 5 step 2300 sample 440/3595 loss 0.4320 lr 7.19e-06 peakVRAM 11.4GB GPU 63.0C 212.52W
+2026-10-15 03:14:17 epoch 5 step 2350 sample 840/3595 loss 0.4330 lr 7.07e-06 peakVRAM 11.4GB GPU 64.0C 214.57W
+2026-10-15 03:14:49 epoch 5 step 2400 sample 1240/3595 loss 0.4417 lr 6.96e-06 peakVRAM 11.4GB GPU 64.0C 211.95W
+2026-10-15 03:14:49 checkpoint saved (safety) epoch 5 sample 1240 step 2400
+2026-10-15 03:15:21 epoch 5 step 2450 sample 1640/3595 loss 0.4328 lr 6.84e-06 peakVRAM 11.4GB GPU 64.0C 212.4W
+2026-10-15 03:15:52 epoch 5 step 2500 sample 2040/3595 loss 0.4358 lr 6.73e-06 peakVRAM 11.4GB GPU 63.0C 214.17W
+2026-10-15 03:16:24 epoch 5 step 2550 sample 2440/3595 loss 0.4334 lr 6.61e-06 peakVRAM 11.4GB GPU 64.0C 212.41W
+2026-10-15 03:16:56 epoch 5 step 2600 sample 2840/3595 loss 0.4260 lr 6.50e-06 peakVRAM 11.4GB GPU 63.0C 212.33W
+2026-10-15 03:16:56 checkpoint saved (safety) epoch 5 sample 2840 step 2600
+2026-10-15 03:17:27 epoch 5 step 2650 sample 3240/3595 loss 0.4275 lr 6.38e-06 peakVRAM 11.4GB GPU 64.0C 211.87W
+2026-10-15 03:25:10 EPOCH 5 done: train loss 0.4253 | val-fast RB IoU 0.355 (P 0.446 R 0.635) RC 0.726 Veh 0.633 mIoU 0.570 | blockages found 63/83, blobs real 100/434, no-blockage imgs flagged 77/386 | 12.3 min | GPU 1.23 h
+2026-10-15 03:25:10 checkpoint saved (epoch end) epoch 6 sample 0 step 2694
+2026-10-15 03:25:32 epoch 6 step 2700 sample 48/3595 loss 0.4459 lr 6.26e-06 peakVRAM 11.4GB GPU 60.0C 209.3W
+2026-10-15 03:26:03 epoch 6 step 2750 sample 448/3595 loss 0.4174 lr 6.15e-06 peakVRAM 11.4GB GPU 64.0C 210.51W
+2026-10-15 03:26:35 epoch 6 step 2800 sample 848/3595 loss 0.4081 lr 6.03e-06 peakVRAM 11.4GB GPU 64.0C 212.79W
+2026-10-15 03:26:36 checkpoint saved (safety) epoch 6 sample 848 step 2800
+2026-10-15 03:27:07 epoch 6 step 2850 sample 1248/3595 loss 0.4095 lr 5.92e-06 peakVRAM 11.4GB GPU 64.0C 212.4W
+2026-10-15 03:27:39 epoch 6 step 2900 sample 1648/3595 loss 0.4061 lr 5.80e-06 peakVRAM 11.4GB GPU 65.0C 215.52W
+2026-10-15 03:28:11 epoch 6 step 2950 sample 2048/3595 loss 0.4040 lr 5.68e-06 peakVRAM 11.4GB GPU 63.0C 213.44W
+2026-10-15 03:28:42 epoch 6 step 3000 sample 2448/3595 loss 0.4065 lr 5.57e-06 peakVRAM 11.4GB GPU 64.0C 209.73W
+2026-10-15 03:28:43 checkpoint saved (safety) epoch 6 sample 2448 step 3000
+2026-10-15 03:29:14 epoch 6 step 3050 sample 2848/3595 loss 0.4047 lr 5.45e-06 peakVRAM 11.4GB GPU 63.0C 213.91W
+2026-10-15 03:29:46 epoch 6 step 3100 sample 3248/3595 loss 0.4026 lr 5.34e-06 peakVRAM 11.4GB GPU 64.0C 213.46W
+2026-10-15 03:37:29 EPOCH 6 done: train loss 0.4024 | val-fast RB IoU 0.353 (P 0.438 R 0.645) RC 0.727 Veh 0.633 mIoU 0.578 | blockages found 63/83, blobs real 103/487, no-blockage imgs flagged 84/386 | 12.3 min | GPU 1.44 h
+2026-10-15 03:37:29 checkpoint saved (epoch end) epoch 7 sample 0 step 3143
+2026-10-15 03:37:51 epoch 7 step 3150 sample 56/3595 loss 0.4694 lr 5.22e-06 peakVRAM 11.4GB GPU 58.0C 210.11W
+2026-10-15 03:38:23 epoch 7 step 3200 sample 456/3595 loss 0.3922 lr 5.10e-06 peakVRAM 11.4GB GPU 62.0C 212.55W
+2026-10-15 03:38:23 checkpoint saved (safety) epoch 7 sample 456 step 3200
+2026-10-15 03:38:55 epoch 7 step 3250 sample 856/3595 loss 0.4025 lr 4.99e-06 peakVRAM 11.4GB GPU 62.0C 209.81W
+2026-10-15 03:39:27 epoch 7 step 3300 sample 1256/3595 loss 0.4040 lr 4.87e-06 peakVRAM 11.4GB GPU 65.0C 213.41W
+2026-10-15 03:39:58 epoch 7 step 3350 sample 1656/3595 loss 0.4046 lr 4.76e-06 peakVRAM 11.4GB GPU 65.0C 212.7W
+2026-10-15 03:40:30 epoch 7 step 3400 sample 2056/3595 loss 0.4059 lr 4.64e-06 peakVRAM 11.4GB GPU 61.0C 211.25W
+2026-10-15 03:40:30 checkpoint saved (safety) epoch 7 sample 2056 step 3400
+2026-10-15 03:41:03 epoch 7 step 3450 sample 2456/3595 loss 0.4073 lr 4.52e-06 peakVRAM 11.4GB GPU 64.0C 212.16W
+2026-10-15 03:41:35 epoch 7 step 3500 sample 2856/3595 loss 0.4141 lr 4.41e-06 peakVRAM 11.4GB GPU 61.0C 209.7W
+2026-10-15 03:42:06 epoch 7 step 3550 sample 3256/3595 loss 0.4117 lr 4.29e-06 peakVRAM 11.4GB GPU 61.0C 210.38W
+2026-10-15 03:49:48 EPOCH 7 done: train loss 0.4148 | val-fast RB IoU 0.356 (P 0.436 R 0.661) RC 0.722 Veh 0.633 mIoU 0.574 | blockages found 64/83, blobs real 95/453, no-blockage imgs flagged 85/386 | 12.3 min | GPU 1.64 h
+2026-10-15 03:49:48 checkpoint saved (epoch end) epoch 8 sample 0 step 3592
+2026-10-15 03:50:11 epoch 8 step 3600 sample 64/3595 loss 0.4376 lr 4.18e-06 peakVRAM 11.4GB GPU 62.0C 210.61W
+2026-10-15 03:50:11 checkpoint saved (safety) epoch 8 sample 64 step 3600
+2026-10-15 03:50:43 epoch 8 step 3650 sample 464/3595 loss 0.3876 lr 4.06e-06 peakVRAM 11.4GB GPU 63.0C 211.74W
+2026-10-15 03:51:15 epoch 8 step 3700 sample 864/3595 loss 0.4064 lr 3.94e-06 peakVRAM 11.4GB GPU 65.0C 211.14W
+2026-10-15 03:51:46 epoch 8 step 3750 sample 1264/3595 loss 0.4221 lr 3.83e-06 peakVRAM 11.4GB GPU 62.0C 213.4W
+2026-10-15 03:52:18 epoch 8 step 3800 sample 1664/3595 loss 0.4114 lr 3.71e-06 peakVRAM 11.4GB GPU 67.0C 215.77W
+2026-10-15 03:52:18 checkpoint saved (safety) epoch 8 sample 1664 step 3800
+2026-10-15 03:52:50 epoch 8 step 3850 sample 2064/3595 loss 0.4112 lr 3.60e-06 peakVRAM 11.4GB GPU 64.0C 214.44W
+2026-10-15 03:53:22 epoch 8 step 3900 sample 2464/3595 loss 0.4133 lr 3.48e-06 peakVRAM 11.4GB GPU 63.0C 210.51W
+2026-10-15 03:53:53 epoch 8 step 3950 sample 2864/3595 loss 0.4106 lr 3.36e-06 peakVRAM 11.4GB GPU 63.0C 210.29W
+2026-10-15 03:54:25 epoch 8 step 4000 sample 3264/3595 loss 0.4089 lr 3.25e-06 peakVRAM 11.4GB GPU 63.0C 212.78W
+2026-10-15 03:54:25 checkpoint saved (safety) epoch 8 sample 3264 step 4000
+2026-10-15 04:02:06 EPOCH 8 done: train loss 0.4150 | val-fast RB IoU 0.348 (P 0.451 R 0.605) RC 0.730 Veh 0.629 mIoU 0.566 | blockages found 59/83, blobs real 104/419, no-blockage imgs flagged 69/386 | 12.3 min | GPU 1.85 h
+2026-10-15 04:02:07 checkpoint saved (epoch end) epoch 9 sample 0 step 4041
+2026-10-15 04:02:31 epoch 9 step 4050 sample 72/3595 loss 0.4720 lr 3.13e-06 peakVRAM 11.4GB GPU 61.0C 209.02W
+2026-10-15 04:03:02 epoch 9 step 4100 sample 472/3595 loss 0.4557 lr 3.02e-06 peakVRAM 11.4GB GPU 63.0C 210.26W
+2026-10-15 04:03:34 epoch 9 step 4150 sample 872/3595 loss 0.4246 lr 2.90e-06 peakVRAM 11.4GB GPU 63.0C 210.72W
+2026-10-15 04:04:06 epoch 9 step 4200 sample 1272/3595 loss 0.4166 lr 2.78e-06 peakVRAM 11.4GB GPU 63.0C 212.45W
+2026-10-15 04:04:06 checkpoint saved (safety) epoch 9 sample 1272 step 4200
+2026-10-15 04:04:37 epoch 9 step 4250 sample 1672/3595 loss 0.4160 lr 2.67e-06 peakVRAM 11.4GB GPU 64.0C 213.75W
+2026-10-15 04:05:09 epoch 9 step 4300 sample 2072/3595 loss 0.4233 lr 2.55e-06 peakVRAM 11.4GB GPU 64.0C 212.19W
+2026-10-15 04:05:41 epoch 9 step 4350 sample 2472/3595 loss 0.4271 lr 2.44e-06 peakVRAM 11.4GB GPU 65.0C 211.77W
+2026-10-15 04:06:12 epoch 9 step 4400 sample 2872/3595 loss 0.4197 lr 2.32e-06 peakVRAM 11.4GB GPU 64.0C 213.35W
+2026-10-15 04:06:13 checkpoint saved (safety) epoch 9 sample 2872 step 4400
+2026-10-15 04:06:44 epoch 9 step 4450 sample 3272/3595 loss 0.4157 lr 2.21e-06 peakVRAM 11.4GB GPU 64.0C 211.95W
+2026-10-15 04:14:28 EPOCH 9 done: train loss 0.4142 | val-fast RB IoU 0.344 (P 0.430 R 0.634) RC 0.726 Veh 0.630 mIoU 0.577 | blockages found 63/83, blobs real 109/458, no-blockage imgs flagged 80/386 | 12.3 min | GPU 2.05 h
+2026-10-15 04:14:28 checkpoint saved (epoch end) epoch 10 sample 0 step 4490
+2026-10-15 04:14:58 epoch 10 step 4500 sample 80/3595 loss 0.3649 lr 2.09e-06 peakVRAM 11.4GB GPU 60.0C 210.32W
+2026-10-15 04:15:29 epoch 10 step 4550 sample 480/3595 loss 0.4253 lr 1.97e-06 peakVRAM 11.4GB GPU 63.0C 213.02W
+2026-10-15 04:16:01 epoch 10 step 4600 sample 880/3595 loss 0.4162 lr 1.86e-06 peakVRAM 11.4GB GPU 62.0C 212.79W
+2026-10-15 04:16:01 checkpoint saved (safety) epoch 10 sample 880 step 4600
+2026-10-15 04:16:33 epoch 10 step 4650 sample 1280/3595 loss 0.4170 lr 1.74e-06 peakVRAM 11.4GB GPU 66.0C 212.8W
+2026-10-15 04:17:04 epoch 10 step 4700 sample 1680/3595 loss 0.4280 lr 1.63e-06 peakVRAM 11.4GB GPU 63.0C 213.35W
+2026-10-15 04:17:36 epoch 10 step 4750 sample 2080/3595 loss 0.4229 lr 1.51e-06 peakVRAM 11.4GB GPU 64.0C 211.13W
+2026-10-15 04:18:08 epoch 10 step 4800 sample 2480/3595 loss 0.4220 lr 1.39e-06 peakVRAM 11.4GB GPU 63.0C 210.9W
+2026-10-15 04:18:08 checkpoint saved (safety) epoch 10 sample 2480 step 4800
+2026-10-15 04:18:40 epoch 10 step 4850 sample 2880/3595 loss 0.4141 lr 1.28e-06 peakVRAM 11.4GB GPU 61.0C 209.25W
+2026-10-15 04:19:11 epoch 10 step 4900 sample 3280/3595 loss 0.4141 lr 1.16e-06 peakVRAM 11.4GB GPU 62.0C 212.54W
+2026-10-15 04:26:50 EPOCH 10 done: train loss 0.4118 | val-fast RB IoU 0.349 (P 0.444 R 0.621) RC 0.730 Veh 0.632 mIoU 0.566 | blockages found 62/83, blobs real 101/422, no-blockage imgs flagged 74/386 | 12.4 min | GPU 2.26 h
+2026-10-15 04:26:50 checkpoint saved (epoch end) epoch 11 sample 0 step 4939
+2026-10-15 04:27:15 epoch 11 step 4950 sample 88/3595 loss 0.4195 lr 1.05e-06 peakVRAM 11.4GB GPU 62.0C 210.99W
+2026-10-15 04:27:47 epoch 11 step 5000 sample 488/3595 loss 0.4433 lr 9.30e-07 peakVRAM 11.4GB GPU 64.0C 214.59W
+2026-10-15 04:27:47 checkpoint saved (safety) epoch 11 sample 488 step 5000
+2026-10-15 04:28:19 epoch 11 step 5050 sample 888/3595 loss 0.4288 lr 8.14e-07 peakVRAM 11.4GB GPU 63.0C 212.0W
+2026-10-15 04:28:50 epoch 11 step 5100 sample 1288/3595 loss 0.4162 lr 6.98e-07 peakVRAM 11.4GB GPU 61.0C 212.91W
+2026-10-15 04:29:22 epoch 11 step 5150 sample 1688/3595 loss 0.4102 lr 5.82e-07 peakVRAM 11.4GB GPU 64.0C 215.14W
+2026-10-15 04:29:54 epoch 11 step 5200 sample 2088/3595 loss 0.4246 lr 4.66e-07 peakVRAM 11.4GB GPU 65.0C 211.24W
+2026-10-15 04:29:54 checkpoint saved (safety) epoch 11 sample 2088 step 5200
+2026-10-15 04:30:26 epoch 11 step 5250 sample 2488/3595 loss 0.4242 lr 3.50e-07 peakVRAM 11.4GB GPU 64.0C 212.8W
+2026-10-15 04:30:57 epoch 11 step 5300 sample 2888/3595 loss 0.4223 lr 2.34e-07 peakVRAM 11.4GB GPU 64.0C 214.62W
+2026-10-15 04:31:29 epoch 11 step 5350 sample 3288/3595 loss 0.4299 lr 1.18e-07 peakVRAM 11.4GB GPU 64.0C 212.08W
+2026-10-15 04:39:07 EPOCH 11 done: train loss 0.4291 | val-fast RB IoU 0.350 (P 0.438 R 0.635) RC 0.729 Veh 0.640 mIoU 0.567 | blockages found 63/83, blobs real 103/444, no-blockage imgs flagged 75/386 | 12.3 min | GPU 2.46 h
+2026-10-15 04:39:07 checkpoint saved (epoch end) epoch 12 sample 0 step 5388
+2026-10-15 04:39:07 FINISHED: best checkpoints [(np.float64(0.3603563032037717), 'epoch00_rb0.360'), (np.float64(0.3588745283273142), 'epoch02_rb0.359'), (np.float64(0.35624599807904267), 'epoch07_rb0.356'), (np.float64(0.35524032558360974), 'epoch01_rb0.355'), (np.float64(0.3551906315398215), 'epoch05_rb0.355'), (np.float64(0.3528780695163809), 'epoch06_rb0.353'), (np.float64(0.3504501142724998), 'epoch03_rb0.350'), (np.float64(0.35013807311016804), 'epoch11_rb0.350'), (np.float64(0.34907260316123434), 'epoch10_rb0.349'), (np.float64(0.3483224163402141), 'epoch08_rb0.348')]

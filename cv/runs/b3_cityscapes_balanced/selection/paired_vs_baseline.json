@@ -1,0 +1,12 @@
+{
+  "images": 449,
+  "iou_baseline": 0.3916677274004713,
+  "iou_b3_cityscapes_balanced": 0.3365984289584961,
+  "difference": -0.05506929844197517,
+  "ci95": [
+    -0.09857106316647361,
+    -0.012097297649835356
+  ],
+  "p_b3_cityscapes_balanced_better": 0.0059,
+  "resamples": 10000
+}

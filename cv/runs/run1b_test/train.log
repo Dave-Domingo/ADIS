@@ -1,0 +1,4 @@
+2026-10-15 02:06:17 START mode=train init=cv/runs/b2_cityscapes_rb3/best/epoch39_rb0.455 steps/epoch=3
+2026-10-15 02:08:34 EPOCH 0 done: train loss 0.5889 | val-fast RB IoU 0.499 (P 0.584 R 0.775) RC 0.652 Veh 0.589 mIoU 0.560 | blockages found 70/83, blobs real 93/293, no-blockage imgs flagged 12/50 | 2.3 min | GPU 0.04 h
+2026-10-15 02:08:34 checkpoint saved (epoch end) epoch 1 sample 0 step 3
+2026-10-15 02:08:34 FINISHED: best checkpoints [(np.float64(0.4992303841043607), 'epoch00_rb0.499')]

@@ -1,0 +1,25 @@
+{
+  "source_repo": "rbh227/rescuenet-segformer",
+  "input_size": 1024,
+  "opset": 17,
+  "inputs": {
+    "images": "float32 [1,3,S,S] RGB 0-1"
+  },
+  "outputs": {
+    "class_map": "int64 [1,S,S]",
+    "confidence": "float32 [1,S,S]"
+  },
+  "id2label": {
+    "0": "Background",
+    "1": "Water",
+    "2": "Building_No_Damage",
+    "3": "Building_Minor_Damage",
+    "4": "Building_Major_Damage",
+    "5": "Building_Total_Destruction",
+    "6": "Vehicle",
+    "7": "Road-Clear",
+    "8": "Road-Blocked",
+    "9": "Tree",
+    "10": "Pool"
+  }
+}

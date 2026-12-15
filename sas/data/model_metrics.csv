@@ -1,0 +1,81 @@
+model,model_label,dataset,metric,value
+baseline,"Public RescueNet SegFormer (rbh227, 64M params)",test_v1,rb_iou,0.4476172197779732
+baseline,"Public RescueNet SegFormer (rbh227, 64M params)",test_v1,rb_precision,0.7014389152444539
+baseline,"Public RescueNet SegFormer (rbh227, 64M params)",test_v1,rb_recall,0.5529717076841609
+baseline,"Public RescueNet SegFormer (rbh227, 64M params)",test_v1,blockages_found,37.0
+baseline,"Public RescueNet SegFormer (rbh227, 64M params)",test_v1,blockages_labelled,53
+baseline,"Public RescueNet SegFormer (rbh227, 64M params)",test_v1,blockage_detection_rate,0.6981132075471698
+baseline,"Public RescueNet SegFormer (rbh227, 64M params)",test_v1,flagged_blobs,74
+baseline,"Public RescueNet SegFormer (rbh227, 64M params)",test_v1,flagged_blobs_real,46.0
+baseline,"Public RescueNet SegFormer (rbh227, 64M params)",test_v1,flagged_blobs_real_rate,0.6216216216216216
+baseline,"Public RescueNet SegFormer (rbh227, 64M params)",test_v1,no_blockage_images_flagged,4.0
+baseline,"Public RescueNet SegFormer (rbh227, 64M params)",test_v1,no_blockage_images,20
+baseline,"Public RescueNet SegFormer (rbh227, 64M params)",test_v1,false_alarm_rate,0.2
+baseline,"Public RescueNet SegFormer (rbh227, 64M params)",test_v1,road_clear_iou,0.6473677706755007
+baseline,"Public RescueNet SegFormer (rbh227, 64M params)",test_v1,vehicle_iou,0.6827986193515282
+baseline,"Public RescueNet SegFormer (rbh227, 64M params)",test_v1,mean_iou,0.6505477856876104
+baseline,"Public RescueNet SegFormer (rbh227, 64M params)",test_v1,blocked_called_clear_pct,12.455157519019167
+baseline,"Public RescueNet SegFormer (rbh227, 64M params)",val_all,rb_iou,0.3916677274004713
+baseline,"Public RescueNet SegFormer (rbh227, 64M params)",val_all,rb_precision,0.5086539920693045
+baseline,"Public RescueNet SegFormer (rbh227, 64M params)",val_all,rb_recall,0.6300357165233947
+baseline,"Public RescueNet SegFormer (rbh227, 64M params)",val_all,blockages_found,60.0
+baseline,"Public RescueNet SegFormer (rbh227, 64M params)",val_all,blockages_labelled,83
+baseline,"Public RescueNet SegFormer (rbh227, 64M params)",val_all,blockage_detection_rate,0.7228915662650602
+baseline,"Public RescueNet SegFormer (rbh227, 64M params)",val_all,flagged_blobs,216
+baseline,"Public RescueNet SegFormer (rbh227, 64M params)",val_all,flagged_blobs_real,80.0
+baseline,"Public RescueNet SegFormer (rbh227, 64M params)",val_all,flagged_blobs_real_rate,0.37037037037037035
+baseline,"Public RescueNet SegFormer (rbh227, 64M params)",val_all,no_blockage_images_flagged,55.0
+baseline,"Public RescueNet SegFormer (rbh227, 64M params)",val_all,no_blockage_images,386
+baseline,"Public RescueNet SegFormer (rbh227, 64M params)",val_all,false_alarm_rate,0.14248704663212436
+baseline,"Public RescueNet SegFormer (rbh227, 64M params)",val_all,road_clear_iou,0.7606198126475165
+baseline,"Public RescueNet SegFormer (rbh227, 64M params)",val_all,vehicle_iou,0.7298298230595205
+baseline,"Public RescueNet SegFormer (rbh227, 64M params)",val_all,mean_iou,0.6776742220366155
+baseline,"Public RescueNet SegFormer (rbh227, 64M params)",val_all,blocked_called_clear_pct,10.722701151532817
+champion,"ADIS SegFormer-B2 run 1b ep7 (k=2, fp16)",test_v1,rb_iou,0.5008576738051804
+champion,"ADIS SegFormer-B2 run 1b ep7 (k=2, fp16)",test_v1,rb_precision,0.7126458832304378
+champion,"ADIS SegFormer-B2 run 1b ep7 (k=2, fp16)",test_v1,rb_recall,0.6276070345326741
+champion,"ADIS SegFormer-B2 run 1b ep7 (k=2, fp16)",test_v1,blockages_found,43.0
+champion,"ADIS SegFormer-B2 run 1b ep7 (k=2, fp16)",test_v1,blockages_labelled,53
+champion,"ADIS SegFormer-B2 run 1b ep7 (k=2, fp16)",test_v1,blockage_detection_rate,0.8113207547169812
+champion,"ADIS SegFormer-B2 run 1b ep7 (k=2, fp16)",test_v1,flagged_blobs,138
+champion,"ADIS SegFormer-B2 run 1b ep7 (k=2, fp16)",test_v1,flagged_blobs_real,74.0
+champion,"ADIS SegFormer-B2 run 1b ep7 (k=2, fp16)",test_v1,flagged_blobs_real_rate,0.5362318840579711
+champion,"ADIS SegFormer-B2 run 1b ep7 (k=2, fp16)",test_v1,no_blockage_images_flagged,9.0
+champion,"ADIS SegFormer-B2 run 1b ep7 (k=2, fp16)",test_v1,no_blockage_images,20
+champion,"ADIS SegFormer-B2 run 1b ep7 (k=2, fp16)",test_v1,false_alarm_rate,0.45
+champion,"ADIS SegFormer-B2 run 1b ep7 (k=2, fp16)",test_v1,road_clear_iou,0.597936907147144
+champion,"ADIS SegFormer-B2 run 1b ep7 (k=2, fp16)",test_v1,vehicle_iou,0.5636560768114678
+champion,"ADIS SegFormer-B2 run 1b ep7 (k=2, fp16)",test_v1,mean_iou,0.5347536094866737
+champion,"ADIS SegFormer-B2 run 1b ep7 (k=2, fp16)",test_v1,blocked_called_clear_pct,8.715458768158323
+champion,"ADIS SegFormer-B2 run 1b ep7 (k=2, fp16)",test_v1,seconds_per_image,0.91
+champion,"ADIS SegFormer-B2 run 1b ep7 (k=2, fp16)",val_all,rb_iou,0.3607147019894069
+champion,"ADIS SegFormer-B2 run 1b ep7 (k=2, fp16)",val_all,rb_precision,0.4827287301193342
+champion,"ADIS SegFormer-B2 run 1b ep7 (k=2, fp16)",val_all,rb_recall,0.5879872347140006
+champion,"ADIS SegFormer-B2 run 1b ep7 (k=2, fp16)",val_all,blockages_found,61.0
+champion,"ADIS SegFormer-B2 run 1b ep7 (k=2, fp16)",val_all,blockages_labelled,83
+champion,"ADIS SegFormer-B2 run 1b ep7 (k=2, fp16)",val_all,blockage_detection_rate,0.7349397590361446
+champion,"ADIS SegFormer-B2 run 1b ep7 (k=2, fp16)",val_all,flagged_blobs,406
+champion,"ADIS SegFormer-B2 run 1b ep7 (k=2, fp16)",val_all,flagged_blobs_real,117.0
+champion,"ADIS SegFormer-B2 run 1b ep7 (k=2, fp16)",val_all,flagged_blobs_real_rate,0.2881773399014778
+champion,"ADIS SegFormer-B2 run 1b ep7 (k=2, fp16)",val_all,no_blockage_images_flagged,67.0
+champion,"ADIS SegFormer-B2 run 1b ep7 (k=2, fp16)",val_all,no_blockage_images,386
+champion,"ADIS SegFormer-B2 run 1b ep7 (k=2, fp16)",val_all,false_alarm_rate,0.17357512953367876
+champion,"ADIS SegFormer-B2 run 1b ep7 (k=2, fp16)",val_all,road_clear_iou,0.7304581821877295
+champion,"ADIS SegFormer-B2 run 1b ep7 (k=2, fp16)",val_all,vehicle_iou,0.6304696205279686
+champion,"ADIS SegFormer-B2 run 1b ep7 (k=2, fp16)",val_all,mean_iou,0.574632161855194
+champion,"ADIS SegFormer-B2 run 1b ep7 (k=2, fp16)",val_all,blocked_called_clear_pct,11.081622665287277
+champion,"ADIS SegFormer-B2 run 1b ep7 (k=2, fp16)",val_all,seconds_per_image,0.93
+challenger_b3,ADIS SegFormer-B3 balanced ep27 (k=2),val_all,rb_iou,0.3365984289584961
+challenger_b3,ADIS SegFormer-B3 balanced ep27 (k=2),val_all,rb_precision,0.45451119972000964
+challenger_b3,ADIS SegFormer-B3 balanced ep27 (k=2),val_all,rb_recall,0.5647377571712271
+challenger_b3,ADIS SegFormer-B3 balanced ep27 (k=2),val_all,blockages_found,58
+challenger_b3,ADIS SegFormer-B3 balanced ep27 (k=2),val_all,blockages_labelled,83
+challenger_b3,ADIS SegFormer-B3 balanced ep27 (k=2),val_all,blockage_detection_rate,0.6987951807228916
+challenger_b3,ADIS SegFormer-B3 balanced ep27 (k=2),val_all,flagged_blobs,400
+challenger_b3,ADIS SegFormer-B3 balanced ep27 (k=2),val_all,flagged_blobs_real,107
+challenger_b3,ADIS SegFormer-B3 balanced ep27 (k=2),val_all,flagged_blobs_real_rate,0.2675
+challenger_b3,ADIS SegFormer-B3 balanced ep27 (k=2),val_all,no_blockage_images_flagged,75
+challenger_b3,ADIS SegFormer-B3 balanced ep27 (k=2),val_all,no_blockage_images,386
+challenger_b3,ADIS SegFormer-B3 balanced ep27 (k=2),val_all,false_alarm_rate,0.19430051813471502
+challenger_b3,ADIS SegFormer-B3 balanced ep27 (k=2),val_all,road_clear_iou,0.7329660316506145
+challenger_b3,ADIS SegFormer-B3 balanced ep27 (k=2),val_all,vehicle_iou,0.65766261222274

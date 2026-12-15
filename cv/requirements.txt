@@ -1,0 +1,27 @@
+# CV environment (Phase 1, verified 2026-10-14). Python 3.14, Windows, RTX 5070 Ti (sm_120).
+# torch and onnxruntime-gpu must share the same CUDA major version (13). Install torch from:
+#   uv pip install --python .venv\Scripts\python.exe torch --index-url https://download.pytorch.org/whl/cu130
+#   uv pip install --python .venv\Scripts\python.exe -r requirements.txt
+huggingface-hub==2.2.0
+numpy==2.5.4
+onnx==1.23.2
+onnxruntime-gpu==1.31.0
+onnxscript==0.7.2
+opencv-python-headless==5.0.0.93
+pyproj==3.8.0
+rasterio==1.5.2
+requests==2.34.2
+safetensors==0.8.0
+# torch: see index URL above (torch==2.14.1+cu130)
+transformers==5.19.0
+# Mapping, consolidation and network steps (versions as installed in the hackathon environment).
+geopandas==1.2.0
+networkx==3.6.1
+onnxconverter-common==1.16.0
+osmnx==2.1.1
+pandas==3.0.6
+pillow==13.0.0
+pyogrio==0.13.0
+shapely==2.2.0
+# Not installed by pip: gis/make_qgis_project.py and gis/qgis_review_panel.py run inside QGIS,
+# and odm/scripts/validate_geotiff.py uses GDAL's Python bindings (osgeo).

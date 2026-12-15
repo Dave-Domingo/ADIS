@@ -1,0 +1,1 @@
+obstacle_id,type,cause,passability,location_uncertainty_m,status,status_reason,confidence,first_observed_at,last_confirmed_at,updated_at,expires_at,corroboration_count,report_count,pass_count,source_channels,safety_critical,neg_evidence_count,network_cost_factor,description,footprint_area_m2,decided_by,priority_score,impact_summary,road_segment_id,snap_distance_m,lon,lat
