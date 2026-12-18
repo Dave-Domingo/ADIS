@@ -73,7 +73,7 @@ Read the two photo sets together.
 
 ### Getting the model
 
-The trained model is published as a release download, `adis-model-b2-run1b-ep07.zip`, on this repository's Releases page. It holds the fp16 ONNX file, its labels, its export settings and its license. Unzip it into `cv/models/`. The folder name, `keylucent-b2-run1b-ep07`, is the label recorded in the result files.
+The trained model is published on this repository's [Releases page](https://github.com/Dave-Domingo/ADIS/releases/tag/v1.0) as four files: the fp16 ONNX model (`segformer_1024x1024_fp16.onnx`), its labels, its export settings and its license. Download them into `cv/models/keylucent-b2-run1b-ep07/`. That folder name is the label recorded in the result files.
 
 The model is a fine-tuned derivative of NVIDIA SegFormer-B2 and is under the NVIDIA Source Code License for SegFormer. It may be used for non-commercial research or evaluation only. See [`MODEL_LICENSE.md`](MODEL_LICENSE.md). The public comparison model is not distributed here.
 
