@@ -1,8 +1,8 @@
 # ADIS (AI Disaster Intelligence System)
 
-ADIS turns drone photos of damaged roads into a ranked list of which blocked road to clear first. It was built for the 2026 SAS Hackathon and tested in a simulated exercise. It is a working prototype. It has never been used in a real disaster response or tested by an emergency team.
+ADIS uses AI to bring disaster intelligence into one place, helping relief teams decide what to do first as conditions change. This prototype starts with computer vision, turning drone photos of blocked roads into a ranked clearing order. It was built for the 2026 SAS Hackathon, where it placed second in the Public Sector track, and was tested in a simulated exercise. It is a working prototype. It has never been used in a real disaster response or tested by an emergency team.
 
-The whole workflow runs on one Windows PC with no internet connection. The same steps also ran inside SAS Viya during the hackathon. That environment was deleted after the event on October 30, 2026, so the SAS half can no longer be re-run. The code, result tables and exports remain in this repository.
+The offline workflow runs on one Windows PC and needs no internet connection. The road network is downloaded from OpenStreetMap once, ahead of time (`network/build_network.py`). After that, scoring, consolidation, export and the clearing order all run from local files. The same steps also ran inside SAS Viya, which needs a connection. That environment was deleted after the event on October 30, 2026, so the SAS half can no longer be re-run. The code, result tables and exports remain in this repository.
 
 ## What it does
 
@@ -76,7 +76,7 @@ The model is a fine-tuned derivative of NVIDIA SegFormer-B2 and is under the NVI
 
 ## The simulated exercise
 
-The exercise simulated the first day after a hurricane in Panama City, Florida. The damage in the photos is real, from Hurricane Michael. The rest of the scenario was invented.
+The exercise simulated the first day after a hurricane in Panama City, Florida. The damage in the photos is from Hurricane Michael. The rest of the scenario was invented.
 
 - RescueNet photos have no GPS. Each photo was given a simulated location on a real street, and the flight times were also assigned for the exercise ([`gis/aftermath_flights.py`](gis/aftermath_flights.py), [`pipeline/tests/place_scenes.py`](pipeline/tests/place_scenes.py)).
 - None of the 36 photos were used in training. They came from the test and validation sets.
@@ -135,7 +135,7 @@ The documents in `docs/` are working notes from the hackathon, kept as written a
 
 ## Team and credits
 
-ADIS was built by Team KeyLucent for the 2026 SAS Hackathon. KeyLucent was the team's name, and it appears in some model and table labels. The team was Dave Domingo (captain), Ned Babbott and Matt Strand.
+ADIS was built by Team KeyLucent for the 2026 SAS Hackathon. ADIS placed second in the Public Sector track of the 2026 SAS Hackathon. KeyLucent was the team's name, and it appears in some model and table labels. The team was Dave Domingo (captain), Ned Babbott and Matt Strand.
 
 Dave directed the architecture and made the design decisions. Claude (Anthropic) wrote the code and ran the model training under that direction.
 
