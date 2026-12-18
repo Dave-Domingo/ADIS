@@ -23,7 +23,7 @@ and the next run takes that file whole (moved to decisions/applied/) and applies
 review_queue layer (QGIS editing) still count too. The scenario clock (clock.txt) only moves forward: a run is
 processed at the later of the last run and the new evidence.
 
-Run from the "SAS Hackathon" folder:  cv/.venv/Scripts/python.exe gis/eoc_demo.py reset|apply
+Run from the repo root:  cv/.venv/Scripts/python.exe gis/eoc_demo.py reset|apply
 (or double-click the .bat files in data/eoc_demo/). Build the QGIS project once with gis/make_qgis_project.py.
 """
 

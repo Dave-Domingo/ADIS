@@ -4,11 +4,11 @@
 
 **Status.** Written on 2026-10-13. Each phase was logged below as it ran.
 
-**Progress at the time of writing.** Phase 1 ✅. Phase 2 ✅ (2026-10-14, gates passed). Phase 3 in progress, with masks and statistics done and the 21 GB download running. **Phase 4 settings drafted and waiting for review.**
+**Progress.** Phases 1–6 were completed. Phase 7 (ESP) and the stretch goal were not built.
 
 **SAS dependency.** Phases 1–5 are fully local. SAS (MCP, Model Manager, VA, ESP) is first needed in Phase 6.
 
-**SAS access window.** Each team gets 12 hours a day. **Ours was 2 pm to 2 am local time.** Outside it, the tenant returns HTTP 502 at SAS Logon, as seen on the morning of 2026-10-14. SAS work (Phases 6–7 and MCP checks) has to happen inside the window. Local work (Phases 1–5) can happen any time.
+**SAS access window.** Tenant access was time-windowed, 12 hours a day per team. SAS work (Phases 6–7 and MCP checks) has to happen inside the window. Local work (Phases 1–5) can happen any time.
 
 **Scope.** The vision layer, model stage V-3 (`stage_contracts.md` §4.3). Detailed computer vision findings are in `cv_recommendations.md`. This document holds the plan and the experiment log.
 
@@ -16,18 +16,18 @@ Status tags are as in `stage_contracts.md`: **[Decided]**, **[Proposed]**, **[Op
 
 ## Goal
 
-Replace the borrowed baseline model with one **we trained**. Show a measurable **before and after improvement** on a frozen benchmark. Run the model through SAS for the demo, from the registry to ESP scoring.
+Replace the public comparison model with a model **trained for this project**. Show a measurable **before and after improvement** on a frozen benchmark. Run the model through SAS for the demo, from the registry to ESP scoring.
 
 ## Starting point (baseline, frozen)
 
 | Item | Value |
 |---|---|
-| Baseline model | `rbh227/rescuenet-segformer` (SegFormer-B3, 64M parameters, no licence), ONNX 257 MB |
+| Baseline model | `rbh227/rescuenet-segformer` (public SegFormer, 64M parameters, no license), ONNX 257 MB |
 | Frozen results | `cv/benchmarks/baseline_rbh227_segformer_2026-10-13/` |
 | Benchmark v0 | 16 RescueNet **test** images (4 mixed, 8 blocked, 4 controls) |
 | Road-Blocked | IoU 0.34 · precision 0.64 · recall 0.42 |
 | Operational | blockages found 9/14 · flagged blobs real 12/20 · blocked scenes flagged 11/12 · controls falsely flagged 1/4 · blocked called clear 13.5% |
-| Check on our own data | Brighton 2 cm orthophoto: 5/6 cars, 0 false Road-Blocked |
+| Check on other data | Brighton Beach 2 cm orthophoto, built with OpenDroneMap from its public sample photos: 5/6 cars, 0 false Road-Blocked |
 
 ## Compute split [Proposed: P16]
 
@@ -50,7 +50,7 @@ Replace the borrowed baseline model with one **we trained**. Show a measurable *
 | Training data | Stays local | About 19 GB into Viya, plus CAS memory |
 | Architectures | Any (SegFormer is the same family as the baseline) | UNet, ENet, YOLO |
 | ONNX export | PyTorch (proven in this project) | DLPy `save_to_onnx` (untested for UNet) |
-| SAS story | Weaker for training, strong for governance and deployment | Strongest |
+| SAS integration | Weaker for training, strong for governance and deployment | Strongest |
 | Risk (18 days left) | Low | Medium to high |
 
 ## Phases
@@ -94,13 +94,11 @@ Each phase has a **gate**. The next phase starts only after the gate passes.
 
 **Size check (done 2026-10-14, metadata only).**
 
-| Split | Use | Files | Size | Licence |
+| Split | Use | Files | Size | License |
 |---|---|---|---|---|
 | Train (Figshare file 40581458) | Learn weights | 3,595 images and 3,595 masks | **18.70 GB** (images 18.65 GB, masks 48.5 MB) | CC0 |
 | Validation (file 40582916) | Pick the best epoch and tune thresholds | 449 and 449 | **2.37 GB** | CC0 |
 | Test | **Benchmark only, never trained or tuned on** | (60 already local) | n/a | CC0 |
-
-Disk: 799 GB free on C:. The peak need is about 45 GB (zips plus extracted files), dropping to about 21 GB after the zips are deleted.
 
 **Change from the original Phase 3 idea: no pre-cut crop set.** Pre-cutting 1024² crops was meant to shrink the data for CAS memory and for upload into Viya. With training done locally (D11), that reason is gone. Instead, the full-resolution images are kept and **random 1024² crops are cut during training**. Every epoch then sees different crops, which adds variety and reduces overfitting at no extra disk cost. The images are still **never shrunk**, because the scale must stay close to 2 cm. What gets precomputed instead is a small **sampling index**. It records where road and Road-Blocked pixels sit in each image, so training can aim a share of crops at the rare class.
 
@@ -109,7 +107,7 @@ Disk: 799 GB free on C:. The peak need is about 45 GB (zips plus extracted files
 1. **Masks first (48.5 MB).** Download all 3,595 training masks in one byte-range request, as for the test set. Compute class-balance statistics, meaning the images and pixel share per class, especially Road-Blocked. This shows how strongly to weight blocked-road crops before downloading 18.7 GB.
 2. **Full downloads.** The train zip (18.70 GB) and the validation zip (2.37 GB), resumable with `curl -C -`. At 100 Mbps this is about 30 min, and at 500 Mbps about 6 min. Extract to `data/rescuenet_train/` and `data/rescuenet_val/`, check the file counts, then delete the zips.
 3. **Leakage check.** Confirm that none of the 450 test image IDs appear in train or validation.
-4. **Sampling index.** For each training image, store the coordinates of road and Road-Blocked pixels (downsampled) in one small file, `data/rescuenet_train/sampling_index.npz`.
+4. **Sampling index.** For each training image, store the coordinates of road and Road-Blocked pixels (downsampled) in one small file, `data/rescuenet_train/sampling_index.npz` (not in this repository).
 5. **Crop policy** (proposed, with final numbers set from the step 1 statistics). Each training crop is 1024² at native resolution. About 50% are centered on a random Road-Blocked pixel (if the image has any), about 25% on a random road pixel, and about 25% anywhere. Flips and 90° rotations are added, because top-down images have no fixed "up".
 6. **Gate.** Downloads verified, no test IDs in train or validation, class statistics and sampling index written, and disk use recorded.
 
@@ -136,10 +134,10 @@ Disk: 799 GB free on C:. The peak need is about 45 GB (zips plus extracted files
 **Results of steps 2–4 (2026-10-14): ✅ Phase 3 gate passed.**
 - Downloads finished at 11:50, after about 25 min. **Size and MD5 were verified** for both zips. 3,595 training images, 449 validation images and 449 validation masks were extracted. The counts were correct and the zips were deleted. Disk use: 18 GB for train and 2.3 GB for validation.
 - `cv/build_sampling_index.py` found **zero leakage** between train and test, validation and test, and train and validation. Every image has a mask.
-- The sampling index `data/rescuenet_train/sampling_index.npz` (33 MB) covers 561 images with Road-Blocked and 2,364 with any road.
+- The sampling index `data/rescuenet_train/sampling_index.npz` (33 MB, not in this repository) covers 561 images with Road-Blocked and 2,364 with any road.
 - Validation selections: `selection_val_all.csv` (449 images) and **`selection_valfast.csv` (113 images, which are all 63 validation images with Road-Blocked plus 50 others picked with a fixed seed)** for validation after each epoch.
 
-**Known limitation (recorded, not fixed).** RescueNet's splits are random by image. Neighbouring frames from the same flight may sit in different splits, so test scores can be somewhat optimistic. This affects the baseline and our model equally, so the before and after comparison stays fair. The Brighton orthophoto, from our own data, remains the independent check.
+**Known limitation (recorded, not fixed).** RescueNet's splits are random by image. Neighboring frames from the same flight may sit in different splits, so test scores can be somewhat optimistic. This affects the baseline and our model equally, so the before and after comparison stays fair. The Brighton Beach orthophoto, built with OpenDroneMap from its public Brighton Beach sample photos, remains the independent check.
 
 ### Phase 4: Training (settings drafted 2026-10-14, waiting for review)
 
@@ -171,20 +169,19 @@ Fixed by earlier decisions: **SegFormer-B2** (D12, about 27M parameters, about 1
 
 **Decided on 2026-10-14.** #1, the starting weights, are **Cityscapes-1024 B2**. #6, the Road-Blocked penalty, is **3×**. #10, the budget, is at most 8 h of GPU time, run **whenever the GPU is free (overnight or in daytime gaps), with pause and resume**.
 
-**What we are training.** The **SegFormer-B2** architecture (MiT-B2 encoder with an all-MLP decoder), starting from NVIDIA's Cityscapes checkpoint. Its 19-class output layer is replaced by an 11-class RescueNet one, and the model is then fine-tuned on the RescueNet training split. The result is **our model** (working name *ADIS SegFormer-B2*), exported to ONNX for ESP. The borrowed B3 baseline is only the comparison and is not trained further.
+**What is being trained.** The **SegFormer-B2** architecture (MiT-B2 encoder with an all-MLP decoder), starting from NVIDIA's Cityscapes checkpoint. Its 19-class output layer is replaced by an 11-class RescueNet one, and the model is then fine-tuned on the RescueNet training split. The result is the project's own model (working name *ADIS SegFormer-B2*), exported to ONNX. The public comparison model is only the comparison and is not trained further.
 
-*ONNX note.* ONNX is the file format the finished model is saved in. It is not a source of weights. The NVIDIA weights can be downloaded freely ("open weights"), but they are under the non-commercial licence (D12).
+*ONNX note.* ONNX is the file format the finished model is saved in. It is not a source of weights. The NVIDIA weights can be downloaded freely ("open weights"), but they are under the non-commercial license (D12).
 
 **Pause and resume (team request, 2026-10-14).** Training runs in short GPU sessions whenever the GPU is free.
 - `pause` makes the trainer finish the current step, **save a full checkpoint at once** (model, optimizer, learning-rate schedule, sampler and random state) and exit. At most a few seconds of work are lost.
 - `resume` continues from that exact step. The learning-rate schedule is step-based, so pauses don't change the result.
 - The 8 h budget counts **GPU training time** and not wall-clock time. Each start costs about 1 min of loading.
 - `cv/train.ps1` has simple commands (`start`, `pause`, `resume`, `status`), plus a status line showing the epoch, step, best validation score and estimated time left.
-- Machine check, 2026-10-14: sleep and hibernate on AC power were set to Never ✅. The team reported no automatic update restarts.
 
 #### Order of work
 
-0. **Baseline on validation (new, about 15 min of GPU).** Score the baseline on all 449 validation images and on the val-fast subset. This gives the reference for the gate and the guardrails. *Caveat:* we don't know whether the baseline's author trained on the validation set. If so, its validation score is inflated, which makes our gate harder to pass.
+0. **Baseline on validation (new, about 15 min of GPU).** Score the baseline on all 449 validation images and on the val-fast subset. This gives the reference for the gate and the guardrails. *Caveat:* Its training data and recipe are not published, so it is unknown whether the validation split was used.
 1. **Smoke test (about 5 min).** Overfit a handful of crops to confirm that the loss falls and the pipeline is wired correctly.
 2. **Timing probe (about 20 min).** Run about 300 training steps and one val-fast pass. This measures seconds per step, peak VRAM, batch size and the real epoch time, which give the number of epochs that fit the budget. **Report back before the full run.**
 3. **Full run** (overnight, at most 8 h, unattended). Requirements:
@@ -200,7 +197,7 @@ Fixed by earlier decisions: **SegFormer-B2** (D12, about 27M parameters, about 1
 #### Progress log
 
 - **Code (2026-10-14).** `cv/train_segformer.py` implements all the D14 settings, with train, smoke and probe modes. Crops are reproducible from (seed, epoch, sample), so a resume is exact. `cv/train.ps1` provides start, pause, resume and status as a detached process.
-- **Step 0, baseline on val-fast (113 images): ✅** RB IoU **0.515** (P 0.738, R 0.630), Road-Clear 0.707, Vehicle 0.671, mIoU 0.674. Blockages found 60/83, flagged blobs real 80/123, no-blockage images flagged 7/50. Results are in `cv/benchmarks/baseline_rbh227_val_fast/`. **Guardrails for our model on val-fast: Road-Clear ≥ 0.657 and Vehicle ≥ 0.621.** The baseline scores higher on validation (0.515) than on test v1 (0.448). Either validation is easier, or the baseline's author used it, which would make our gate harder.
+- **Step 0, baseline on val-fast (113 images): ✅** RB IoU **0.515** (P 0.738, R 0.630), Road-Clear 0.707, Vehicle 0.671, mIoU 0.674. Blockages found 60/83, flagged blobs real 80/123, no-blockage images flagged 7/50. Results are in `cv/benchmarks/baseline_rbh227_val_fast/`. **Guardrails for our model on val-fast: Road-Clear ≥ 0.657 and Vehicle ≥ 0.621.** The baseline scores higher on validation (0.515) than on test v1 (0.448).
 - **Step 0, baseline on full validation (449 images): ✅ This is the Phase 4 gate reference.** RB IoU **0.392** (P 0.509, R 0.630), Road-Clear 0.761, Vehicle 0.730, mIoU 0.678. Blockages found 60/83, flagged blobs real **80/216**, no-blockage images flagged **55/386 (14%)**, blocked called clear 10.7%. Both validation folders were frozen read-only.
   - **Finding.** Val-fast, where 63 of 113 images have blockages, hides the false-alarm problem. Across all 386 validation images with no blockage, the baseline flags 1 in 7, and 63% of its blockage blobs are false.
   - **Gate.** Our model's full-validation RB IoU must be above 0.392, with Road-Clear ≥ 0.711 and Vehicle ≥ 0.680 (guardrail −0.05). Full-validation precision is tracked as well as IoU.
@@ -252,7 +249,7 @@ Fixed by earlier decisions: **SegFormer-B2** (D12, about 27M parameters, about 1
 
   **Diagnosis: false alarms on scenes with no blockage.** Full validation is 86% no-blockage images (386/449), and val-fast is 61% (100/163). Our model finds *more* blockages than the baseline. It also flags far more clean scenes (25% against 14%), which val-fast under-weighted. The root cause is the training mix. With 50% of crops centered on blockages, the model learned that blockages are common. A threshold shifts every decision the same way, so it can't fully undo *where* the model learned to see blockages (debris lots and damaged areas).
   - **Lesson.** Selection and per-epoch validation should use the natural class balance of the full validation set. A subset enriched with blockages misleads. Vehicles also fail their guardrail on full validation.
-  - The baseline has no licence and can't be shipped, so improving our own model remains necessary.
+  - The baseline has no license and can't be shipped, so improving our own model remains necessary.
 
 #### Run 1b: rebalancing fine-tune (team decision D17, launched 2026-10-15 at about 02:15)
 
@@ -275,7 +272,7 @@ Fixed by earlier decisions: **SegFormer-B2** (D12, about 27M parameters, about 1
 
 **Run 1b result (finished 04:39 after 12 epochs and 2.46 GPU hours, selection done 05:11): gate ❌ FAILED.** Per-epoch full-validation RB IoU, as trained, was 0.344–0.360 and flat from epoch 0. Vehicles rose from 0.61 to 0.64, and Road-Clear was about 0.73. Full-validation calibration of epochs 0, 2, 7 and 1 picked **epoch 7 at k=2, with RB IoU 0.361** (P 0.483, R 0.586, 61/83 found, 67/386 no-blockage images flagged, Road-Clear 0.731 ✓, Vehicle 0.631 ✗). Logs: `cv/runs/run1b_overnight_log.txt` and `cv/runs/b2_run1b_rebalance/selection/`.
 
-| Full validation (449) | Run 1 best (epoch 39, k=10) | **Run 1b best (epoch 7, k=2)** | Run 1b epoch 0 at k=3 (matched false alarms) | Baseline B3 |
+| Full validation (449) | Run 1 best (epoch 39, k=10) | **Run 1b best (epoch 7, k=2)** | Run 1b epoch 0 at k=3 (matched false alarms) | Public baseline |
 |---|---|---|---|---|
 | RB IoU | 0.356 | **0.361** | 0.339 | **0.392** |
 | Precision / recall | 0.459 / 0.614 | 0.483 / 0.586 | 0.516 / 0.497 | 0.509 / 0.630 |
@@ -285,20 +282,20 @@ Fixed by earlier decisions: **SegFormer-B2** (D12, about 27M parameters, about 1
 **What run 1b fixed, and what it left.**
 - ✅ **The bias is fixed.** False alarms fell from 79 to 67 of 386 at the best IoU, and the model can match the baseline's 55/386. Calibration now peaks at k=1–2, so the model is no longer over-eager. Road-Clear passes its guardrail.
 - ❌ **The ability to tell blockages apart is unchanged.** At the baseline's false-alarm rate, our recall is 0.50 against 0.63. Two different recipes (run 1 and run 1b) both level off at **about 0.36** full-validation RB IoU, against the baseline's 0.39. Vehicles are still about 0.63 against 0.73.
-- **Interpretation.** The remaining gap is in what the model *can* tell apart. How readily it flags is no longer the issue. The most likely remaining factors are **model capacity (B2 with 27M parameters against the B3 baseline's 64M)**, the baseline's unknown training recipe and data, or both. This made the B3 question raised earlier worth testing on evidence.
+- **Interpretation.** The remaining gap is in what the model *can* tell apart. How readily it flags is no longer the issue. The most likely remaining factors are **model capacity (B2 with 27M parameters against the public baseline's 64M)**, the baseline's unknown training recipe and data, or both. This made the B3 question raised earlier worth testing on evidence.
 - The gap is 0.03 IoU on 449 images. Its significance was not yet tested, which needs a paired bootstrap on per-image counts.
 
 **By the agreed rule, work stopped with no further GPU spending, and the options went to the team (morning of 2026-10-15).**
 
-**Significance check (team decision, 2026-10-15 09:40, `cv/paired_bootstrap.py`).** A paired bootstrap over the 449 full-validation images with 10,000 resamples compared the run 1b winner (epoch 7, k=2) with the baseline. **0.361 against 0.392, a difference of −0.031, with a 95% interval of −0.062 to −0.004.** Ours was better in 1.3% of resamples, so **the gap is real and small.** Caveat: if the baseline's author trained on the validation set, its validation score is inflated. Only the untouched test set can show this, and the test set is not used for training decisions. Result: `cv/runs/b2_run1b_rebalance/selection/paired_bootstrap_vs_baseline.json`.
+**Significance check (team decision, 2026-10-15 09:40, `cv/paired_bootstrap.py`).** A paired bootstrap over the 449 full-validation images with 10,000 resamples compared the run 1b winner (epoch 7, k=2) with the baseline. **0.361 against 0.392, a difference of −0.031, with a 95% interval of −0.062 to −0.004.** Ours was better in 1.3% of resamples, so **the gap is real and small.** Result: `cv/runs/b2_run1b_rebalance/selection/paired_bootstrap_vs_baseline.json`.
 
 #### Run 2: SegFormer-B3 capacity run (team decision D18, launched 2026-10-15 09:46)
 
-Two B2 recipes level off at about 0.36, with a real gap to the B3 baseline. The next test was **model capacity**, carrying over every lesson about the recipe. The probe (`cv/runs/b3_probe/`) measured batch 1 with accumulation 8 at **8.2 GB of VRAM** and **1.85 s per step**, about 14 min per epoch. A full validation pass takes about 13 min.
+Two B2 recipes level off at about 0.36, with a real gap to the public baseline. The next test was **model capacity**, carrying over every lesson about the recipe. The probe (`cv/runs/b3_probe/`) measured batch 1 with accumulation 8 at **8.2 GB of VRAM** and **1.85 s per step**, about 14 min per epoch. A full validation pass takes about 13 min.
 
 | Setting | Value | Why |
 |---|---|---|
-| Initialization | `nvidia/segformer-b3-finetuned-cityscapes-1024-1024` (64M parameters, same NVIDIA licence, D12) | The same size as the baseline |
+| Initialization | `nvidia/segformer-b3-finetuned-cityscapes-1024-1024` (47M parameters, same NVIDIA license, D12) | Larger than B2 |
 | Crop mix | 30% blockage, 15% vehicle, 20% road, 35% hard negative | Between run 1 (too heavy on blockages) and run 1b (a fine-tune only), trained this way from the start |
 | Penalty and learning rate | 1×, 6e-5 peak, 1-epoch warmup, polynomial decay | Lessons from the pilot and run 1b. The full learning rate, since it starts from Cityscapes. |
 | Epochs and validation | 28 epochs, full validation (449) every 2nd epoch, keep the top 10, no early stopping | About 9.5 h, with a 10 h budget cap (resumable if reached) |
@@ -313,9 +310,9 @@ Deployment caveat if B3 won: its ONNX would be about 257 MB fp32 or 128 MB fp16.
 | B3 (0.337) against the baseline (0.392) | −0.055 | [−0.099, −0.012] | Real gap |
 | **B3 (0.337) against our B2 run 1b (0.361)** | −0.024 | [−0.058, +0.011] | **Not distinguishable** |
 
-**Conclusion (D19).** A model the size of the baseline, trained with every lesson about the recipe, does **not** beat our B2. Capacity is therefore not the limit. Three recipes and two model sizes all land at about 0.34–0.36 full-validation RB IoU. The baseline's edge must come from something else. Candidates are its unknown training recipe or schedule, extra data, tricks at test time, or **having seen the validation split**, which would inflate its validation score. Only the untouched test set can tell.
+**Conclusion (D19).** A larger model (B3, 47M parameters), trained with every lesson about the recipe, does **not** beat our B2. Capacity is therefore not the limit. Three recipes and two model sizes all land at about 0.34–0.36 full-validation RB IoU. The baseline's edge must come from something else. Candidates are its training recipe or schedule, extra data or tricks at test time. Its training data and recipe are not published.
 
-**B2 run 1b (epoch 7, k=2) stays our champion.** It is smaller (27M parameters, about 55 MB fp16) and faster on ESP. B3 is kept on disk as a challenger record for Model Manager and is not deployed.
+**B2 run 1b (epoch 7, k=2) stays our champion.** It is smaller (27M parameters, about 55 MB fp16) and faster (0.74 s against 0.91 s per photo on the same PC, `cv/benchmarks/speed_same_session.csv`). B3 is kept on disk as a challenger record for Model Manager and is not deployed.
 
 **Metrics captured for Model Manager and VA** (the contract is unchanged, with additions). Per-epoch `metrics.csv` and `confusion_epochs.jsonl` on full validation. `summary.json` adds `parent_checkpoint_sha256`, `crop_mix` and `validation_data`. Calibration JSONs for each checkpoint are in `selection/`. Lineage for Model Manager runs from NVIDIA Cityscapes B2 to run 1 (40 epochs) to run 1b (12 epochs).
 
@@ -335,7 +332,7 @@ Deployment caveat if B3 won: its ONNX would be about 257 MB fp32 or 128 MB fp16.
 
 **Test v1: 60 images that no model of ours used for training, selection or tuning** (champion fp16).
 
-| Test v1 (60) | **Champion (B2 run 1b epoch 7, k=2)** | Baseline (B3, borrowed) |
+| Test v1 (60) | **Champion (B2 run 1b epoch 7, k=2)** | Public comparison model |
 |---|---|---|
 | **Blockage detection rate** | **43/53 (81%)** | 37/53 (70%) |
 | Blocked scenes flagged | **37/40** | 33/40 |
@@ -351,13 +348,13 @@ Deployment caveat if B3 won: its ONNX would be about 257 MB fp32 or 128 MB fp16.
 
 **Test v0 (16 images, for continuity).** RB IoU **0.546** against the baseline's 0.340. Blockages found **13/14** against 9/14.
 
-**Brighton 2 cm (our own orthophoto).** **6 vehicle blobs, matching all 6 cars** (the baseline found 5 and part of a 6th). 0 false Road-Blocked. Outputs are in `odm/datasets/brighton_beach/seg_2cm_champion/`.
+**Brighton Beach 2 cm (built with OpenDroneMap from its public sample photos).** **6 vehicle blobs, matching all 6 cars** (the baseline found 5 and part of a 6th). 0 false Road-Blocked. Outputs were in `odm/datasets/brighton_beach/seg_2cm_champion/` (not in this repository).
 
 **Reading the results.**
 - On unseen test images, the champion **catches more blockages** (81% against 70%). It also **calls fewer blocked roads clear** (8.7% against 12.5%). Its deployment size is about 2.3× smaller.
 - In return, it raises **more false alarms on heavily damaged scenes** (hard negatives 6/10 against 2/10). In our design those go to the human review queue (P15) before reaching the EOC map.
 - It is weaker on **vehicles and clear road**, which are secondary classes for this product.
-- On validation the baseline led (0.392 against 0.361). On test the champion leads (0.501 against 0.448). This is consistent with the baseline having been tuned or trained on the validation split, but doesn't prove it.
+- On validation the baseline led (0.392 against 0.361). On test the champion leads (0.501 against 0.448).
 - Limit: 60 test images is a small set. The differences show a direction and are not significant.
 
 ### Phase 6: Export, SAS registry and visuals
@@ -371,18 +368,18 @@ Deployment caveat if B3 won: its ONNX would be about 257 MB fp32 or 128 MB fp16.
 | Step | Script | Result |
 |---|---|---|
 | Metrics table | `build_model_metrics.py` writes `sas/data/model_metrics.csv` (long format) and `model_files.json` (SHA-256, MB, parameters) | 80 rows: 3 models × test_v1 and val_all |
-| Model Manager | `register_models.py`, then `set_champion.py` | Project **"KeyLucent - Road Blockage Segmentation"** in the Public repository. It holds the baseline, the **champion** (fp16 ONNX, labels and export_info uploaded, with a verified SHA-256 round trip) and the B3 **challenger**, with headline metrics and lineage as properties. Setting the champion flag needs project and model variables (ONNX inputs and outputs: `images` to `class_map` and `confidence`). |
+| Model Manager | `register_models.py`, then `set_champion.py` | Project **"KeyLucent - Road Blockage Segmentation"** (KeyLucent is the team name) in the Public repository. It holds the baseline, the **champion** (fp16 ONNX, labels and export_info uploaded, with a verified SHA-256 round trip) and the B3 **challenger**, with headline metrics and lineage as properties. Setting the champion flag needs project and model variables (ONNX inputs and outputs: `images` to `class_map` and `confidence`). |
 | VA tables | `build_va_tables.py` writes `KL_COMPARE_TEST`, `KL_COMPARE_VAL`, `KL_TRAIN_FULLVAL`, `KL_MODEL_COMPARISON` and `KL_TRAINING_HISTORY` to CAS `Public` (in memory, and saved as `.sashdat`) | One table per view, because report controls can't be wired through the API |
 | VA report | Built through SAS MCP `create_report` and `apply_report_operations` | **"KeyLucent - Model before vs after"** in My Folder, with the pages *Before vs after* (test), *Validation* (3 models) and *How it learned* (per-epoch curves). PNG backups are in `sas/exports/`. |
 
 A finding during registration: the baseline ONNX has **64.0M parameters**, which is the size of a SegFormer-B4. It was noted as a B3 on 2026-10-14. Its labels now read "public, 64M". The comparison with our 27M model stands. The test-set false alarms are shown in full: 9/20 no-blockage images for the champion against 4/20 for the baseline, driven by the hard negatives. That is why vision detections go to the review queue (P15).
 
-### Phase 7: ESP deployment
+### Phase 7: ESP deployment (Not built.)
 
 - Import the ONNX into the ESP project package. This is manual in ESP Studio, since the MCP has no ESP tools.
 - Measure ESP throughput (tiles per second on the 4 GB GPU) to size realistic survey areas.
 
-### Stretch: a challenger trained in SAS
+### Stretch: a challenger trained in SAS (Not built.)
 
 - A DLPy UNet trained in CAS on a reduced crop set, compared on the same benchmark and registered as a challenger.
 - Only if Phases 1–7 are on track.
@@ -408,7 +405,7 @@ Reminder: an IoU of 0.36 does not mean the model detects 36%. On full validation
 | **How it learned** | Per epoch: training loss, learning rate, val-fast IoU, precision and recall, Road-Clear and Vehicle IoU, mIoU, **false-flag rate, blockages found, blobs real**, GPU hours, minutes per epoch, GPU temperature and power | `train_segformer.py` writes `metrics.csv` | VA line charts |
 | **Where errors happen** | The full 11×11 confusion matrix (label × prediction, in pixels) | `evaluate_seg.py` writes `confusion.csv` (long format). Training writes `confusion_epochs.jsonl` per epoch. | VA heat map |
 | **Cost and deployability** | Parameters (B2: 27.4M), ONNX size (MB), seconds per image, provider (GPU or CPU), GPU hours to train, epochs | `summary.json` and `metrics.json → run_info`. ESP throughput in Phase 7. | Model Manager properties |
-| **Provenance and governance** | Training and validation data and their licences, starting weights and their licence, every setting, the **SHA-256 of the code, config and model file**, the torch version, the GPU, dates | `config.json`, the run's copy of `train_segformer.py`, `summary.json`, `metrics.json → run_info` | Model Manager |
+| **Provenance and governance** | Training and validation data and their licenses, starting weights and their license, every setting, the **SHA-256 of the code, config and model file**, the torch version, the GPU, dates | `config.json`, the run's copy of `train_segformer.py`, `summary.json`, `metrics.json → run_info` | Model Manager |
 | **Operational impact** | Counts per 100 images for auto-publish, review and drop at the chosen thresholds | Phase 5 threshold sweep (validation only) | VA |
 
 Note: baseline evaluation folders frozen before 2026-10-14 13:00 lack `confusion.csv` and `run_info`. Regenerate them into new folders when building the VA tables. Evaluation is deterministic, and GPU re-runs match to 0.00006.
@@ -427,9 +424,11 @@ Note: baseline evaluation folders frozen before 2026-10-14 13:00 lack `confusion
 | Upload cap of about 100 MB (the MCP default matches the Viya default) | The 257 MB ONNX won't upload as it is | A smaller model (B2), an fp16 export, or a Viya download from a link |
 | ESP GPU with 4 GB | Larger models run slower or don't fit | Prefer B2. Measure in Phase 7. |
 | SAS work done by 2026-10-29 (environment deleted Oct 30). Videos due Nov 2 (`hackathon_plan.md`, not in this repository). | 18 days from Oct 13 | Gates. Stretch work only if on track. |
-| Model licences | The baseline has no licence. NVIDIA SegFormer weights are for non-commercial use only. | Train our own from the NVIDIA B2 weights (accepted for non-commercial use, D12). **Retrain from a permissive base if the project goes commercial.** |
+| Model licenses | The baseline has no license. NVIDIA SegFormer weights are for non-commercial use only. | Train our own from the NVIDIA B2 weights (accepted for non-commercial use, D12). **Retrain from a permissive base if the project goes commercial.** |
 
-## Proposed timeline [Proposed]
+## Proposed timeline (historical) [Proposed]
+
+This was the plan on 2026-10-13. Phase 7 and the stretch goal were not built.
 
 | Dates | Phase |
 |---|---|
@@ -447,21 +446,19 @@ Note: baseline evaluation folders frozen before 2026-10-14 13:00 lack `confusion
 - [x] **Model size: SegFormer-B2** (2026-10-13)
 - [x] **Initialization: NVIDIA public SegFormer-B2 weights** (2026-10-13). Accepted under the non-commercial research and evaluation terms, since the project is currently non-commercial and research-oriented. **Revisit trigger:** if the model is ever used commercially, return to this step and retrain from a permissively licensed base.
 - [x] ESP deployment as a manual import in ESP Studio is acceptable, so no ESP publishing destination is needed
-- [ ] Hackathon rules: is there any requirement that training happens in SAS?
 - [x] Model Manager accepts ONNX: **yes** (verified 2026-10-13, see below)
 - [x] Visual Analytics is available: **yes** (verified 2026-10-13)
 
 ## Verification results (2026-10-13)
 
-**Licence of the pretrained SegFormer-B2.** All public SegFormer weights (`nvidia/mit-b2` ImageNet backbone, `nvidia/segformer-b2-finetuned-ade-512-512`, `…-cityscapes-1024-1024`) are under the **NVIDIA Source Code License for SegFormer**. Under §3.3, the work *and any derivative works* may be used **"non-commercially"**, defined as **"for research or evaluation purposes only."** A model we fine-tune from them is a derivative.
-- Hackathon demo: arguably fine, as non-commercial evaluation. Confirm against the hackathon rules.
-- Any commercial use: not allowed. It would need a different, permissively licensed base. One example is a UNet or DeepLabV3+ (MIT-licensed `segmentation_models_pytorch`) on an Apache- or MIT-licensed ImageNet encoder, with the licence checked for each set of weights. Retraining is the other route.
+**License of the pretrained SegFormer-B2.** All public SegFormer weights (`nvidia/mit-b2` ImageNet backbone, `nvidia/segformer-b2-finetuned-ade-512-512`, `…-cityscapes-1024-1024`) are under the **NVIDIA Source Code License for SegFormer**. Under §3.3, the work *and any derivative works* may be used **"non-commercially"**, defined as **"for research or evaluation purposes only."** A model we fine-tune from them is a derivative.
+- The hackathon use was non-commercial evaluation.
+- Any commercial use: not allowed. It would need a different, permissively licensed base. One example is a UNet or DeepLabV3+ (MIT-licensed `segmentation_models_pytorch`) on an Apache- or MIT-licensed ImageNet encoder, with the license checked for each set of weights. Retraining is the other route.
 
 **SAS Model Manager (tenant).**
 - The app is served (`/SASModelManager/` returns 200). Repositories are `Public` and `DMRepository`. No models were registered before the test.
-- **The ONNX test passed.** A tiny ONNX file was uploaded through the Model Repository REST API, from local Python with the user's own token. It was stored and downloaded back byte-identical, and it loads as a valid ONNX graph.
+- **The ONNX test passed.** A tiny ONNX file was uploaded through the Model Repository REST API. It was stored and downloaded back byte-identical, and it loads as a valid ONNX graph.
 - **Custom properties are stored** (`RoadBlocked_IoU = 0.34`, `Blockages_found = 9/14`). Model Manager shows these when comparing model versions side by side.
-- A test project was left in place: **"KeyLucent - MM capability test (safe to delete)"** in the Public repository.
 - **Publishing destinations:** only `maslocal` (Micro Analytic Service). There is **no ESP destination**, so ESP deployment stays a manual import in ESP Studio, unless an administrator adds one.
 - Upload size: the MCP's 100 MB cap doesn't apply to direct REST uploads, but Viya may enforce its own limit. B2 at fp16 (about 55 MB) avoids the question.
 
@@ -480,9 +477,9 @@ Note: baseline evaluation folders frozen before 2026-10-14 13:00 lack `confusion
 
 | Run ID | Date | Model and initialization | Data | Epochs | Validation RB IoU | Test v0 RB IoU | Test v1 RB IoU | Notes |
 |---|---|---|---|---|---|---|---|---|
-| baseline_rbh227 | 2026-10-13 | SegFormer-B3, borrowed | n/a | n/a | n/a | 0.34 | not run | Frozen baseline v0 (CPU) |
-| baseline_rbh227 | 2026-10-14 | SegFormer-B3, borrowed | n/a | n/a | n/a | 0.34 (GPU re-run, identical) | **0.448** [0.328–0.557] | Frozen baseline v1 (GPU) |
+| baseline_rbh227 | 2026-10-13 | Public SegFormer (64M), public comparison | n/a | n/a | n/a | 0.34 | not run | Frozen baseline v0 (CPU) |
+| baseline_rbh227 | 2026-10-14 | Public SegFormer (64M), public comparison | n/a | n/a | n/a | 0.34 (GPU re-run, identical) | **0.448** [0.328–0.557] | Frozen baseline v1 (GPU) |
 | b2_cityscapes_rb3 (run 1) | 2026-10-14/15 | SegFormer-B2, Cityscapes-1024 initialization, RB penalty 3× | RescueNet train | **40 (finished, 5.34 GPU h)** | val-fast calibrated 0.478 (epoch 39, k=5). **Full validation 0.343 (k=5) and 0.356 (k=10), gate ❌ (below 0.392)** | not run | not run | Finds more blockages, but with false alarms on 20–25% of clean scenes. Vehicles 0.63. |
 | b2_run1b_rebalance (run 1b) | 2026-10-15 | Fine-tuned from run 1 epoch 39. 20/20/20/40 mix (hard negatives), penalty 1×, learning rate 1.2e-5 | RescueNet train | 12 (2.46 GPU h) | **Full validation 0.361 (epoch 7, k=2), gate ❌.** Against the baseline −0.031 [−0.062, −0.004] | **0.546** (13/14 found) | **0.501** against 0.448 (+0.053, not significant). Found 43/53 against 37/53. False alarms 9/20 against 4/20. | **Champion (D19).** fp16 ONNX 55 MB, with the threshold built in |
-| b3_cityscapes_balanced (run 2, B3) | 2026-10-15 | SegFormer-B3 (64M), Cityscapes initialization. 30/15/20/35 mix, penalty 1×, learning rate 6e-5, validation every 2 epochs | RescueNet train | 28 (7.51 GPU h) | Full validation 0.337 (epoch 27, k=2). Against run 1b −0.024 [−0.058, +0.011] (not significant). Against the baseline −0.055. | not run | not run | Size is not the bottleneck. Vehicles 0.658. |
+| b3_cityscapes_balanced (run 2, B3) | 2026-10-15 | SegFormer-B3 (47M), Cityscapes initialization. 30/15/20/35 mix, penalty 1×, learning rate 6e-5, validation every 2 epochs | RescueNet train | 28 (7.51 GPU h) | Full validation 0.337 (epoch 27, k=2). Against run 1b −0.024 [−0.058, +0.011] (not significant). Against the baseline −0.055. | not run | not run | Size is not the bottleneck. Vehicles 0.658. |
 | b2_cityscapes_rb1 (run 2, pilot) | 2026-10-14 | Same as run 1, with RB penalty 1× | RescueNet train | 5 of 40 (paused) | val-fast best 0.341 (epoch 3). Calibrated 0.363. | n/a | n/a | Same calibrated quality as run 1, so the penalty is not the bottleneck. Kept paused. |

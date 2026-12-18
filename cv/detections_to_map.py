@@ -8,7 +8,7 @@ Steps:
 
 Outputs (in <tiling_dir>):
   reports.csv          report records, channel = vision
-  detections.geojson   box polygons in WGS84 with properties (open in QGIS / ArcGIS)
+  detections.geojson   box polygons in WGS84 with properties (open in QGIS. Other GIS such as ArcGIS should read it, untested.)
   preview.png          downscaled orthophoto with boxes, for visual review
 
 Usage:
@@ -91,7 +91,7 @@ def main():
         X1 = int(t["x_off"]) + float(r["x"]); Y1 = int(t["y_off"]) + float(r["y"])
         d = {**r, "score": float(r["score"]), "source_raster_id": t["source_raster_id"],
              "X1": X1, "Y1": Y1, "X2": X1 + float(r["w"]), "Y2": Y1 + float(r["h"])}
-        if r.get("centroid_x"):  # segmentation blobs: use the true centroid, not the box centre
+        if r.get("centroid_x"):  # segmentation blobs: use the true centroid, not the box center
             d["CX"] = int(t["x_off"]) + float(r["centroid_x"])
             d["CY"] = int(t["y_off"]) + float(r["centroid_y"])
         dets.append(d)

@@ -20,4 +20,6 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-The trained model is not covered by this licence. See MODEL_LICENSE.md.
+The trained model is not covered by this license. See MODEL_LICENSE.md.
+
+Road network and facility tables in `data/network/` (`nodes.csv`, `links.csv` and `facilities.csv` in `panama_city/`) are derived from OpenStreetMap and are under the ODbL 1.0. The MIT license does not cover them.

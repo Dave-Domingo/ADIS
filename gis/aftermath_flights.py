@@ -2,8 +2,8 @@
 
 The first day after landfall, recon flights photograph the approaches that matter: shelters, hospitals, fire stations,
 supply and evacuation routes. This takes held-out RescueNet photos (test and validation splits, never trained on),
-places each one so its labelled blocked road lies along a real street of the same direction near such a target
-(as pipeline/tests/place_scenes.py), and runs the deployed path on it: synthetic georeference -> tiles -> champion
+places each one so its labeled blocked road lies along a real street of the same direction near such a target
+(as pipeline/tests/place_scenes.py), and runs the same code path on it: synthetic georeference -> tiles -> champion
 model on the GPU -> road check -> V-4 batch. Detections are the model's own; only the locations are simulated.
 
   TWICE    flown on the 08:30 and 12:30 recon flights: a repeat sighting, so consolidation puts it on the EOC map
@@ -16,7 +16,7 @@ two drone sites, so clip H's Sherman Avenue review still has the site to itself.
 Writes data/eoc_demo/aftermath/: placements.json, scenes/<key>/scoring, batches/<key>_<hhmm>/obstacles.gpkg,
 flights.json (batch, observed_at, key, plan); and data/eoc_demo/imagery/aftermath/<key>.tif (4 cm, JPEG) for the
 reviewer. Scored scenes are cached; delete the folder to redo.
-Run from the "SAS Hackathon" folder:  cv/.venv/Scripts/python.exe gis/aftermath_flights.py
+Run from the repo root:  cv/.venv/Scripts/python.exe gis/aftermath_flights.py
 """
 
 import json
@@ -84,7 +84,7 @@ def run(*args):
 
 
 def blob_axis(label_png):
-    """Centroid (px), bearing (deg, 0 = north, mod 180) and share of the largest labelled blocked-road area."""
+    """Centroid (px), bearing (deg, 0 = north, mod 180) and share of the largest labeled blocked-road area."""
     lab = cv2.imread(label_png, cv2.IMREAD_UNCHANGED)
     lab = lab[..., 0] if lab.ndim == 3 else lab
     n, cc, stats, cents = cv2.connectedComponentsWithStats((lab == ROAD_CLASS).astype(np.uint8))

@@ -6,6 +6,6 @@ review_queue.csv   Obstacles waiting for a person. Fill in decision (verify / re
                    reviewer and note; the next ADIS run applies them.
 reports.csv        The detections behind each obstacle (evidence).
 events.csv         Audit trail: every status change and why.
-adis_package.gpkg  The same as map layers for QGIS / ArcGIS. Edit review_queue there instead of the CSV if easier.
+adis_package.gpkg  The same as map layers for QGIS (other GIS such as ArcGIS should read it, untested). Edit review_queue there instead of the CSV if easier.
 *.geojson, shapefile/   Map layers for other tools.
 Coordinates: WGS 84 (EPSG:4326).

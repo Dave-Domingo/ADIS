@@ -1,7 +1,7 @@
 """Validate a GeoTIFF against the ADIS photogrammetry output contract.
 
 Runs inside the opendronemap/odm container (which ships GDAL's Python
-bindings), so no local GDAL/ArcPy install is required:
+bindings), so no local GDAL install is required:
 
     docker run --rm --entrypoint python3 \
         -v <scripts_dir>:/scripts:ro -v <data_dir>:/data:ro \
@@ -15,7 +15,7 @@ Contract (see README.md):
   REJECT if spatial reference unknown, map units unknown, cell size missing
   or meaningless (e.g. 1 x 1 arbitrary units), or no valid geotransform.
   WARN   if CRS is not projected, units are not meters, or the raster is
-  rotated (non north-up), since the ArcPy layer expects projected meters.
+  rotated (non north-up), since tiling (cv/tile_orthophoto.py) expects projected meters.
 """
 
 import argparse

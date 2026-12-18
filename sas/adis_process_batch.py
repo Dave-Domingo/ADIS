@@ -3,7 +3,7 @@
   1. Champion model  <- SAS Model Manager (project PARAMS["project"]; champion's ONNX, labels, export info)
   2. New tiles       <- CAS table Public.KL_TILES (one self-describing row per tile; batches not yet processed)
   3. Score           -> cv/score_tiles_seg.py (same code as the field laptop), CPU on the CAS worker
-  4. Measure & map   -> cv/mask_to_features.py with OpenStreetMap street centrelines (road check)
+  4. Measure & map   -> cv/mask_to_features.py with OpenStreetMap street centerlines (road check)
   5. Consolidate     -> the shared ADIS ledger (pipeline/ledger.py; adis_ledger.zip in My Folder, also written by the
                         field laptops through sas/sync_ledger.py): each newly scored flight is recorded there with a
                         run, then the state is replayed from the whole ledger, laptop decisions and flights included.

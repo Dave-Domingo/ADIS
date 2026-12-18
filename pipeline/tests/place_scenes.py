@@ -1,13 +1,13 @@
 """Place lifecycle-test scenes on Panama City streets (SIMULATED locations, demo area D24).
 
 RescueNet frames have no GPS (stripped from the dataset), so each scene is given a simulated position: the
-image is placed north-up at 2 cm/px (its metadata scale, P22) so that its labelled blocked road sits on an
-OpenStreetMap street with the same direction. The road filter (OSM centrelines) then runs as in deployment.
+image is placed north-up at 2 cm/px (its metadata scale, P22) so that its labeled blocked road sits on an
+OpenStreetMap street with the same direction. The road filter (OSM centerlines) then runs as in deployment.
 
 Writes <out_json>: {scene: {image_id, epsg, origin_x, origin_y, street, highway, bearing_deg}}.
 A scene listed with "same_as" reuses another scene's placement (same place, later flight).
 
-Usage (from the "SAS Hackathon" folder):
+Usage (from the repo root):
   cv/.venv/Scripts/python.exe pipeline/tests/place_scenes.py data/network/panama_city/links.geojson \
       data/consolidation_test/placements.json
 """
@@ -28,7 +28,7 @@ MIN_SEP_M = 150.0    # keep sites apart
 
 
 def blob_axis(label_png):
-    """Centroid (px) and bearing (deg, 0 = north, clockwise, mod 180) of the largest labelled blocked-road area."""
+    """Centroid (px) and bearing (deg, 0 = north, clockwise, mod 180) of the largest labeled blocked-road area."""
     lab = cv2.imread(label_png, cv2.IMREAD_UNCHANGED)
     lab = lab[..., 0] if lab.ndim == 3 else lab
     n, cc, stats, cents = cv2.connectedComponentsWithStats((lab == ROAD_CLASS).astype(np.uint8))

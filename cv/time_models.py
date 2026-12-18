@@ -3,7 +3,7 @@
 Uses evaluate_seg.predict (read image -> 1024 tiles with 256 overlap -> score -> stitch), the same path as the
 benchmarks. One warm-up image per model is excluded. Writes a CSV of mean / median seconds per image.
 
-Usage (from the "SAS Hackathon" folder):
+Usage (from the repo root):
   cv/.venv/Scripts/python.exe cv/time_models.py data/rescuenet_test selection_v1.csv cv/benchmarks/speed_same_session.csv \
       baseline=cv/models/rescuenet-segformer/segformer_1024x1024.onnx \
       champion=cv/models/keylucent-b2-run1b-ep07/segformer_1024x1024_fp16.onnx \

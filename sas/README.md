@@ -1,7 +1,7 @@
 # SAS Viya steps
 
 Scripts that move ADIS results into the SAS Viya tenant (Phase 6 of `docs/ml_plan.md`). Run from the
-project folder with `cv/.venv/Scripts/python.exe`, inside the SAS access window (2 pm – 2 am).
+project folder with `cv/.venv/Scripts/python.exe`.
 REST scripts read the access token cached by the SAS MCP server; if it is about to expire, run any SAS MCP
 call first (the server refreshes it).
 

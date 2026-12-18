@@ -31,9 +31,11 @@ There is one writer. People never write to the published table.
 - **Comments and notes get their own table**, keyed by `obstacle_id`. It only takes new rows, each with an author and a time. ADIS never rewrites it, so a publish can't overwrite a comment. The GIS shows comments through a relate or join, and the review panel shows the thread.
 - **Many EOC laptops share one record.** This is built for the laptop and SAS Viya (section 5). Each site keeps the same ledger and syncs ledger entries instead of tables. In the field, a database or hosted service could hold the ledger instead of files. Comments would become one more kind of entry.
 - **Conflict rules are fixed in advance.** A human decision beats machine evidence. The newest human decision wins, and conflicting decisions go to a supervisor. Safety-critical types (structures, power lines, damage) never clear automatically.
-- **Events fit a PACE plan.** Each event is a few hundred bytes, similar to one row of the obstacle CSV. Comments can travel over the same channels.
+- **Events fit a PACE plan.** Each event is a few hundred bytes, similar to one row of the obstacle CSV. Comments can travel over the same channels. This was not tested.
 
 ### ArcGIS equivalent
+
+Untested. ArcGIS was not used.
 
 - The package becomes a hosted feature layer with editor tracking switched on. Offline, it becomes a file geodatabase.
 - Comments become a related table.
@@ -67,7 +69,7 @@ A single photo is placed as if it looked straight down from its GPS position. It
 ### Way ahead
 
 - Use the full camera model, the drone's tilt and an RTK position where available.
-- Measure the fast-lane offset against the team's own drone survey orthophoto. That comparison would give a location accuracy figure.
+- Measure the fast-lane offset against a survey orthophoto. That comparison would give a location accuracy figure.
 
 ## 4. More sources into the same queue
 
@@ -75,7 +77,7 @@ Radio transcripts, text messages (911, 311, social media) and data feeds (DOT cl
 
 ## 5. SAS when connected, laptop when not
 
-- **SAS Viya, when connected,** provides governed models (Model Manager), streaming scoring (ESP), the network solve (optNetwork) and reporting (VA).
+- **SAS Viya, when connected,** provides governed models (Model Manager), batch scoring (streaming through ESP was planned and not built), the network solve (optNetwork) and reporting (VA).
 - **The laptop, when disconnected,** uses the same model file, the same consolidation rules and the same kind of network solve, in networkx. On the same nine obstacles, its clearing order matched SAS exactly.
 
 ### One record online and offline (built)
@@ -90,7 +92,7 @@ The single source of truth is the **ledger** (`pipeline/ledger.py`). The obstacl
 - **Late arrivals are replayed in time order.** Take a decision made offline at 22:15 that reaches the other node after its 22:30 flight. That node rebuilds its state from the ledger, with the decision in its correct place.
 - **Two nodes may score the same flight.** The first copy recorded becomes the record on every node. A decision made against the other copy still lands. Decisions carry the obstacle's report ids and location, and they are matched by id first, then by reports, then by place (within 15 m).
 - **Edits are detectable.** Every file is stored under its SHA-256 hash, and every entry is hashed and chained per node. `verify` names any edited file, edited entry or missing entry. A merge refuses a ledger that fails this check.
-- **A rebuilt node is refused.** If a node's history differs from the copy already shared, the merge stops and reports it. Two histories are never mixed. The demo's reset rebuilds the laptop's day, which triggers this. For demo retakes, `sync_ledger.py --restart` replaces this laptop's history in the shared copy and keeps what SAS recorded.
+- **A rebuilt node is refused.** If a node's history differs from the copy already shared, the merge stops and reports it. Two histories are never mixed. The demo's reset rebuilds the laptop's day, which triggers this. To restart an exercise, `sync_ledger.py --restart` replaces this laptop's history in the shared copy and keeps what SAS recorded.
 
 ### Tests
 

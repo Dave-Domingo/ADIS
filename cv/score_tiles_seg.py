@@ -11,7 +11,7 @@ road_contact diagnostic (share of the blob's surrounding ring classified as road
 Also writes, for QA:
   classmap.tif      full-raster class map, georeferenced like the source orthophoto
   confidence.tif    matching per-pixel confidence (max softmax probability x 250; 255 = no data)
-  seg_preview.png   colourised class overlay (downscaled)
+  seg_preview.png   colorized class overlay (downscaled)
   class_stats.csv   share of valid pixels per class
 
 Usage:

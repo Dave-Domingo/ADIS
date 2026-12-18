@@ -310,7 +310,7 @@ text { font-family: "Segoe UI", Inter, Helvetica, Arial, sans-serif; fill: #1F29
 <text x="104" y="480" class="s3-t">Class map + confidence map</text>
 <text x="104" y="508" class="s3-s">From step 2</text>
 <rect class="s3-in" x="80" y="542" width="460" height="86" rx="14"/>
-<text x="104" y="584" class="s3-t">Road centrelines</text>
+<text x="104" y="584" class="s3-t">Road centerlines</text>
 <text x="104" y="612" class="s3-s">OpenStreetMap or a local road file</text>
 <rect class="s3-in" x="80" y="646" width="460" height="86" rx="14"/>
 <text x="104" y="688" class="s3-t">Capture time</text>
@@ -479,25 +479,24 @@ text { font-family: "Segoe UI", Inter, Helvetica, Arial, sans-serif; fill: #1F29
 <circle cx="690" cy="692" r="15" fill="#2563EB"/><text x="690" y="698" text-anchor="middle" style="font-size:16px;font-weight:700;fill:#FFFFFF">3</text>
 <text x="718" y="700" class="s5-t">Publish</text>
 <text x="718" y="728" class="s5-s">SAS Cloud Analytic Services table · files the GIS reloads on its own</text>
-<rect class="s5-out" x="1400" y="402" width="440" height="110" rx="14"/>
-<text x="1424" y="444" class="s5-t">EOC map</text>
-<text x="1424" y="472" class="s5-s">SAS Visual Analytics (connected) · QGIS or ArcGIS</text>
-<text x="1424" y="496" class="s5-s">(offline)</text>
-<rect class="s5-out" x="1400" y="530" width="440" height="110" rx="14"/>
-<text x="1424" y="572" class="s5-t">Review panel</text>
-<text x="1424" y="600" class="s5-s">In QGIS: a list to verify, reject or correct ·</text>
-<text x="1424" y="624" class="s5-s">decisions return to step 4</text>
-<rect class="s5-out" x="1400" y="658" width="440" height="110" rx="14"/>
-<text x="1424" y="700" class="s5-t">Shared obstacle table</text>
-<text x="1424" y="728" class="s5-s">In SAS Cloud Analytic Services, for prioritization</text>
-<text x="1424" y="752" class="s5-s">and dashboards</text>
+<rect class="s5-out" x="1400" y="414" width="440" height="86" rx="14"/>
+<text x="1424" y="456" class="s5-t">EOC map</text>
+<text x="1424" y="484" class="s5-s">SAS Visual Analytics (connected) · QGIS (offline)</text>
+<rect class="s5-out" x="1400" y="518" width="440" height="110" rx="14"/>
+<text x="1424" y="560" class="s5-t">Review panel</text>
+<text x="1424" y="588" class="s5-s">In QGIS: a list to verify, reject or correct ·</text>
+<text x="1424" y="612" class="s5-s">decisions return to step 4</text>
+<rect class="s5-out" x="1400" y="646" width="440" height="110" rx="14"/>
+<text x="1424" y="688" class="s5-t">Shared obstacle table</text>
+<text x="1424" y="716" class="s5-s">In SAS Cloud Analytic Services, for prioritization</text>
+<text x="1424" y="740" class="s5-s">and dashboards</text>
 <path class="s5-ln" d="M540 533 H 600 V 591 H 652" marker-end="url(#s5-a)"/>
 <path class="s5-ln" d="M540 637 H 600 V 591 H 652" marker-end="url(#s5-a)"/>
 <path class="s5-ln" d="M1280 591 H 1340 V 457 H 1392" marker-end="url(#s5-a)"/>
-<path class="s5-ln" d="M1280 591 H 1340 V 585 H 1392" marker-end="url(#s5-a)"/>
-<path class="s5-ln" d="M1280 591 H 1340 V 713 H 1392" marker-end="url(#s5-a)"/>
+<path class="s5-ln" d="M1280 591 H 1340 V 573 H 1392" marker-end="url(#s5-a)"/>
+<path class="s5-ln" d="M1280 591 H 1340 V 701 H 1392" marker-end="url(#s5-a)"/>
 <line x1="80" y1="944" x2="1840" y2="944" stroke="#E4E7EB" stroke-width="2"/>
-<text x="80" y="986" class="s5-s"><tspan style="font-weight:600;fill:#1F2933">Offline:</tspan> Field laptop: CSV / GeoJSON files → QGIS (auto-reload + review panel) or ArcGIS</text>
+<text x="80" y="986" class="s5-s"><tspan style="font-weight:600;fill:#1F2933">Offline:</tspan> Field laptop: CSV / GeoJSON files → QGIS (auto-reload + review panel)</text>
 <text x="80" y="1020" class="s5-s"><tspan style="font-weight:600;fill:#1F2933">Connected:</tspan> SAS Cloud Analytic Services table → SAS Visual Analytics</text>
 </g>
 <rect x="0" y="7230" width="1920" height="150" fill="#F1F4F8"/><line x1="960.0" y1="7244" x2="960.0" y2="7362" stroke="#2563EB" stroke-width="4" marker-end="url(#flow-a)"/><text x="990.0" y="7292" style="font-size:18px;font-weight:700;fill:#2563EB;letter-spacing:2px">INTO STEP 6</text><text x="990.0" y="7324" style="font-size:24px;fill:#1F2933">Obstacles on the map, for the clearing order</text>

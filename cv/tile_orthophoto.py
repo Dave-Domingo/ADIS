@@ -35,7 +35,7 @@ def main():
     ap.add_argument("out_dir")
     ap.add_argument("--tile", type=int, default=640)
     ap.add_argument("--overlap", type=int, default=128,
-                    help="Pixels shared between neighbouring tiles so edge objects appear whole in one tile")
+                    help="Pixels shared between neighboring tiles so edge objects appear whole in one tile")
     ap.add_argument("--min-valid", type=float, default=0.05,
                     help="Skip tiles whose valid (non-alpha) pixel fraction is below this")
     ap.add_argument("--raster-id", help="Identifier stored in the manifest (default: file path)")

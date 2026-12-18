@@ -1,7 +1,7 @@
 """Rewrite the registered models' descriptions and user-defined properties from register_models.py (readable names,
 percentages). Run after changing MODELS / props() there; models are matched by key via sas/data/mm_ids.json.
 
-Run from the "SAS Hackathon" folder:  cv/.venv/Scripts/python.exe sas/update_properties.py
+Run from the repo root:  cv/.venv/Scripts/python.exe sas/update_properties.py
 """
 
 import json

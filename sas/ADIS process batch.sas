@@ -32,6 +32,7 @@ proc cas;
     table.loadTable / caslib='Public' path='KL_TILES.sashdat' casOut={caslib='Public', name='KL_TILES'} promote=true;
   end;
 
+  /* Runs the user's own adis_process_batch.py from their SAS Content My Folder (found in step 1). */
   code = 'import os, requests; '
       || 'PARAMS = {"project": "' || "&project" || '", "reset": ' || "&reset" || ', "base": "' || "&base" || '"}; '
       || 'exec(requests.get("' || "&base&pyuri" || '/content", '

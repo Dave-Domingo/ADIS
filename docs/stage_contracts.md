@@ -210,7 +210,7 @@ The vocabulary is built from the two open drone disaster datasets (verified 2026
 | 8 **Road-Blocked** (debris *or* flood) | 6 Water · 7 Tree · 8 Vehicle · 9 Pool · 10 Grass |
 | 9 Tree · 10 Pool | |
 
-Both are **pixel-mask segmentation** datasets with no bounding boxes, taken from DJI Mavic Pro drones. FloodNet is under CDLA-Permissive 1.0. RescueNet's article is CC BY 4.0, but the article doesn't state the dataset's licence, so it needs checking on Figshare. [Open]
+Both are **pixel-mask segmentation** datasets with no bounding boxes, taken from DJI Mavic Pro drones. FloodNet is under CDLA-Permissive 1.0. RescueNet's article is CC BY 4.0, but the article doesn't state the dataset's license, so it needs checking on Figshare. [Open]
 
 **Proposed vocabulary.**
 
@@ -467,7 +467,7 @@ Sorted by ID. D10 was not used. P16 became D11.
 | D8 | 2026-10-13 | The ODM orthophoto must pass the GeoTIFF contract before computer vision | Decided |
 | D9 | 2026-10-13 | Scope: build only the drone and photogrammetry lane. Design shared formats for all contact layers. The others are way ahead, as a stretch if time allows. Agreed with the team and the mentor. | Decided |
 | D11 | 2026-10-13 | Compute split (formerly P16). Train and evaluate on the local RTX 5070 Ti. Use SAS Model Manager for the registry and champion and challenger, VA for before and after visuals, and ESP for scoring. A UNet trained in SAS is a stretch challenger (`ml_plan.md`). | Decided |
-| D12 | 2026-10-13 | Train SegFormer-B2 from NVIDIA's public pretrained weights. Used under NVIDIA's non-commercial research licence. Commercial use would require retraining from a permissively licensed base. | Decided |
+| D12 | 2026-10-13 | Train SegFormer-B2 from NVIDIA's public pretrained weights. Used under NVIDIA's non-commercial research license. Commercial use would require retraining from a permissively licensed base. | Decided |
 | D13 | 2026-10-13 | ESP deployment by manual import in ESP Studio, because the tenant has no ESP publishing destination | Decided |
 | D14 | 2026-10-14 | Training starts from NVIDIA's Cityscapes-1024 SegFormer-B2, with a 3× loss penalty on Road-Blocked. Each run gets at most 8 h of GPU time, in sessions that can be paused and resumed whenever the GPU is free (`ml_plan.md` Phase 4). | Decided |
 | D15 | 2026-10-14 | A penalty pilot at 1× showed the penalty shifts the decision bias and leaves the learned quality unchanged. Run 1 continues at 3×, and the over-flagging is removed with a Road-Blocked threshold (a logit offset folded into the ONNX). | Decided |

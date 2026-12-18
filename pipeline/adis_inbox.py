@@ -1,5 +1,5 @@
 """ADIS inbox: the drone team's only interface. Drop imagery in a folder; ADIS scores it, consolidates it and rewrites
-the package, and QGIS (or ArcGIS) on the EOC laptop reloads by itself. No commands, no connection.
+the package, and QGIS on the EOC laptop reloads by itself. No commands, no connection.
 
   inbox/fast/     FAST LANE: single drone photos as they come off the aircraft (JPEG with the drone's GPS / altitude /
                   heading in EXIF, as DJI writes it), or any georeferenced GeoTIFF. Each photo is placed from its own
@@ -17,7 +17,7 @@ inbox/status.json says what the inbox is doing; the ADIS review panel in QGIS sh
 A file counts once its size stops changing (still copying otherwise); a survey folder once nothing in it has changed
 for SURVEY_SETTLE_S. Photo times come from EXIF; without one, the scenario clock.
 
-Run from the "SAS Hackathon" folder:  cv/.venv/Scripts/python.exe pipeline/adis_inbox.py [--once]
+Run from the repo root:  cv/.venv/Scripts/python.exe pipeline/adis_inbox.py [--once]
 (or double-click data/eoc_demo/Start ADIS inbox.bat)
 """
 
@@ -87,7 +87,7 @@ def run(*args):
 # ---- fast lane: one drone photo -> georeferenced orthophoto from its own metadata ----
 
 def exif_place(path):
-    """Centre (lon, lat), height above ground (m), heading (deg), 35 mm focal length, capture time from DJI-style
+    """Center (lon, lat), height above ground (m), heading (deg), 35 mm focal length, capture time from DJI-style
     EXIF + XMP. Raises if the photo carries no position."""
     im = Image.open(path)
     ex = im.getexif()

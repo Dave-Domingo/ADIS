@@ -70,6 +70,6 @@ docker run --rm --entrypoint python3 `
     -v "${ScriptsDir}:/scripts:ro" -v "${OrthoDir}:/data" `
     $Image /scripts/validate_geotiff.py /data/odm_orthophoto.tif --json-out /data/raster_contract.json @(if ($Strict) { "--strict" })
 $status = $LASTEXITCODE
-if ($status -eq 0) { Write-Host "PASS - ready for the ArcPy layer." -ForegroundColor Green }
+if ($status -eq 0) { Write-Host "PASS - ready for tiling (cv/tile_orthophoto.py)." -ForegroundColor Green }
 else { Write-Host "REJECT - see errors above." -ForegroundColor Red }
 exit $status

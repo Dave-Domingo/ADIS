@@ -4,6 +4,8 @@ ADIS uses AI to bring disaster intelligence into one place, helping relief teams
 
 The offline workflow runs on one Windows PC and needs no internet connection. The road network is downloaded from OpenStreetMap once, ahead of time (`network/build_network.py`). After that, scoring, consolidation, export and the clearing order all run from local files. The same steps also ran inside SAS Viya, which needs a connection. That environment was deleted after the event on October 30, 2026, so the SAS half can no longer be re-run. The code, result tables and exports remain in this repository.
 
+![The six ADIS steps, from drone photos to a ranked clearing order](docs/figures/adis_workflow.png)
+
 ## What it does
 
 An emergency operations center (EOC) needs to know which roads are blocked and which ones matter most. ADIS takes drone photos, finds blocked roads in them at pixel level, places each blockage on the map, merges repeat sightings into one record per obstacle, and ranks the obstacles by how much clearing each one would shorten travel from hospitals and fire stations.
@@ -41,13 +43,13 @@ This section describes how the exercise was run. It is documentation of the buil
 
 The model is SegFormer-B2, fine-tuned from NVIDIA's Cityscapes weights on 3,595 labeled RescueNet photos from Hurricane Michael (2018). Blocked road makes up about 1.6% of the labeled pixels. The training plan, every run and the reasons for each choice are in [`docs/ml_plan.md`](docs/ml_plan.md). A plain-language account is in [`docs/training_explainer.md`](docs/training_explainer.md).
 
-It was compared against a public RescueNet model, `rbh227/rescuenet-segformer` (SegFormer-B3, 64 million parameters), on the same photos and the same human labels.
+It was compared against a public RescueNet SegFormer (64 million parameters), published on Hugging Face by user rbh227 (https://huggingface.co/rbh227/rescuenet-segformer), with no model card or license. Both models were scored on the same photos and the same human labels.
 
 ### Results
 
 Source: [`sas/data/model_metrics.csv`](sas/data/model_metrics.csv), built from [`cv/benchmarks/`](cv/benchmarks/).
 
-| | ADIS (B2, 27M parameters) | Public model (B3, 64M) |
+| | ADIS (B2, 27M parameters) | Public SegFormer (64M parameters) |
 |---|---|---|
 | **60 test photos** | | |
 | Blockages found | 43 of 53 (81%) | 37 of 53 (70%) |
@@ -62,15 +64,16 @@ Source: [`sas/data/model_metrics.csv`](sas/data/model_metrics.csv), built from [
 Read the two photo sets together.
 
 - **The 60 test photos were chosen to include many blockages.** 40 of the 60 contain blocked road, and the other 20 are 10 clear-road scenes and 10 heavily damaged scenes with no labeled blockage ([`data/rescuenet_test/selection_v1.csv`](data/rescuenet_test/selection_v1.csv), described in [`cv/benchmarks/baseline_rbh227_segformer_v1/README.txt`](cv/benchmarks/baseline_rbh227_segformer_v1/README.txt)). They are not a typical mix of scenes.
+- **The test-set lead is not statistically significant.** A paired bootstrap on the 60 photos puts ADIS ahead by +0.053, with a 95% interval of -0.049 to +0.165 ([`docs/ml_plan.md`](docs/ml_plan.md), Phase 5).
 - **The 449 validation photos have the dataset's typical mix**, with 386 of 449 showing no blockage. They were also used for tuning. Checkpoints and the confidence cutoff were selected on them ([`cv/runs/b2_run1b_rebalance/selection/`](cv/runs/b2_run1b_rebalance/selection/)), which gives ADIS an advantage on this set.
 - **ADIS missed the target set before training.** The goal was a blocked-road overlap above the public model's 0.392 on the full validation set. ADIS reached 0.361. A paired bootstrap puts the gap at -0.031, with a 95% interval of -0.062 to -0.004 ([`docs/ml_plan.md`](docs/ml_plan.md), decisions D17 to D19 in [`docs/stage_contracts.md`](docs/stage_contracts.md)).
-- **A larger model did no better.** A SegFormer-B3 trained with the same recipe scored 0.337 on the full validation set. Its difference from the B2 model was not statistically distinguishable, so the smaller B2 model was kept ([`cv/runs/b3_cityscapes_balanced/`](cv/runs/b3_cityscapes_balanced/)).
+- **A larger model did no better.** A SegFormer-B3 (47M parameters) trained with the same recipe scored 0.337 on the full validation set. Its difference from the B2 model was not statistically distinguishable, so the smaller B2 model was kept ([`cv/runs/b3_cityscapes_balanced/`](cv/runs/b3_cityscapes_balanced/)).
 - **It raises more false alarms than the public model** on both sets. Uncertain detections go to a human reviewer for this reason.
 - **The speed comparison is partly due to precision.** ADIS ran at half precision (fp16) and the public model at full precision ([`cv/benchmarks/speed_same_session.csv`](cv/benchmarks/speed_same_session.csv)).
 
 ### Getting the model
 
-The trained model is published as a release download, `adis-model-b2-run1b-ep07.zip`, on this repository's Releases page. It holds the fp16 ONNX file, its labels, its export settings and its licence. Unzip it into `cv/models/`. The folder name, `keylucent-b2-run1b-ep07`, is the label recorded in the result files.
+The trained model is published as a release download, `adis-model-b2-run1b-ep07.zip`, on this repository's Releases page. It holds the fp16 ONNX file, its labels, its export settings and its license. Unzip it into `cv/models/`. The folder name, `keylucent-b2-run1b-ep07`, is the label recorded in the result files.
 
 The model is a fine-tuned derivative of NVIDIA SegFormer-B2 and is under the NVIDIA Source Code License for SegFormer. It may be used for non-commercial research or evaluation only. See [`MODEL_LICENSE.md`](MODEL_LICENSE.md). The public comparison model is not distributed here.
 
@@ -122,7 +125,7 @@ Two cross-checks ran between the PC and SAS Viya.
 | Path | Contents |
 |---|---|
 | `cv/` | Tiling, scoring, evaluation, training, ONNX export and timing |
-| `cv/benchmarks/`, `cv/runs/` | Evaluation results and training logs (no model weights) |
+| `cv/benchmarks/`, `cv/runs/` | Evaluation results and training logs (no model weights). `smoke_test`, `pause_resume_test`, `metrics_test` and `run1b_test` in `cv/runs/` are test runs. |
 | `pipeline/` | Inbox, consolidation, ledger, package export and the lifecycle scenario test |
 | `gis/` | Exercise setup, QGIS project and review panel |
 | `network/` | Road network build, obstacle snapping, clearing order on the PC and in SAS |
@@ -131,18 +134,18 @@ Two cross-checks ran between the PC and SAS Viya.
 | `data/` | Photo selection lists, label statistics, network tables and exercise outputs. Photos are not included. |
 | `docs/` | Design and decision log, model plan, training explainer, vision notes, way ahead, figures |
 
-The documents in `docs/` are working notes from the hackathon, kept as written apart from removed addresses and paths.
+The documents in `docs/` are working notes from the hackathon, lightly edited for readability, with addresses and paths removed.
 
 ## Team and credits
 
-ADIS was built by Team KeyLucent for the 2026 SAS Hackathon. ADIS placed second in the Public Sector track of the 2026 SAS Hackathon. KeyLucent was the team's name, and it appears in some model and table labels. The team was Dave Domingo (captain), Ned Babbott and Matt Strand.
+ADIS was built by Team KeyLucent for the 2026 SAS Hackathon, where it placed second in the Public Sector track. KeyLucent was the team's name, and it appears in some model and table labels. The team was Dave Domingo (captain), Ned Babbott and Matt Strand.
 
 Dave directed the architecture and made the design decisions. Claude (Anthropic) wrote the code and ran the model training under that direction.
 
-- **RescueNet:** Rahnemoonfar, M., Chowdhury, T. and Murphy, R. (2023). RescueNet: a high resolution UAV semantic segmentation dataset for natural disaster damage assessment. *Scientific Data*. https://doi.org/10.1038/s41597-023-02799-4. The dataset is released under CC0.
-- **OpenStreetMap:** road network and facility data © OpenStreetMap contributors, available under the Open Database License (ODbL).
+- **RescueNet:** Rahnemoonfar, M., Chowdhury, T. and Murphy, R. (2023). RescueNet: a high resolution UAV semantic segmentation dataset for natural disaster damage assessment. *Scientific Data*. https://doi.org/10.1038/s41597-023-02799-4. The Figshare release of the dataset used here (train, validation and test sets) is under CC0.
+- **OpenStreetMap:** road network and facility data © OpenStreetMap contributors, available under the Open Database License (ODbL). Road network and facility tables in `data/network/` (`nodes.csv`, `links.csv` and `facilities.csv` in `panama_city/`) are derived from OpenStreetMap and are under the ODbL 1.0. The MIT license does not cover them.
 - **SegFormer:** the model starts from NVIDIA's SegFormer-B2 weights. See [`MODEL_LICENSE.md`](MODEL_LICENSE.md).
 
-## Licence
+## License
 
-The code is under the MIT licence ([`LICENSE`](LICENSE)). The trained model is under the NVIDIA Source Code License for SegFormer, for non-commercial use only ([`MODEL_LICENSE.md`](MODEL_LICENSE.md)).
+The code is under the MIT license ([`LICENSE`](LICENSE)). The trained model is under the NVIDIA Source Code License for SegFormer, for non-commercial use only ([`MODEL_LICENSE.md`](MODEL_LICENSE.md)).

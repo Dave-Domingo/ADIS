@@ -1,6 +1,8 @@
-"""V-3 Detection (local fallback): score tiles with onnxruntime, mirroring the SAS ESP example.
+"""V-3 Detection (local fallback): score tiles with onnxruntime.
 
-Reproduces the ESP `onnx_object_detection` chain so results transfer to ESP:
+Matches the preprocessing of SAS's ESP ONNX example, so a future ESP project could reuse it.
+
+The chain follows ESP's `onnx_object_detection` example:
   w_reader: letterbox -> BGR2RGB -> zero_one normalize -> NCHW
   w_score:  input 'images' [1,3,640,640] -> output 'output' [N,7]
   w_postprocess: row = [batch, x1, y1, x2, y2, class_id, score] in model pixels

@@ -2,15 +2,15 @@
 
 Turns drone photos into an orthorectified, georeferenced GeoTIFF using
 OpenDroneMap (Docker) and checks it against the output contract below before
-it goes to the ArcPy layer.
+it goes to tiling (`cv/tile_orthophoto.py`).
 
 ```
-drone photos ─► ODM (Docker) ─► odm_orthophoto.tif ─► validate_geotiff.py ─► raster_contract.json ─► ArcPy
+drone photos ─► ODM (Docker) ─► odm_orthophoto.tif ─► validate_geotiff.py ─► raster_contract.json ─► cv/tile_orthophoto.py
 ```
 
-## Setup (done)
+## Requirements
 
-- Docker Desktop: 16 CPUs / ~15 GB RAM available to containers
+- Docker Desktop. The build used 16 CPUs and about 15 GB of RAM for containers, as an example.
 - Image: `opendronemap/odm:latest` (ODM 3.6.2, GDAL 3.11.1 bundled, so validation needs no local GDAL)
 - Docs: https://docs.opendronemap.org/arguments/
 

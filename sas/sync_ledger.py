@@ -13,7 +13,7 @@ Demo retakes: "Reset demo.bat" rebuilds this laptop's day as a new history, whic
 holds the old one). --restart starts the shared record over from this laptop, keeping what other nodes (SAS Viya)
 recorded; then run "ADIS process batch" in SAS once so the CAS tables match.
 
-Run from the "SAS Hackathon" folder:  cv/.venv/Scripts/python.exe sas/sync_ledger.py [--pull-only | --restart]
+Run from the repo root:  cv/.venv/Scripts/python.exe sas/sync_ledger.py [--pull-only | --restart]
 """
 
 import argparse

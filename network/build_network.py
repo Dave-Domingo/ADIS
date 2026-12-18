@@ -9,9 +9,9 @@ Writes to <out_dir>:
   area.json       centre, radius, OSM endpoint, retrieval time
 
 Travel time uses osmnx speed imputation (posted maxspeed, else the mean for the road class).
-Any solver (SAS optNetwork, networkx, ArcGIS Network Analyst) can consume these files.
+SAS optNetwork and networkx read these files. Other solvers such as ArcGIS Network Analyst should read them (untested).
 
-Usage (from the "SAS Hackathon" folder):
+Usage (from the repo root):
   cv/.venv/Scripts/python.exe network/build_network.py data/network/panama_city --lat 30.1600 --lon -85.6600 --dist 2500
 """
 
@@ -47,7 +47,7 @@ def main():
     ap.add_argument("out_dir")
     ap.add_argument("--lat", type=float, required=True)
     ap.add_argument("--lon", type=float, required=True)
-    ap.add_argument("--dist", type=int, default=2500, help="Radius in metres")
+    ap.add_argument("--dist", type=int, default=2500, help="Radius in meters")
     args = ap.parse_args()
     ox.settings.cache_folder = "cache/osm_cache"
     ox.settings.requests_timeout = 90

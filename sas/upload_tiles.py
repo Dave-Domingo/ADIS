@@ -1,22 +1,22 @@
-"""Operator-laptop uploader: photogrammetry tiles -> one self-describing row per tile in CAS (ESP feed).
+"""Operator-laptop uploader: photogrammetry tiles -> one self-describing row per tile in CAS (planned ESP feed, ESP not built).
 
 Reads the V-2 tiler output (tile_manifest.csv + tiles/) and the orthophoto it came from, and appends one row per
-tile to the global CAS table Public.KL_TILES. Every row carries its own georeference, so a consumer (ESP, a SAS
-job) can map pixels to coordinates without the orthophoto:
+tile to the global CAS table Public.KL_TILES. Every row carries its own georeference, so a consumer
+(a SAS job, or ESP, which was planned and not built) can map pixels to coordinates without the orthophoto:
 
   map_x = ulx + col * px_size_x        map_y = uly + row * px_size_y      (px_size_y is negative; no rotation)
 
 Columns: tile_id, batch_id, source_raster_id, observed_at, ingested_at, crs, ulx, uly, px_size_x, px_size_y,
 tile_size, width, height, valid_fraction, center_lon, center_lat, image_format, image_sha256, image_b64.
-image_b64 is the tile file (PNG by default, bit-identical to what local scoring used) as base64 text; ESP
-decodes it to a blob before the ONNX model reader. Tile pixels are BGR-ordered files written by OpenCV, i.e.
+image_b64 is the tile file (PNG by default, bit-identical to what local scoring used) as base64 text. A planned ESP
+project (not built) would decode it to a blob before the ONNX model reader. Tile pixels are BGR-ordered files written by OpenCV, i.e.
 normal images on disk.
 
 Steps: upload a staging table (casManagement uploadTable) -> append into Public.KL_TILES (created and promoted
 on first use) -> drop staging -> fetch one row back and compare its SHA-256 with the local file.
-Uses the access token cached by the SAS MCP server; never printed. Run inside the SAS access window.
+Uses the access token cached by the SAS MCP server; never printed.
 
-Usage (from the "SAS Hackathon" folder):
+Usage (from the repo root):
   cv/.venv/Scripts/python.exe sas/upload_tiles.py <tiles_dir> <orthophoto.tif> --observed-at 2026-10-10T14:00:00+00:00
       [--raster-id flightA/site1] [--format png|jpg] [--table KL_TILES] [--reset]
 """

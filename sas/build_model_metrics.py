@@ -4,7 +4,7 @@ The same file feeds Model Manager properties (register_models.py) and the CAS ta
 Rows: model, dataset, metric, value. Datasets: test_v1 (60 unseen test images, headline) and val_all
 (449 validation images, real class balance). B3 was only evaluated on val (test is reserved for the champion, D19).
 
-Run from the "SAS Hackathon" folder:  cv/.venv/Scripts/python.exe sas/build_model_metrics.py
+Run from the repo root:  cv/.venv/Scripts/python.exe sas/build_model_metrics.py
 """
 
 import csv

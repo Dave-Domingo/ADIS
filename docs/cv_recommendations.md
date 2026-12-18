@@ -20,7 +20,7 @@ The goal was to prove the path from tiles to detections to map coordinates, end 
 # from the repository root  (venv: cv\.venv, Python 3.14; onnxruntime, opencv, rasterio, pyproj)
 $PY = "cv\.venv\Scripts\python.exe"; $D = "odm\datasets\brighton_beach"; $O = "$D\cv_5cm"
 & $PY cv\tile_orthophoto.py $D\odm_orthophoto\odm_orthophoto.tif $O
-& $PY cv\score_tiles.py $O cv\models\yolov7-tiny\yolov7-tiny_640x640.onnx cv\models\yolov7-tiny\labels.txt
+& $PY cv\score_tiles.py $O cv\models\yolov7-tiny\yolov7-tiny_640x640.onnx cv\models\yolov7-tiny\labels.txt   # model files not included
 & $PY cv\detections_to_map.py $O $D\odm_orthophoto\odm_orthophoto.tif --odm-dir $D
 ```
 
@@ -49,7 +49,7 @@ The orthophoto shows 6 parked cars, and none of them is on a through-road.
 
 ### Segmentation test: RescueNet SegFormer (2026-10-13)
 
-**Model.** `rbh227/rescuenet-segformer` on Hugging Face. It is a SegFormer-B3 with 64M parameters and the 11 RescueNet classes. It was published alongside a "Bina Labs" demo app. BinaLab is the lab of the RescueNet authors. **It has no licence or model card. Do not ship it in the submission until its terms are confirmed.**
+**Model.** `rbh227/rescuenet-segformer` on Hugging Face. It has 64M parameters, the size of a SegFormer-B4 although it was labeled B3, and the 11 RescueNet classes. It was published alongside a "Bina Labs" demo app. BinaLab is the lab of the RescueNet authors. **It has no license or model card, so it is used for comparison only and is not redistributed.**
 
 **Export.** `cv/export_segformer_onnx.py` writes `cv/models/rescuenet-segformer/segformer_1024x1024.onnx` (257 MB, opset 17). ImageNet normalization, upsampling, softmax and argmax are folded into the graph. **ESP can therefore feed it exactly like the YOLO example** (RGB 0–1, NCHW). The outputs are `class_map` (int64 [1,1024,1024]) and `confidence` (float32). The ONNX and PyTorch versions agree on 100% of classes, with a maximum confidence difference of 1.2e-7.
 
@@ -71,7 +71,7 @@ Vehicle blobs at 2 cm had confidence 0.88–0.94 and areas of 4.2–8.3 m². A r
 3. **Tile size is a model parameter.** It is not fixed at 640. This model expects 1024² crops. The contract's "640×640" becomes "tile = model input size", recorded in `export_info.json`.
 4. **The road filter (P11) needs more than the mask.** RescueNet labels parking lots as Road-Clear, so every parked car got a `road_contact` of 0.56–1.0. The mask alone can't tell a car parked in a lot from one blocking a through-road. Action: P11 should use **road centerlines (for example from OSM)** and keep a vehicle only within N m of a drivable centerline. `Road-Blocked` blobs are already specific to roads.
 5. **Road-Blocked recall is untested.** Brighton has no damage, so this run only shows the model raises no false alarms there. It says nothing about finding blockages. Action: test next on a few post-disaster images with known Road-Blocked pixels, from the RescueNet or FloodNet validation set.
-6. **Tile seams.** Tree regions show blocky edges where neighbouring tiles disagree. This is cosmetic for obstacles. Blending probabilities across overlaps would fix it, and the demo does this. ESP scores tiles independently, though, so the blob and merge approach stays.
+6. **Tile seams.** Tree regions show blocky edges where neighboring tiles disagree. This is cosmetic for obstacles. Blending probabilities across overlaps would fix it, and the demo does this. ESP scores tiles independently, though, so the blob and merge approach stays.
 
 ### Evaluation: RescueNet test set (2026-10-13)
 
@@ -79,7 +79,7 @@ Vehicle blobs at 2 cm had confidence 0.88–0.94 and areas of 4.2–8.3 m². A r
 
 **Data.** The official RescueNet **test** split (Figshare, **CC0**). All 450 masks (7 MB) were used to select 16 images (82 MB). The images were fetched with HTTP range reads (`cv/remote_zip.py`) instead of downloading the 2.4 GB zip. The 16 are 4 mixed scenes (blocked and clear road), 8 blocked scenes (from light to heavy) and 4 controls (clear road and vehicles, no blockage). The selection and statistics are in `data/rescuenet_test/selection.csv` and `label_stats.csv`.
 
-**Method.** `cv/evaluate_seg.py`, with the same 1024² tiling, 256 px overlap and ONNX model as the pipeline. The outputs are in `data/rescuenet_test/eval/` (`metrics.json`, `per_image.csv`, `<id>_compare.jpg`). On CPU it took about 37 s per 4000×3000 image, or about 1.9 s per tile.
+**Method.** `cv/evaluate_seg.py`, with the same 1024² tiling, 256 px overlap and ONNX model as the pipeline. The outputs were written to `data/rescuenet_test/eval/`. Only `per_image.csv` is in this repository. `metrics.json` and the `<id>_compare.jpg` images are not. On CPU it took about 37 s per 4000×3000 image, or about 1.9 s per tile.
 
 | Metric | Road-Blocked | Road-Clear | Vehicle |
 |---|---|---|---|
@@ -113,7 +113,7 @@ Results varied widely by image. IoU was 0.86–0.89 on clean road-with-debris sc
 1. **A road-centerline filter (P11) targets the main false-alarm mode.** Requiring a Road-Blocked blob to intersect a drivable OSM centerline removes lot and yard false alarms like 12382. It is cheap and needs no training. The road network is needed for network impact anyway.
 2. **A confidence threshold on Road-Blocked.** The ONNX already outputs per-pixel confidence. Sweep the blob mean confidence against precision and recall on these 16 images to set the auto-publish and review bands. This is cheap.
 3. **Fewer tile artifacts.** Use a larger overlap, or export class probabilities and blend them across overlaps in the stitch step. This is moderate effort.
-4. **Fine-tune our own model on the RescueNet training set (CC0).** This gives us our own weights and a SAS machine learning story. Option C is DLPy in Viya. Option B is PyTorch into Model Manager. **The bar is to beat these numbers on the same 16 images** (Road-Blocked IoU 0.34, blob recall 9/14, precision 12/20, 1/4 false controls).
+4. **Fine-tune our own model on the RescueNet training set (CC0).** This gives us our own weights and an end-to-end SAS workflow. Option C is DLPy in Viya. Option B is PyTorch into Model Manager. **The bar is to beat these numbers on the same 16 images** (Road-Blocked IoU 0.34, blob recall 9/14, precision 12/20, 1/4 false controls).
 
 ### Findings and actions for box detection (COCO YOLOv7-tiny)
 
@@ -134,7 +134,7 @@ Results varied widely by image. IoU was 0.86–0.89 on clean road-with-debris sc
 - **Skip mostly empty tiles,** where alpha is 0 outside the flown area, using `valid_fraction` in the manifest.
 - **Match the ground resolution (cm per pixel) to the training data.** Set it with ODM's `-ResolutionCm`. Brighton is currently at 5 cm per pixel.
 
-### ESP pipeline (from sassoftware/esp-studio-examples `onnx_object_detection`, 2026.09 branch)
+### ESP pipeline (not built) (from sassoftware/esp-studio-examples `onnx_object_detection`, 2026.09 branch)
 
 - The event key `id` is the `tile_id`. Look up tile offsets from `tile_manifest.csv` outside ESP instead of passing extra fields through every window.
 - `bbox_letterbox_to_original` in `w_postprocess` hardcodes **1280×720**, from the example video. Change it to the tile size (640).
@@ -171,7 +171,7 @@ Semantic masks are split into connected components. Each connected `Road-Blocked
 **De-risk order.**
 
 1. Brighton smoke test with COCO YOLOv7-tiny. This tests plumbing only and is unchanged.
-2. Run *any* pretrained segmentation ONNX through an ESP Score window with a custom postprocess. This proves ESP accepts segmentation within 4 GB of VRAM. **The local half was done on 2026-10-13.** The RescueNet SegFormer ONNX works in the local ESP-equivalent pipeline (see the segmentation test above). **The ESP half is pending.**
+2. Run *any* pretrained segmentation ONNX through an ESP Score window with a custom postprocess. This proves ESP accepts segmentation within 4 GB of VRAM. **The local half was done on 2026-10-13.** The RescueNet SegFormer ONNX works in the local ESP-equivalent pipeline (see the segmentation test above). The ESP half was never done (ESP was not built).
 3. Try DLPy UNet and `save_to_onnx()` on a small RescueNet or FloodNet subset.
 4. If step 2 or 3 fails, convert masks to boxes and train a detector. This reuses the example pipeline.
 
@@ -189,7 +189,7 @@ Semantic masks are split into connected components. Each connected `Road-Blocked
 
 - YOLOv7-tiny COCO (80 classes) is trained on ground-level photos, so it is **weak on top-down drone images**. It is fine for plumbing tests on cars and trucks. It is not suitable for the demo.
 - Obstacle classes need a model trained on aerial disaster images. **Verified 2026-10-13** (class lists in `stage_contracts.md` §2.3):
-  - **RescueNet.** Hurricane Michael, 4,494 images, 11 classes including `Road-Blocked`. That class covers debris or flood, and debris itself is merged into background. Split 3,595/449/450. Figshare DOI 10.6084/m9.figshare.c.6647354.v1. Dataset licence still to confirm.
+  - **RescueNet.** Hurricane Michael, 4,494 images, 11 classes including `Road-Blocked`. That class covers debris or flood, and debris itself is merged into background. Split 3,595/449/450. Figshare DOI 10.6084/m9.figshare.c.6647354.v1.
   - **FloodNet.** Hurricane Harvey, 2,343 images, 10 classes including `Road Flooded`. CDLA-Permissive 1.0. github.com/BinaLab/FloodNet-Supervised_v1.0.
 - The team intended to show **SAS Viya machine learning** for training. Check whether Viya deep learning can train an object detector and **export ONNX** for ESP. If not, train locally or in the cloud and import the ONNX into Viya model management.
 - YOLOv7 is **GPL-3.0**. That is fine for a hackathon. Note it if the project continues.

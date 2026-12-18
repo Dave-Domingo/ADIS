@@ -13,7 +13,7 @@ each one: the street, the routes it sits on, the facilities within reach, what w
 sources, a photo crop from export_package.py --imagery), and its effect on response: how many intersections get
 slower and by how much at worst.
 
-Usage (from the "SAS Hackathon" folder):
+Usage (from the repo root):
   cv/.venv/Scripts/python.exe network/offline_priority.py --check
         rank the 9 obstacles the SAS run ranked and compare with its results
   cv/.venv/Scripts/python.exe network/offline_priority.py --package data/eoc_demo/package/adis_package.gpkg

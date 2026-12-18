@@ -2,7 +2,7 @@
 
 1. Leakage: no test image ID may appear in train or val (and train/val must not overlap).
 2. Sampling index: for every training image, coordinates of Road-Blocked pixels and of any-road
-   pixels (Road-Clear or Road-Blocked), subsampled on a 16-px grid, so training can centre crops on them.
+   pixels (Road-Clear or Road-Blocked), subsampled on a 16-px grid, so training can center crops on them.
    Saved as data/rescuenet_train/sampling_index.npz.
 3. Validation selections (for evaluate_seg.py --selection):
    data/rescuenet_val/selection_val_all.csv   all 449 images
@@ -21,7 +21,7 @@ import cv2
 import numpy as np
 
 ROAD_CLEAR, ROAD_BLOCKED = 7, 8
-GRID = 16  # subsample step in pixels; plenty for choosing crop centres
+GRID = 16  # subsample step in pixels; plenty for choosing crop centers
 
 
 def ids(folder, suffix):

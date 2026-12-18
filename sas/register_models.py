@@ -6,7 +6,7 @@ baseline and B3 are registered as records with SHA-256 fingerprints (B3 has no O
 Idempotent: reuses the project and skips models that already exist by name.
 
 Uses the access token cached by the SAS MCP server (~/.sas-mcp-server/credentials.json); it is never printed.
-Run from the "SAS Hackathon" folder:  cv/.venv/Scripts/python.exe sas/register_models.py
+Run from the repo root:  cv/.venv/Scripts/python.exe sas/register_models.py
 """
 
 import csv
@@ -57,8 +57,8 @@ MODELS = [
                  "role": "baseline"}},
     {"key": "champion", "name": "Champion - ADIS SegFormer-B2 run1b ep7", "algorithm": "SegFormer-B2 (27M params)",
      "description": "After: fine-tuned by the team from NVIDIA SegFormer-B2 Cityscapes on RescueNet (run 1 + run 1b), "
-                    "Road-Blocked threshold k=2 folded into the ONNX; fp16. Scored by SAS Event Stream Processing "
-                    "(connected) or ONNX Runtime on the field laptop (offline).",
+                    "Road-Blocked threshold k=2 folded into the ONNX; fp16. Scored by ONNX Runtime on the PC (offline) or the ADIS "
+                    "process batch on CAS (connected). ESP scoring was planned and not built.",
      "upload": [(f"{M}/segformer_1024x1024_fp16.onnx", "scoreResource"), (f"{M}/labels.txt", "scoreResource"),
                 (f"{M}/export_info.json", "documentation")],
      "lineage": {"init_weights": b2r1["init_weights"], "init_license": b2r1["init_license"],
@@ -89,7 +89,7 @@ METRIC_NAMES = {"blockage_detection_rate": "Blockages found", "blocked_called_cl
                 "vehicle_iou": "Vehicle overlap (IoU)"}
 DATASET_NAMES = {"test_v1": "unseen test, 60 images", "val_all": "validation, 449 images"}
 LINEAGE_NAMES = {"source": "Source", "role": "Role", "init_weights": "Starting weights",
-                 "init_license": "Starting-weights licence", "training_data": "Training data",
+                 "init_license": "Starting-weights license", "training_data": "Training data",
                  "gpu_hours_total": "GPU hours to train", "epochs": "Training epochs", "parameters": "Parameters",
                  "onnx_sha256": "Model file SHA-256", "onnx_mb": "Model file size (MB)",
                  "code_sha256": "Training code SHA-256", "config_sha256": "Training config SHA-256",

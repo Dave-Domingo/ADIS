@@ -27,7 +27,7 @@ text { font-family: "Segoe UI", Inter, Helvetica, Arial, sans-serif; fill: #1F29
 <text x="104" y="480" class="t">Class map + confidence map</text>
 <text x="104" y="508" class="s">From step 2</text>
 <rect class="in" x="80" y="542" width="460" height="86" rx="14"/>
-<text x="104" y="584" class="t">Road centrelines</text>
+<text x="104" y="584" class="t">Road centerlines</text>
 <text x="104" y="612" class="s">OpenStreetMap or a local road file</text>
 <rect class="in" x="80" y="646" width="460" height="86" rx="14"/>
 <text x="104" y="688" class="t">Capture time</text>

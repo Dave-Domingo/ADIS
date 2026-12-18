@@ -12,7 +12,7 @@
      2. greedy clearing: each round clears the obstacle whose removal lowers total cost most
    All scenarios of a round are solved in ONE optNetwork.shortestPath call (by-group on scenario).
    Outputs (CAS Public, promoted + saved): KL_NET_RESULTS (one row per obstacle), KL_NET_RECOVERY (curve),
-   KL_NET_PRIORITY / KL_NET_MAP (ranked, labelled rows for the VA route-clearance page). */
+   KL_NET_PRIORITY / KL_NET_MAP (ranked, labeled rows for the VA route-clearance page). */
 
 %let PENALTY = 30;
 

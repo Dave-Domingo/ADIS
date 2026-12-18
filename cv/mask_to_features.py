@@ -7,7 +7,7 @@ Steps
   1. Blobs: connected components of each obstacle class on the full georeferenced raster (no tile seams).
   2. Vectorize: each blob -> footprint polygon (rasterio.features.shapes, simplified) + an interior point.
   3. Attribute: report-record fields (§2.1 related table "reports") + diagnostics.
-  4. Road filter (P11): keep features within --road-tol-m of a drivable road centreline. Centrelines come
+  4. Road filter (P11): keep features within --road-tol-m of a drivable road centerline. Centerlines come
      from --roads <file> (any OGR format) or --osm (download OpenStreetMap drivable roads for the raster's
      extent via osmnx; cached). Without either, falls back to the model's own road mask (ring contact),
      which can't tell parking lots from roads, and records which method was used.
@@ -80,7 +80,7 @@ def odm_metadata(odm_dir):
 
 
 def load_roads(args, crs, bounds, out_dir):
-    """Drivable road centrelines in the raster CRS, or None (-> mask fallback)."""
+    """Drivable road centerlines in the raster CRS, or None (-> mask fallback)."""
     if args.roads:
         return gpd.read_file(args.roads).to_crs(crs), f"centrelines:{os.path.basename(args.roads)}"
     if args.osm:
@@ -88,7 +88,7 @@ def load_roads(args, crs, bounds, out_dir):
         if not os.path.exists(cache):
             import osmnx as ox
             ox.settings.cache_folder = os.path.join(out_dir, "osm_cache")  # keep raw Overpass responses with the run
-            pad = 200  # metres beyond the raster
+            pad = 200  # meters beyond the raster
             box = gpd.GeoSeries.from_xy([bounds.left - pad, bounds.right + pad],
                                         [bounds.bottom - pad, bounds.top + pad], crs=crs).to_crs(4326)
             west, east = box.x.min(), box.x.max(); south, north = box.y.min(), box.y.max()
@@ -116,9 +116,9 @@ def main():
     ap.add_argument("out_dir")
     ap.add_argument("--source-id", help="Identifier of the source orthophoto (default: scoring folder name)")
     ap.add_argument("--odm-dir", help="ODM dataset folder (capture time, GPS error)")
-    ap.add_argument("--roads", help="Road centreline file (GPKG/SHP/GeoJSON) for the road filter")
+    ap.add_argument("--roads", help="Road centerline file (GPKG/SHP/GeoJSON) for the road filter")
     ap.add_argument("--osm", action="store_true", help="Download OpenStreetMap drivable roads for the road filter")
-    ap.add_argument("--road-tol-m", type=float, default=5.0, help="Max footprint-to-centreline distance (m)")
+    ap.add_argument("--road-tol-m", type=float, default=5.0, help="Max footprint-to-centerline distance (m)")
     ap.add_argument("--simplify-px", type=float, default=1.5, help="Polygon simplification tolerance in pixels")
     ap.add_argument("--observed-at", help="Override capture time (ISO 8601) when no ODM metadata exists (e.g. tests)")
     args = ap.parse_args()

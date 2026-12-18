@@ -1,4 +1,4 @@
-"""Evaluate a segmentation ONNX against labelled images (e.g. the RescueNet test set).
+"""Evaluate a segmentation ONNX against labeled images (e.g. the RescueNet test set).
 
 Uses the same inference path as the pipeline (score_tiles_seg.py): fixed-size tiles with
 overlap, ESP-equivalent preprocessing (BGR -> RGB, 0-1, NCHW), tile cores stitched.
@@ -6,7 +6,7 @@ overlap, ESP-equivalent preprocessing (BGR -> RGB, 0-1, NCHW), tile cores stitch
 Reports:
   - pixel metrics per class (IoU, precision, recall), overall and per selection group
   - key confusions: Road-Blocked predicted as Road-Clear (missed blockage) and vice versa
-  - blob level for Road-Blocked: share of labelled blockage blobs found, share of
+  - blob level for Road-Blocked: share of labeled blockage blobs found, share of
     predicted blobs that are real
   - image level: does the model flag any blockage on images with / without one
 Writes eval/metrics.json, eval/per_image.csv and side-by-side images eval/<id>_compare.jpg.
@@ -30,7 +30,7 @@ PALETTE_RGB = [(0, 0, 0), (0, 0, 255), (20, 255, 20), (255, 215, 0), (255, 0, 0)
                (128, 0, 128), (128, 128, 128), (255, 0, 255), (0, 100, 0), (0, 128, 255)]
 MIN_BLOB_PX = 2000      # ignore label/prediction specks smaller than this
 BLOB_HIT = 0.25         # a blob counts as matched if >= 25% of its pixels overlap the other side
-NEGATIVE_GROUPS = ("control", "hard_negative")  # images with no labelled blockage
+NEGATIVE_GROUPS = ("control", "hard_negative")  # images with no labeled blockage
 
 
 def file_sha256(path):

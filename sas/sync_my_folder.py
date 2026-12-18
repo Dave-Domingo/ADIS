@@ -1,7 +1,7 @@
 """Copy the ADIS batch code into the caller's SAS Content "My Folder" (replacing files with the same name), so
 "ADIS process batch.sas" and the Python it runs on CAS stay in step with the repo.
 
-Run from the "SAS Hackathon" folder:  cv/.venv/Scripts/python.exe sas/sync_my_folder.py
+Run from the repo root:  cv/.venv/Scripts/python.exe sas/sync_my_folder.py
 """
 
 import http.cookiejar

@@ -9,8 +9,8 @@
     .\cv\train.ps1 status -RunId b2_cityscapes_rb3
     .\cv\train.ps1 resume -RunId b2_cityscapes_rb3 -BudgetHours 10   # extend the GPU-time budget
 
-Runs detached: closing the terminal or the Claude session does not stop training.
-Run from the "SAS Hackathon" folder or anywhere (paths are absolute).
+Runs detached: closing the terminal session does not stop training.
+Run from the repo root or anywhere (paths are absolute).
 #>
 param(
     [Parameter(Mandatory, Position = 0)] [ValidateSet("start", "pause", "resume", "status")] [string] $Action,

@@ -6,7 +6,7 @@ the network step can be exercised end to end. Every row says SIMULATED in `descr
 
 Mix: blocked roads (verified / active), vehicles on road (partial, cost factor 3.0 as in consolidate.py
 TYPE_RULES), and one pending_review obstacle that the network step must ignore. Points are offset a few
-metres from the road centreline so snapping is exercised.
+meters from the road centerline so snapping is exercised.
 
 Usage:  cv/.venv/Scripts/python.exe network/simulate_obstacles.py data/network/panama_city [--n 8] [--seed 7]
 """
@@ -46,7 +46,7 @@ def main():
         line = segs_m.geometry.iloc[idx]
         mid = line.interpolate(0.5, normalized=True)
         a, b = line.interpolate(0.45, normalized=True), line.interpolate(0.55, normalized=True)
-        nx, ny = -(b.y - a.y), b.x - a.x  # unit normal: offset 4 m off the centreline
+        nx, ny = -(b.y - a.y), b.x - a.x  # unit normal: offset 4 m off the centerline
         norm = np.hypot(nx, ny) or 1.0
         pts.append((mid.x + 4 * nx / norm, mid.y + 4 * ny / norm))
         rows.append({"obstacle_id": str(uuid.UUID(bytes=rng.bytes(16), version=4)),

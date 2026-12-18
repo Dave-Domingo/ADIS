@@ -1,4 +1,6 @@
-"""Export a Hugging Face SegFormer (e.g. rbh227/rescuenet-segformer) to an ESP-ready ONNX file.
+"""Export a Hugging Face SegFormer (e.g. rbh227/rescuenet-segformer) to an ONNX file.
+
+It matches the preprocessing of SAS's ESP ONNX example, so a future ESP project could reuse it.
 
 The exported graph matches what the SAS ESP model reader already produces for the
 YOLO example (letterbox -> BGR2RGB -> zero_one -> NCHW), so ESP preprocessing is unchanged:
@@ -8,7 +10,7 @@ YOLO example (letterbox -> BGR2RGB -> zero_one -> NCHW), so ESP preprocessing is
   output 'confidence' float32 [1, S, S]     max softmax probability per pixel
 
 ImageNet mean/std normalization, logit upsampling (SegFormer predicts at 1/4 resolution),
-softmax and argmax are all folded into the graph, so ESP's Python postprocess only has to
+softmax and argmax are all folded into the graph, so a postprocess only has to
 find blobs in 'class_map'.
 
 Usage:

@@ -2,7 +2,7 @@
 
 Hard negatives = training images with NO Road-Blocked pixels. For those that contain heavily damaged
 buildings (Building_Major_Damage / Building_Total_Destruction, i.e. debris fields), we store those pixel
-locations so crops can be centred on the debris that the run-1 model mistakes for blocked road.
+locations so crops can be centered on the debris that the run-1 model mistakes for blocked road.
 
 Writes data/rescuenet_train/sampling_index_v2.npz (v1 index left untouched, read-only).
 Usage: python build_sampling_index_v2.py <data_root>

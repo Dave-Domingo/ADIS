@@ -11,7 +11,7 @@ that metadata alone, like any real drone photo, and the detections are the model
                           the map; this one is flown at an angle, so ADIS turns it north-up from the gimbal heading
 
 All three are dated FLIGHT_AT (after the reviewer's 22:00 clock; keep the time off screen).
-Run from the "SAS Hackathon" folder:  cv/.venv/Scripts/python.exe gis/stage_inbox_demo.py
+Run from the repo root:  cv/.venv/Scripts/python.exe gis/stage_inbox_demo.py
 """
 
 import json
@@ -65,7 +65,7 @@ def write(src, dst, lon, lat, heading=0.0):
 
 
 def centre_of(p, w, h):
-    """Image centre (UTM) of an aftermath placement (north-up, origin = upper-left)."""
+    """Image center (UTM) of an aftermath placement (north-up, origin = upper-left)."""
     return p["origin_x"] + w / 2 * af.CELL, p["origin_y"] - h / 2 * af.CELL
 
 
@@ -125,7 +125,7 @@ def main():
     src, (cx, cy), bearing = clear_photo(used | {q["image_id"]})
     w, h = Image.open(src).size
     heading = (c["street_bearing_deg"] - bearing) % 360  # ADIS turns the photo clockwise by the heading
-    vx, vy = (cx - w / 2) * af.CELL, -(cy - h / 2) * af.CELL  # clear-road centre from the image centre, north-up
+    vx, vy = (cx - w / 2) * af.CELL, -(cy - h / 2) * af.CELL  # clear-road center from the image center, north-up
     t = math.radians(heading)
     rx, ry = vx * math.cos(t) + vy * math.sin(t), -vx * math.sin(t) + vy * math.cos(t)  # turned clockwise
     write(src, f"{OUT}/3_clear_trunk.jpg", *TO_LL.transform(tx - rx, ty - ry), heading=heading)

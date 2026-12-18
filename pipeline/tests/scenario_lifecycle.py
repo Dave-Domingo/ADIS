@@ -1,11 +1,11 @@
 """Lifecycle scenario test for consolidation (LOGIC TEST with synthetic coordinates and simulated times).
 
-Builds V-4 batches from labelled RescueNet test frames placed at simulated Panama City locations
+Builds V-4 batches from labeled RescueNet test frames placed at simulated Panama City locations
 (placements.json from place_scenes.py; road check against OpenStreetMap streets), then runs four
 consolidation passes with --as-of to walk obstacles through: review queue -> repeat sighting (auto-publish)
 -> reviewer reject/verify -> negative evidence (cleared) -> TTL expiry.
 
-Run from the "SAS Hackathon" folder:  cv/.venv/Scripts/python.exe pipeline/tests/scenario_lifecycle.py
+Run from the repo root:  cv/.venv/Scripts/python.exe pipeline/tests/scenario_lifecycle.py
 """
 
 import csv

@@ -11,11 +11,11 @@ obstacle layers sit in context, and every feature says SIMULATED / EXERCISE in i
                         search divisions, area of operations
 
 Route status (open / restricted / blocked) is not stored: the QGIS project works it out live from the ADIS obstacles
-on the EOC map, so a reviewer's decision changes the route colour on the next run.
+on the EOC map, so a reviewer's decision changes the route color on the next run.
 
 Output: data/eoc_demo/cop/cop_scenario.gpkg (EPSG:32616). OSM context is fetched once into
 data/network/panama_city/osm_context.json; later runs are offline.
-Run from the "SAS Hackathon" folder:  cv/.venv/Scripts/python.exe gis/make_cop_scenario.py
+Run from the repo root:  cv/.venv/Scripts/python.exe gis/make_cop_scenario.py
 """
 
 import json
@@ -115,7 +115,7 @@ def osm_layers():
         if kind:
             if "lat" in el:
                 c = el
-            else:  # way / relation: centre of its bounds
+            else:  # way / relation: center of its bounds
                 b = el["bounds"]
                 c = {"lat": (b["minlat"] + b["maxlat"]) / 2, "lon": (b["minlon"] + b["maxlon"]) / 2}
             pois.append({"kind": kind, "name": t.get("name", ""), "source": "OpenStreetMap",

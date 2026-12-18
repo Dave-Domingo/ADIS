@@ -3,7 +3,7 @@
 Input: an obstacles CSV in the consolidation export schema (obstacle_id, passability, status,
 network_cost_factor, lon, lat, ...), e.g. pipeline exports/eoc_active.csv or the simulated scenario.
 Output: <net_dir>/obstacles_snapped.csv = input + road_segment_id, snap_distance_m, network_included,
-network_factor. Included = status in {active, verified} and snapped within --max-snap metres.
+network_factor. Included = status in {active, verified} and snapped within --max-snap meters.
 network_factor: 0 = segment closed (blocked), >1 = travel time multiplied (partial), per §2.2.
 
 Usage:  cv/.venv/Scripts/python.exe network/snap_obstacles.py data/network/panama_city <obstacles.csv> [--max-snap 25]
@@ -21,7 +21,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("net_dir")
     ap.add_argument("obstacles_csv")
-    ap.add_argument("--max-snap", type=float, default=25.0, help="Metres; farther obstacles are not on this network")
+    ap.add_argument("--max-snap", type=float, default=25.0, help="Meters; farther obstacles are not on this network")
     args = ap.parse_args()
 
     segs = gpd.read_file(f"{args.net_dir}/links.geojson")

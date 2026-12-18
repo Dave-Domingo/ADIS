@@ -23,7 +23,7 @@ Impact card on the clearing-order badges and obstacles (Run Feature Action tool,
 routes, facilities in reach, what was detected, response impact, and the drone photo crop; also set as map tips.
 Print layout "COP briefing" (A3) for a one-page export. Paths are relative, so the folder can move to any laptop.
 
-Run with QGIS's Python, from the "SAS Hackathon" folder, after gis/aftermath_flights.py, gis/eoc_demo.py reset
+Run with QGIS's Python, from the repo root, after gis/aftermath_flights.py, gis/eoc_demo.py reset
 and gis/make_cop_scenario.py:
   "C:\\Program Files\\QGIS 3.44.15\\bin\\python-qgis-ltr.bat" gis/make_qgis_project.py
 """

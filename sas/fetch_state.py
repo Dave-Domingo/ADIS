@@ -1,7 +1,7 @@
 """Download the obstacle state the SAS batch saved to My Folder (adis_state.gpkg), so the field laptop continues from
 the same state offline: same obstacles, same IDs, same audit trail.
 
-Run from the "SAS Hackathon" folder:  cv/.venv/Scripts/python.exe sas/fetch_state.py [out.gpkg]
+Run from the repo root:  cv/.venv/Scripts/python.exe sas/fetch_state.py [out.gpkg]
 """
 
 import http.cookiejar
