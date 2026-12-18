@@ -1,114 +1,64 @@
-# How we trained the obstacle model (plain-language explainer)
+# How the obstacle model was trained
 
-> **Working document from the hackathon (October 2026).** It is kept as written, apart from removed addresses and paths. It records plans as they stood at the time, and some planned parts were never built. For example, scoring in SAS Event Stream Processing was planned and later replaced by a batch run. The [README](../README.md) describes the finished system.
+> **Working document from the hackathon (October 2026).** Addresses and paths were removed, and the wording was edited for readability after the event. Facts, numbers and decisions are unchanged. It records plans as they stood at the time, and some planned parts were never built. For example, scoring in SAS Event Stream Processing was planned and later replaced by a batch run. The [README](../README.md) describes the finished system.
 
-## 30-second version
+This is a plain-language account of how the road-blockage model was trained and tested. The full technical record is in [`ml_plan.md`](ml_plan.md).
 
-> We fine-tuned a **SegFormer-B2** segmentation model, a modern vision transformer, to label every pixel
-> of a drone image as one of 11 classes, including **"road blocked"**. We started from a model NVIDIA had
-> already trained on street scenes (transfer learning), then trained it for 40 passes over
-> **3,595 hand-labelled post-hurricane drone images** (RescueNet). Because blocked roads are rare (1.6% of
-> pixels), we deliberately showed the model more blockage examples and penalised missed blockages.
-> We validated every pass on held-out images, picked the best version by a deployment-relevant score, and
-> benchmark it against an existing public model on 60 test images it never saw.
+## Summary
 
-## The pieces, one at a time
+We fine-tuned a **SegFormer-B2** segmentation model, a type of vision transformer. It labels every pixel of a drone image as one of 11 classes, including **road blocked**. Training started from a model NVIDIA had already trained on street scenes, which is called transfer learning. It then ran for 40 passes over **3,595 hand-labeled drone images** taken after a hurricane (RescueNet).
+
+Blocked roads are rare, at 1.6% of pixels. To compensate, training showed the model extra blockage examples and penalized missed blockages more heavily. Every pass was scored on held-out images, and the best version was picked by the score that matters once the model is deployed. The final comparison was against an existing public model, on 60 test images neither model had seen.
+
+## The pieces
 
 | Question | Answer |
 |---|---|
-| **What does the model do?** | *Semantic segmentation*: for every pixel, it picks one of 11 classes (background, water, 4 building-damage levels, vehicle, road-clear, **road-blocked**, tree, pool). Blobs of "road-blocked" pixels become obstacle reports. |
-| **Which model?** | SegFormer-B2: a transformer-based segmentation network, 27.4M parameters (~110 MB). Chosen for a good accuracy/size trade-off and because it must fit SAS ESP's 4 GB GPU and Viya upload limits. |
-| **Where did it start?** | **Transfer learning.** NVIDIA's public SegFormer-B2 already trained on Cityscapes (street photos at 1024 px: roads, cars, buildings, vegetation). We replaced its 19-class output layer with our 11 classes and retrained everything. It is like hiring someone who already knows roads and teaching them disaster damage. |
-| **What data?** | RescueNet: drone images after Hurricane Michael with pixel-level labels drawn by people (public domain, CC0). Train 3,595 images / validation 449 / test 450, kept strictly separate (verified: zero overlap). |
-| **How does one training step work?** | (1) Cut a 1024×1024 crop from a full-resolution image. (2) Model predicts a class per pixel. (3) Compare with the human label; the mismatch is the **loss**. (4) Nudge all 27M weights slightly to reduce the loss (gradient descent, AdamW optimizer). Repeat ~18,000 times (8 crops per step). |
-| **What's an epoch?** | One pass of 3,595 crops (≈ one per training image). We ran 40 epochs: 5.3 hours on an RTX 5070 Ti. |
-| **How did we handle the rare class?** | Two levers: **(a) crop sampling.** Half the crops are centred on a blockage (random crops would contain one only 6% of the time). **(b) A 3× penalty** on missed blockage pixels. Together these over-did it early (too many false alarms), which we caught and corrected (below). |
-| **What else helps it generalize?** | Random flips and 90° rotations (top-down imagery has no "up"), small zoom changes (different flight altitudes), mild colour/brightness changes and blur (different cameras, weather, orthophoto resampling). Images are never shrunk: scale matters (the model failed at 5 cm/pixel and worked at 2 cm/pixel). |
-| **How do we know it's learning, not memorizing?** | After every epoch it is scored on **163 validation images it never trains on** (63 with blockages, 100 without, so false alarms count). Training loss fell 1.30 → 0.36 while validation scores rose (blocked-road IoU 0.17 → 0.46; mean IoU 0.31 → 0.56). |
-| **How is the final version picked?** | Ten checkpoints were kept. Each is re-scored with a **decision threshold** ("how sure must the model be before calling a road blocked?"), and we pick the best checkpoint + threshold. The threshold is then built into the exported model file. |
-| **How is it judged?** | Gate: beat the public baseline on the full 449-image validation set without degrading roads or vehicles. Final claim: **before/after on 60 untouched test images** with confidence intervals, plus our own drone orthophoto (Brighton Beach). |
+| **What does the model do?** | *Semantic segmentation*. For every pixel, it picks one of 11 classes (background, water, 4 building-damage levels, vehicle, road-clear, **road-blocked**, tree, pool). Groups of road-blocked pixels become obstacle reports. |
+| **Which model?** | SegFormer-B2, a transformer-based segmentation network with 27.4M parameters (about 110 MB). It was chosen for its balance of accuracy and size. It also had to fit SAS ESP's 4 GB GPU and the Viya upload limits. |
+| **Where did it start?** | NVIDIA's public SegFormer-B2, already trained on Cityscapes. Cityscapes is a set of 1024 px street photos showing roads, cars, buildings and vegetation. We replaced its 19-class output layer with our 11 classes and retrained the whole network. The model already knew roads and had to learn disaster damage. |
+| **What data?** | RescueNet, a public-domain (CC0) set of drone images taken after Hurricane Michael, with pixel-level labels drawn by people. It has 3,595 training images, 449 validation images and 450 test images. The three sets were checked and have zero overlap. |
+| **How does one training step work?** | The step cuts a 1024×1024 crop from a full-resolution image. The model predicts a class for each pixel. The prediction is compared with the human label, and the mismatch is called the **loss**. All 27M weights are then adjusted slightly to reduce the loss, using gradient descent with the AdamW optimizer. Each step uses 8 crops, and training repeated this about 18,000 times. |
+| **What's an epoch?** | One pass of 3,595 crops, about one per training image. The first run was 40 epochs and took 5.3 hours on an RTX 5070 Ti. |
+| **How was the rare class handled?** | Two ways. **Crop sampling** centered half the crops on a blockage. Random crops would contain one only 6% of the time. **A 3× penalty** applied to missed blockage pixels. Together these went too far at first and caused too many false alarms. Later runs corrected this (see below). |
+| **What else helps it generalize?** | Random flips and 90° rotations, because top-down images have no fixed "up". Small zoom changes, for different flight heights. Mild color and brightness changes and blur, for different cameras, weather and orthophoto resampling. Images are never shrunk, because scale matters. In early tests, detection failed at 5 cm per pixel and worked at 2 cm per pixel. |
+| **How do we know it learned instead of memorizing?** | After every epoch it was scored on **163 validation images it never trained on**. 63 of them contain blockages and 100 don't, so false alarms count. Training loss fell from 1.30 to 0.36 while validation scores rose. Blocked-road IoU went from 0.17 to 0.46, and mean IoU from 0.31 to 0.56. |
+| **How was the final version picked?** | Ten checkpoints were kept. Each was re-scored with a **decision threshold**, which sets how sure the model must be before it calls a road blocked. The best checkpoint and threshold pair won. The threshold is built into the exported model file. |
+| **How was it judged?** | The gate was to beat the public baseline on the full 449-image validation set without getting worse on roads or vehicles. The final claim would be a before and after comparison on 60 untouched test images, with confidence intervals. The plan also included a check on the team's own drone orthophoto of Brighton Beach. |
 
-## Key metric, in one sentence
+## The key metric
 
-**IoU (intersection over union)**: of all pixels that are *either* labelled blocked *or* predicted blocked, the
-share where both agree. 1.0 = perfect outline, 0 = no overlap. We also report **precision** (of what we flag,
-how much is real: the false-alarm side) and **recall** (of real blockages, how much we find: the miss side).
+**IoU (intersection over union)** looks at every pixel that is labeled blocked, predicted blocked, or both. It is the share of those pixels where label and prediction agree. A score of 1.0 is a perfect outline, and 0 means no overlap.
 
-## What we learned along the way (good for Q&A)
+We also report two other measures. **Precision** is the share of flagged pixels that are truly blocked, which reflects false alarms. **Recall** is the share of truly blocked pixels the model finds, which reflects misses.
 
-1. **A model trained on ground-level photos can't see from above.** The stock object detector found 0 of 6
-   cars in our orthophoto, so we needed aerial training data.
-2. **Resolution matters more than expected.** The same model found 5 of 6 cars at 2 cm/pixel and none at 5 cm.
-3. **Rare classes need care, and you can overdo it.** Our first settings made the model flag too much.
-   A diagnostic (calibration check) and a controlled pilot run (1× vs 3× penalty) showed the penalty only
-   shifted *how eagerly* it says "blocked", not *how well* it recognizes blockages. So we fixed it with a
-   threshold instead of retraining from scratch, saving GPU time.
-4. **Pick models by the score that matters in deployment.** The raw score swung epoch to epoch; selecting
-   by the threshold-adjusted score avoided stopping early on a lucky number.
+## What we learned
 
-## The story so far, in plain language (for when you have to explain it)
+1. **A model trained on ground-level photos can't see from above.** The stock object detector found 0 of 6 cars in our orthophoto. Aerial training data was needed.
+2. **Resolution matters more than expected.** The same model found 5 of 6 cars at 2 cm per pixel and none at 5 cm.
+3. **Rare classes need care, and the correction can overshoot.** Our first settings made the model flag too much. A calibration check and a controlled pilot run compared a 1× and a 3× penalty. The penalty changed how readily the model called a pixel blocked, and left its ability to recognize blockages about the same. A threshold could therefore fix it without retraining from scratch, which saved GPU time.
+4. **Pick models by the score that matters in deployment.** The raw score swung from epoch to epoch. Selecting by the threshold-adjusted score kept a lucky epoch from being picked too early.
 
-**1. First training run (Oct 14, 5.3 GPU hours, 40 passes).** We taught the model using lots of blockage
-examples, because blockages are rare. It learned to find blockages well, finding *more* of them than the
-public model we compare against.
+## The training runs in order
 
-**2. It over-learned that lesson.** Because half of what it practised on contained blockages, it came to
-believe blockages are common. On our quick check set (mostly blockage scenes) it looked about as good as
-the public model. On the **full** check set, which is mostly normal scenes like the real world, it raised
-false alarms on **1 in 4 clean scenes** versus **1 in 7** for the public model. So it **did not pass our
-quality gate.** Its score was 0.34–0.36 against the target 0.39.
+**1. First run (Oct 14, 5.3 GPU hours, 40 passes).** Training used many blockage examples, because blockages are rare. The model learned to find blockages well. It found more of them than the public model used for comparison.
 
-**3. Why that is a useful failure.** It showed us two things: (a) we must judge the model on scenes in their
-real proportions, not a blockage-heavy sample, and (b) the model needs to practise on the *confusing*
-cases, such as debris fields near destroyed houses that are **not** on a road. It was also weaker on
-vehicles (0.63 vs 0.73), which got less practice time.
+**2. It overcorrected.** Half of its practice crops contained blockages, so it learned to expect them too often. On the quick check set, which was mostly blockage scenes, it scored about the same as the public model. The **full** check set is mostly normal scenes, like the real world. There it raised false alarms on **1 in 4 clean scenes**, against **1 in 7** for the public model. Its score was 0.34 to 0.36 against the target of 0.39, so it **failed the quality gate.**
 
-**4. The fix: a short "refresher" training run (run 1b, Oct 15).** Instead of starting over, we take the
-trained model and give it a different practice mix: fewer blockage examples (20%), more vehicles (20%),
-and **40% "trick" examples**, damaged scenes with **no** blocked road, so it learns what *not* to flag.
-It learns gently (small adjustments), for 12 passes, and is now graded every pass on the full,
-realistic check set.
+**3. What the failure showed.** First, the model has to be judged on scenes in their natural proportions instead of a blockage-heavy sample. Second, it needs practice on the confusing cases, such as debris fields beside destroyed houses that are **not** on a road. It was also weaker on vehicles (0.63 against 0.73), which had less practice time.
 
-**5. How we'll know it worked.** It must beat the public model's score on the full check set without
-getting worse on clear roads or vehicles. Only then do we run the **final exam**: 60 test images that no
-version of our model has ever seen, comparing before vs after.
+**4. A short follow-up run (run 1b, Oct 15).** This run continued from the trained model with a different practice mix. Blockage examples dropped to 20%, and vehicles made up another 20%. The remaining **40% were damaged scenes with no blocked road**, so the model could learn what not to flag. The learning rate was low and the run lasted 12 passes. Every pass was scored on the full check set.
 
-**6. What the refresher did (Oct 15, 2.5 GPU hours).** It fixed the over-eagerness: false alarms on clean
-scenes dropped, and it can now be tuned to raise **exactly as many false alarms as the public model**.
-But at that same false-alarm level, it **finds fewer real blockages** (about 50% vs 63%). Its overall score
-settled at **0.36 vs the public model's 0.39**, so it still doesn't pass our gate. Two quite different
-training recipes both topping out at 0.36 points to **model size**: ours has 27 million parameters, the
-public model 64 million. The model has learned *when* to speak up; the remaining gap is in *how much it can see*.
+**5. The test it had to pass.** It had to beat the public model's score on the full check set without getting worse on clear roads or vehicles. Only then would the **final test** run, on 60 test images that no version of our model had seen.
 
-**7. Testing the size explanation (Oct 15).** A statistical check confirmed the 0.03 gap is real, not luck.
-So we're training a **bigger model (64 million parameters, the same size as the public model)** with everything
-we learned baked in from the start: a balanced practice mix, no extra penalty, and grading on realistic
-scenes. It runs about 9.5 hours. If it closes the gap, model size was the bottleneck. If it doesn't, the limit
-is the training data itself, and the smaller, faster model stays our pick.
+**6. Result of the follow-up run (Oct 15, 2.5 GPU hours).** False alarms on clean scenes dropped. The model could now be tuned to raise **exactly as many false alarms as the public model**. At that setting it **found fewer real blockages**, about 50% against 63%. Its overall score settled at **0.36, against 0.39** for the public model, so it still failed the gate. Two different training recipes had both stopped at 0.36. That pointed to **model size**, since ours has 27 million parameters and the public model has 64 million. The run fixed how readily the model flagged blockages. The remaining gap appeared to come from model capacity.
 
-**8. The bigger model didn't help (Oct 15, 7.5 GPU hours).** The 64-million-parameter version, trained with
-everything we'd learned, scored **0.34**, statistically the same as our smaller model (0.36) and still below the
-public model (0.39). So **size wasn't the bottleneck**. We keep the smaller model: it's equally good, under half
-the size, and faster to run in SAS. Since three different recipes and two model sizes all land around 0.35, the
-public model's edge likely comes from how it was trained (or from having seen our check images). The final,
-fair comparison is on the 60 test images neither model has seen.
+**7. Testing the size explanation (Oct 15).** A statistical check showed the 0.03 gap was unlikely to be chance. The next step was a **larger model with 64 million parameters**, the same size as the public model. It used everything learned so far from the start, with a balanced practice mix, no extra penalty and scoring on realistic scenes. The run was planned at about 9.5 hours. If it closed the gap, model size was the bottleneck. If not, the limit was the training data, and the smaller, faster model would stay.
 
-**9. The final exam (Oct 17).** On **60 test images that our models never saw**, the champion **caught 81%
-of blocked-road areas vs 70% for the public model**, and **wrongly called a blocked road "clear" less often**
-(8.7% vs 12.5%, the most dangerous mistake for an EOC). The trade-off: it raises more false alarms on heavily
-damaged scenes (6 of 10 vs 2 of 10), which in our design go to a human reviewer rather than straight onto the
-map. It's weaker on vehicles and clear roads, and it's **less than half the size** (55 MB vs 257 MB), so it fits
-SAS's upload limits and runs faster. With only 60 test images the lead is a trend, not a statistical proof.
+**8. The larger model didn't help (Oct 15, 7.5 GPU hours).** It scored **0.34**. That is statistically the same as the smaller model (0.36) and still below the public model (0.39). **Model size was not the bottleneck.** We kept the smaller model, because it scored as well, is under half the size, and runs faster in SAS. Three recipes and two model sizes all landed around 0.35. The public model's edge may come from how it was trained, or from having seen our check images during its own training. The fair comparison is the 60 test images neither model had seen.
 
-**Demo one-liner:** *"On images it had never seen, our model caught 81% of road blockages versus 70% for a
-public model twice its size, and was less likely to call a blocked road clear."*
-
-**One-liner:** *"Our first model was over-eager. It found more blockages than the benchmark but cried wolf
-too often on normal scenes. We diagnosed why, and retrained it on the hard 'look-alike' cases so it
-learns what not to flag."*
+**9. The final test (Oct 17).** On **60 test images our models never saw**, the chosen model **found 81% of blocked-road areas**, against 70% for the public model. It also **called a blocked road clear less often**, at 8.7% against 12.5%. For an EOC this is the most dangerous mistake. In return, it raised more false alarms on heavily damaged scenes, 6 of 10 against 2 of 10. In the ADIS design those go to a human reviewer before reaching the map. It is weaker on vehicles and clear roads. It is **less than half the size** of the public model (55 MB against 257 MB), so it fits SAS's upload limits and runs faster. With only 60 test images, the lead is not statistically proven.
 
 ## Reproducibility
 
-Every run stores its full settings, a copy of the training code, per-epoch metrics, and SHA-256 fingerprints
-(`cv/runs/<run>/`). Data downloads are checksum-verified. Code and results are versioned in the team's
-private GitHub repo. Details: `docs/ml_plan.md`.
+Every run stores its full settings, a copy of the training code, per-epoch metrics and SHA-256 fingerprints, in `cv/runs/<run>/`. Data downloads are checked against MD5 checksums. Code and results are in this repository. Details are in [`ml_plan.md`](ml_plan.md).
