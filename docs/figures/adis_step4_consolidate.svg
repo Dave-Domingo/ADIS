@@ -25,7 +25,7 @@ text { font-family: "Segoe UI", Inter, Helvetica, Arial, sans-serif; fill: #1F29
 <text x="1400" y="252" class="lab">OUTPUTS</text>
 <rect class="in" x="80" y="402" width="460" height="110" rx="14"/>
 <text x="104" y="444" class="t">New reports + coverage</text>
-<text x="104" y="472" class="s">From step 3; the same format future voice, text and</text>
+<text x="104" y="472" class="s">From step 3 · the same format future voice, text and</text>
 <text x="104" y="496" class="s">sensor channels will use</text>
 <rect class="in" x="80" y="530" width="460" height="110" rx="14"/>
 <text x="104" y="572" class="t">Reviewer decisions</text>
@@ -33,7 +33,7 @@ text { font-family: "Segoe UI", Inter, Helvetica, Arial, sans-serif; fill: #1F29
 <text x="104" y="624" class="s">review panel</text>
 <rect class="in" x="80" y="658" width="460" height="110" rx="14"/>
 <text x="104" y="700" class="t">Ledger</text>
-<text x="104" y="728" class="s">Every flight and decision recorded once; the same on</text>
+<text x="104" y="728" class="s">Every flight and decision recorded once · the same on</text>
 <text x="104" y="752" class="s">the laptop and in SAS</text>
 <rect class="pr" x="660" y="270" width="620" height="86" rx="14"/>
 <circle cx="690" cy="304" r="15" fill="#2563EB"/><text x="690" y="310" text-anchor="middle" style="font-size:16px;font-weight:700;fill:#FFFFFF">1</text>
@@ -50,7 +50,7 @@ text { font-family: "Segoe UI", Inter, Helvetica, Arial, sans-serif; fill: #1F29
 <rect class="pr" x="660" y="582" width="620" height="86" rx="14"/>
 <circle cx="690" cy="616" r="15" fill="#2563EB"/><text x="690" y="622" text-anchor="middle" style="font-size:16px;font-weight:700;fill:#FFFFFF">4</text>
 <text x="718" y="624" class="t">Update confidence</text>
-<text x="718" y="652" class="s">Combined across sightings; fades as evidence ages</text>
+<text x="718" y="652" class="s">Combined across sightings · fades as evidence ages</text>
 <rect class="pr" x="660" y="686" width="620" height="86" rx="14"/>
 <circle cx="690" cy="720" r="15" fill="#2563EB"/><text x="690" y="726" text-anchor="middle" style="font-size:16px;font-weight:700;fill:#FFFFFF">5</text>
 <text x="718" y="728" class="t">Set status</text>
@@ -58,12 +58,12 @@ text { font-family: "Segoe UI", Inter, Helvetica, Arial, sans-serif; fill: #1F29
 <rect class="pr" x="660" y="790" width="620" height="110" rx="14"/>
 <circle cx="690" cy="824" r="15" fill="#2563EB"/><text x="690" y="830" text-anchor="middle" style="font-size:16px;font-weight:700;fill:#FFFFFF">6</text>
 <text x="718" y="832" class="t">Clear and expire</text>
-<text x="718" y="860" class="s">A clean later pass closes it; stale ones expire; safety-critical never</text>
-<text x="718" y="884" class="s">auto-closed</text>
+<text x="718" y="860" class="s">A clean later pass closes it · stale ones expire · safety-critical</text>
+<text x="718" y="884" class="s">never auto-closed</text>
 <rect class="out" x="1400" y="426" width="440" height="110" rx="14"/>
 <text x="1424" y="468" class="t">Obstacle table</text>
-<text x="1424" y="496" class="s">One record per obstacle, always current; identical</text>
-<text x="1424" y="520" class="s">offline and online</text>
+<text x="1424" y="496" class="s">One record per obstacle, always current ·</text>
+<text x="1424" y="520" class="s">identical offline and online</text>
 <rect class="out" x="1400" y="554" width="440" height="86" rx="14"/>
 <text x="1424" y="596" class="t">Review queue</text>
 <text x="1424" y="624" class="s">Uncertain obstacles for a human decision</text>
@@ -78,5 +78,5 @@ text { font-family: "Segoe UI", Inter, Helvetica, Arial, sans-serif; fill: #1F29
 <path class="ln" d="M1280 579 H 1340 V 701 H 1392" marker-end="url(#a)"/>
 <line x1="80" y1="944" x2="1840" y2="944" stroke="#E4E7EB" stroke-width="2"/>
 <text x="80" y="986" class="s"><tspan style="font-weight:600;fill:#1F2933">Offline:</tspan> Field laptop: ADIS Python</text>
-<text x="80" y="1020" class="s"><tspan style="font-weight:600;fill:#1F2933">Connected:</tspan> ADIS process batch: SAS Cloud Analytic Services (gateway action set); obstacle tables in CAS; ledger synced through SAS Viya content</text>
+<text x="80" y="1020" class="s"><tspan style="font-weight:600;fill:#1F2933">Connected:</tspan> ADIS process batch: SAS Cloud Analytic Services (gateway action set) · obstacle tables in CAS · ledger synced through SAS Viya content</text>
 </svg>

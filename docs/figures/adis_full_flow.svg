@@ -178,7 +178,7 @@ text { font-family: "Segoe UI", Inter, Helvetica, Arial, sans-serif; fill: #1F29
 <rect class="s1-pr" x="660" y="390" width="620" height="110" rx="14"/>
 <circle cx="690" cy="424" r="15" fill="#2563EB"/><text x="690" y="430" text-anchor="middle" style="font-size:16px;font-weight:700;fill:#FFFFFF">1</text>
 <text x="718" y="432" class="s1-t">Drop in the inbox</text>
-<text x="718" y="460" class="s1-s">The folder picks the lane (fast or survey); photos whose scale can't</text>
+<text x="718" y="460" class="s1-s">The folder picks the lane (fast or survey) · photos whose scale can't</text>
 <text x="718" y="484" class="s1-s">be measured are set aside</text>
 <rect class="s1-pr" x="660" y="518" width="282" height="158" rx="14"/>
 <circle cx="690" cy="552" r="15" fill="#2563EB"/><text x="690" y="558" text-anchor="middle" style="font-size:15px;font-weight:700;fill:#FFFFFF">2a</text>
@@ -322,11 +322,11 @@ text { font-family: "Segoe UI", Inter, Helvetica, Arial, sans-serif; fill: #1F29
 <rect class="s3-pr" x="660" y="490" width="620" height="86" rx="14"/>
 <circle cx="690" cy="524" r="15" fill="#2563EB"/><text x="690" y="530" text-anchor="middle" style="font-size:16px;font-weight:700;fill:#FFFFFF">2</text>
 <text x="718" y="532" class="s3-t">Outline and measure</text>
-<text x="718" y="560" class="s3-s">Footprint polygon + point; size in m² from the image scale</text>
+<text x="718" y="560" class="s3-s">Footprint polygon + point · size in m² from the image scale</text>
 <rect class="s3-pr" x="660" y="594" width="620" height="86" rx="14"/>
 <circle cx="690" cy="628" r="15" fill="#2563EB"/><text x="690" y="634" text-anchor="middle" style="font-size:16px;font-weight:700;fill:#FFFFFF">3</text>
 <text x="718" y="636" class="s3-t">Keep road obstacles</text>
-<text x="718" y="664" class="s3-s">Within 5 m of a drivable road; parking lots and footpaths dropped</text>
+<text x="718" y="664" class="s3-s">Within 5 m of a drivable road · parking lots and footpaths dropped</text>
 <rect class="s3-pr" x="660" y="698" width="620" height="86" rx="14"/>
 <circle cx="690" cy="732" r="15" fill="#2563EB"/><text x="690" y="738" text-anchor="middle" style="font-size:16px;font-weight:700;fill:#FFFFFF">4</text>
 <text x="718" y="740" class="s3-t">Attach evidence</text>
@@ -336,7 +336,7 @@ text { font-family: "Segoe UI", Inter, Helvetica, Arial, sans-serif; fill: #1F29
 <text x="1424" y="496" class="s3-s">One per obstacle: point + footprint + evidence</text>
 <rect class="s3-out" x="1400" y="530" width="440" height="110" rx="14"/>
 <text x="1424" y="572" class="s3-t">Coverage area</text>
-<text x="1424" y="600" class="s3-s">Where the flight looked; a clean pass clears old</text>
+<text x="1424" y="600" class="s3-s">Where the flight looked · a clean pass clears old</text>
 <text x="1424" y="624" class="s3-s">ones</text>
 <rect class="s3-out" x="1400" y="658" width="440" height="86" rx="14"/>
 <text x="1424" y="700" class="s3-t">Filtered-out features</text>
@@ -379,7 +379,7 @@ text { font-family: "Segoe UI", Inter, Helvetica, Arial, sans-serif; fill: #1F29
 <text x="1400" y="252" class="s4-lab">OUTPUTS</text>
 <rect class="s4-in" x="80" y="402" width="460" height="110" rx="14"/>
 <text x="104" y="444" class="s4-t">New reports + coverage</text>
-<text x="104" y="472" class="s4-s">From step 3; the same format future voice, text and</text>
+<text x="104" y="472" class="s4-s">From step 3 · the same format future voice, text and</text>
 <text x="104" y="496" class="s4-s">sensor channels will use</text>
 <rect class="s4-in" x="80" y="530" width="460" height="110" rx="14"/>
 <text x="104" y="572" class="s4-t">Reviewer decisions</text>
@@ -387,7 +387,7 @@ text { font-family: "Segoe UI", Inter, Helvetica, Arial, sans-serif; fill: #1F29
 <text x="104" y="624" class="s4-s">review panel</text>
 <rect class="s4-in" x="80" y="658" width="460" height="110" rx="14"/>
 <text x="104" y="700" class="s4-t">Ledger</text>
-<text x="104" y="728" class="s4-s">Every flight and decision recorded once; the same on</text>
+<text x="104" y="728" class="s4-s">Every flight and decision recorded once · the same on</text>
 <text x="104" y="752" class="s4-s">the laptop and in SAS</text>
 <rect class="s4-pr" x="660" y="270" width="620" height="86" rx="14"/>
 <circle cx="690" cy="304" r="15" fill="#2563EB"/><text x="690" y="310" text-anchor="middle" style="font-size:16px;font-weight:700;fill:#FFFFFF">1</text>
@@ -404,7 +404,7 @@ text { font-family: "Segoe UI", Inter, Helvetica, Arial, sans-serif; fill: #1F29
 <rect class="s4-pr" x="660" y="582" width="620" height="86" rx="14"/>
 <circle cx="690" cy="616" r="15" fill="#2563EB"/><text x="690" y="622" text-anchor="middle" style="font-size:16px;font-weight:700;fill:#FFFFFF">4</text>
 <text x="718" y="624" class="s4-t">Update confidence</text>
-<text x="718" y="652" class="s4-s">Combined across sightings; fades as evidence ages</text>
+<text x="718" y="652" class="s4-s">Combined across sightings · fades as evidence ages</text>
 <rect class="s4-pr" x="660" y="686" width="620" height="86" rx="14"/>
 <circle cx="690" cy="720" r="15" fill="#2563EB"/><text x="690" y="726" text-anchor="middle" style="font-size:16px;font-weight:700;fill:#FFFFFF">5</text>
 <text x="718" y="728" class="s4-t">Set status</text>
@@ -412,12 +412,12 @@ text { font-family: "Segoe UI", Inter, Helvetica, Arial, sans-serif; fill: #1F29
 <rect class="s4-pr" x="660" y="790" width="620" height="110" rx="14"/>
 <circle cx="690" cy="824" r="15" fill="#2563EB"/><text x="690" y="830" text-anchor="middle" style="font-size:16px;font-weight:700;fill:#FFFFFF">6</text>
 <text x="718" y="832" class="s4-t">Clear and expire</text>
-<text x="718" y="860" class="s4-s">A clean later pass closes it; stale ones expire; safety-critical never</text>
-<text x="718" y="884" class="s4-s">auto-closed</text>
+<text x="718" y="860" class="s4-s">A clean later pass closes it · stale ones expire · safety-critical</text>
+<text x="718" y="884" class="s4-s">never auto-closed</text>
 <rect class="s4-out" x="1400" y="426" width="440" height="110" rx="14"/>
 <text x="1424" y="468" class="s4-t">Obstacle table</text>
-<text x="1424" y="496" class="s4-s">One record per obstacle, always current; identical</text>
-<text x="1424" y="520" class="s4-s">offline and online</text>
+<text x="1424" y="496" class="s4-s">One record per obstacle, always current ·</text>
+<text x="1424" y="520" class="s4-s">identical offline and online</text>
 <rect class="s4-out" x="1400" y="554" width="440" height="86" rx="14"/>
 <text x="1424" y="596" class="s4-t">Review queue</text>
 <text x="1424" y="624" class="s4-s">Uncertain obstacles for a human decision</text>
@@ -432,7 +432,7 @@ text { font-family: "Segoe UI", Inter, Helvetica, Arial, sans-serif; fill: #1F29
 <path class="s4-ln" d="M1280 579 H 1340 V 701 H 1392" marker-end="url(#s4-a)"/>
 <line x1="80" y1="944" x2="1840" y2="944" stroke="#E4E7EB" stroke-width="2"/>
 <text x="80" y="986" class="s4-s"><tspan style="font-weight:600;fill:#1F2933">Offline:</tspan> Field laptop: ADIS Python</text>
-<text x="80" y="1020" class="s4-s"><tspan style="font-weight:600;fill:#1F2933">Connected:</tspan> ADIS process batch: SAS Cloud Analytic Services (gateway action set); obstacle tables in CAS; ledger synced through SAS Viya content</text>
+<text x="80" y="1020" class="s4-s"><tspan style="font-weight:600;fill:#1F2933">Connected:</tspan> ADIS process batch: SAS Cloud Analytic Services (gateway action set) · obstacle tables in CAS · ledger synced through SAS Viya content</text>
 </g>
 <rect x="0" y="6000" width="1920" height="150" fill="#F1F4F8"/><line x1="960.0" y1="6014" x2="960.0" y2="6132" stroke="#2563EB" stroke-width="4" marker-end="url(#flow-a)"/><text x="990.0" y="6062" style="font-size:18px;font-weight:700;fill:#2563EB;letter-spacing:2px">INTO STEP 5</text><text x="990.0" y="6094" style="font-size:24px;fill:#1F2933">Obstacle table + review queue (reviewer decisions come back to step 4)</text>
 <g transform="translate(0 6150)">
@@ -478,14 +478,14 @@ text { font-family: "Segoe UI", Inter, Helvetica, Arial, sans-serif; fill: #1F29
 <rect class="s5-pr" x="660" y="658" width="620" height="86" rx="14"/>
 <circle cx="690" cy="692" r="15" fill="#2563EB"/><text x="690" y="698" text-anchor="middle" style="font-size:16px;font-weight:700;fill:#FFFFFF">3</text>
 <text x="718" y="700" class="s5-t">Publish</text>
-<text x="718" y="728" class="s5-s">SAS Cloud Analytic Services table; files the GIS reloads on its own</text>
+<text x="718" y="728" class="s5-s">SAS Cloud Analytic Services table · files the GIS reloads on its own</text>
 <rect class="s5-out" x="1400" y="402" width="440" height="110" rx="14"/>
 <text x="1424" y="444" class="s5-t">EOC map</text>
-<text x="1424" y="472" class="s5-s">SAS Visual Analytics (connected); QGIS or ArcGIS</text>
+<text x="1424" y="472" class="s5-s">SAS Visual Analytics (connected) · QGIS or ArcGIS</text>
 <text x="1424" y="496" class="s5-s">(offline)</text>
 <rect class="s5-out" x="1400" y="530" width="440" height="110" rx="14"/>
 <text x="1424" y="572" class="s5-t">Review panel</text>
-<text x="1424" y="600" class="s5-s">In QGIS: a list to verify, reject or correct;</text>
+<text x="1424" y="600" class="s5-s">In QGIS: a list to verify, reject or correct ·</text>
 <text x="1424" y="624" class="s5-s">decisions return to step 4</text>
 <rect class="s5-out" x="1400" y="658" width="440" height="110" rx="14"/>
 <text x="1424" y="700" class="s5-t">Shared obstacle table</text>
@@ -543,7 +543,7 @@ text { font-family: "Segoe UI", Inter, Helvetica, Arial, sans-serif; fill: #1F29
 <rect class="s6-pr" x="660" y="438" width="620" height="86" rx="14"/>
 <circle cx="690" cy="472" r="15" fill="#2563EB"/><text x="690" y="478" text-anchor="middle" style="font-size:16px;font-weight:700;fill:#FFFFFF">2</text>
 <text x="718" y="480" class="s6-t">Apply obstacles</text>
-<text x="718" y="508" class="s6-s">Blocked segments closed; partly blocked ones slowed 3×</text>
+<text x="718" y="508" class="s6-s">Blocked segments closed · partly blocked ones slowed 3×</text>
 <rect class="s6-pr" x="660" y="542" width="620" height="86" rx="14"/>
 <circle cx="690" cy="576" r="15" fill="#2563EB"/><text x="690" y="582" text-anchor="middle" style="font-size:16px;font-weight:700;fill:#FFFFFF">3</text>
 <text x="718" y="584" class="s6-t">Measure response</text>

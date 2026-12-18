@@ -41,14 +41,14 @@ text { font-family: "Segoe UI", Inter, Helvetica, Arial, sans-serif; fill: #1F29
 <rect class="pr" x="660" y="658" width="620" height="86" rx="14"/>
 <circle cx="690" cy="692" r="15" fill="#2563EB"/><text x="690" y="698" text-anchor="middle" style="font-size:16px;font-weight:700;fill:#FFFFFF">3</text>
 <text x="718" y="700" class="t">Publish</text>
-<text x="718" y="728" class="s">SAS Cloud Analytic Services table; files the GIS reloads on its own</text>
+<text x="718" y="728" class="s">SAS Cloud Analytic Services table · files the GIS reloads on its own</text>
 <rect class="out" x="1400" y="402" width="440" height="110" rx="14"/>
 <text x="1424" y="444" class="t">EOC map</text>
-<text x="1424" y="472" class="s">SAS Visual Analytics (connected); QGIS or ArcGIS</text>
+<text x="1424" y="472" class="s">SAS Visual Analytics (connected) · QGIS or ArcGIS</text>
 <text x="1424" y="496" class="s">(offline)</text>
 <rect class="out" x="1400" y="530" width="440" height="110" rx="14"/>
 <text x="1424" y="572" class="t">Review panel</text>
-<text x="1424" y="600" class="s">In QGIS: a list to verify, reject or correct;</text>
+<text x="1424" y="600" class="s">In QGIS: a list to verify, reject or correct ·</text>
 <text x="1424" y="624" class="s">decisions return to step 4</text>
 <rect class="out" x="1400" y="658" width="440" height="110" rx="14"/>
 <text x="1424" y="700" class="t">Shared obstacle table</text>

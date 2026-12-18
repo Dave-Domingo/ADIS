@@ -36,7 +36,7 @@ text { font-family: "Segoe UI", Inter, Helvetica, Arial, sans-serif; fill: #1F29
 <rect class="pr" x="660" y="390" width="620" height="110" rx="14"/>
 <circle cx="690" cy="424" r="15" fill="#2563EB"/><text x="690" y="430" text-anchor="middle" style="font-size:16px;font-weight:700;fill:#FFFFFF">1</text>
 <text x="718" y="432" class="t">Drop in the inbox</text>
-<text x="718" y="460" class="s">The folder picks the lane (fast or survey); photos whose scale can't</text>
+<text x="718" y="460" class="s">The folder picks the lane (fast or survey) · photos whose scale can't</text>
 <text x="718" y="484" class="s">be measured are set aside</text>
 <rect class="pr" x="660" y="518" width="282" height="158" rx="14"/>
 <circle cx="690" cy="552" r="15" fill="#2563EB"/><text x="690" y="558" text-anchor="middle" style="font-size:15px;font-weight:700;fill:#FFFFFF">2a</text>

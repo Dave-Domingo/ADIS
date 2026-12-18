@@ -39,11 +39,11 @@ text { font-family: "Segoe UI", Inter, Helvetica, Arial, sans-serif; fill: #1F29
 <rect class="pr" x="660" y="490" width="620" height="86" rx="14"/>
 <circle cx="690" cy="524" r="15" fill="#2563EB"/><text x="690" y="530" text-anchor="middle" style="font-size:16px;font-weight:700;fill:#FFFFFF">2</text>
 <text x="718" y="532" class="t">Outline and measure</text>
-<text x="718" y="560" class="s">Footprint polygon + point; size in m² from the image scale</text>
+<text x="718" y="560" class="s">Footprint polygon + point · size in m² from the image scale</text>
 <rect class="pr" x="660" y="594" width="620" height="86" rx="14"/>
 <circle cx="690" cy="628" r="15" fill="#2563EB"/><text x="690" y="634" text-anchor="middle" style="font-size:16px;font-weight:700;fill:#FFFFFF">3</text>
 <text x="718" y="636" class="t">Keep road obstacles</text>
-<text x="718" y="664" class="s">Within 5 m of a drivable road; parking lots and footpaths dropped</text>
+<text x="718" y="664" class="s">Within 5 m of a drivable road · parking lots and footpaths dropped</text>
 <rect class="pr" x="660" y="698" width="620" height="86" rx="14"/>
 <circle cx="690" cy="732" r="15" fill="#2563EB"/><text x="690" y="738" text-anchor="middle" style="font-size:16px;font-weight:700;fill:#FFFFFF">4</text>
 <text x="718" y="740" class="t">Attach evidence</text>
@@ -53,7 +53,7 @@ text { font-family: "Segoe UI", Inter, Helvetica, Arial, sans-serif; fill: #1F29
 <text x="1424" y="496" class="s">One per obstacle: point + footprint + evidence</text>
 <rect class="out" x="1400" y="530" width="440" height="110" rx="14"/>
 <text x="1424" y="572" class="t">Coverage area</text>
-<text x="1424" y="600" class="s">Where the flight looked; a clean pass clears old</text>
+<text x="1424" y="600" class="s">Where the flight looked · a clean pass clears old</text>
 <text x="1424" y="624" class="s">ones</text>
 <rect class="out" x="1400" y="658" width="440" height="86" rx="14"/>
 <text x="1424" y="700" class="t">Filtered-out features</text>

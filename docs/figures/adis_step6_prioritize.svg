@@ -40,7 +40,7 @@ text { font-family: "Segoe UI", Inter, Helvetica, Arial, sans-serif; fill: #1F29
 <rect class="pr" x="660" y="438" width="620" height="86" rx="14"/>
 <circle cx="690" cy="472" r="15" fill="#2563EB"/><text x="690" y="478" text-anchor="middle" style="font-size:16px;font-weight:700;fill:#FFFFFF">2</text>
 <text x="718" y="480" class="t">Apply obstacles</text>
-<text x="718" y="508" class="s">Blocked segments closed; partly blocked ones slowed 3×</text>
+<text x="718" y="508" class="s">Blocked segments closed · partly blocked ones slowed 3×</text>
 <rect class="pr" x="660" y="542" width="620" height="86" rx="14"/>
 <circle cx="690" cy="576" r="15" fill="#2563EB"/><text x="690" y="582" text-anchor="middle" style="font-size:16px;font-weight:700;fill:#FFFFFF">3</text>
 <text x="718" y="584" class="t">Measure response</text>
