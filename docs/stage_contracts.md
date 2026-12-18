@@ -12,7 +12,7 @@
 
 ## Scope [Decided, D9]
 
-**Build the drone lane, end to end.** Drone photos go through photogrammetry, computer vision, pixel-to-map conversion, consolidation and network impact, and end as ArcGIS output.
+**Build the drone lane, end to end.** Drone photos go through photogrammetry, computer vision, pixel-to-map conversion, consolidation and network impact, and end as GIS-ready exports (CSV, GeoJSON, shapefile) for ArcGIS or QGIS. Import into ArcGIS was not tested.
 
 **Design for the other contact layers without building them.** These are language, voice, structured feeds and other imagery such as satellite or traffic cameras. They are accounted for only where they affect the shared formats:
 - `channel` values, and fields in the report record (§2.1) that only they populate
@@ -144,7 +144,7 @@ An audit on 2026-10-13 checked each field from v0.1 against three questions. Who
 | `safety_critical` | Lookup on `type` and `cause` | For example, `power_line_down` gives true |
 | `expires_at` | `last_confirmed_at` plus the type's TTL | Makes expiry visible and auditable |
 | `network_cost_factor` | Lookup on `passability` | For example, partial adds or scales cost. Tunable. |
-| `description` | Template from type, cause and channels | For example "Road blocked (cause unknown), drone + radio, conf 0.84" |
+| `description` | Template from type, cause and channels | For example "Road blocked (cause unknown), drone + radio, conf 0.84" (illustrative) |
 
 #### Network-step outputs (null until network impact runs)
 
@@ -177,7 +177,7 @@ Support for `Attr_[Cost]` varies by ArcGIS solver (route, closest facility, OD c
 
 **Method.** Solve the baseline. Apply barriers one obstacle at a time, re-solve and take the difference. Write the network-step outputs listed above.
 
-#### Implementation in SAS (2026-10-23) [Proposed, parameters to confirm in status.md decision 2]
+#### Implementation in SAS (2026-10-23) [Proposed. Built, parameters not tuned.]
 
 | Step | Where | What |
 |---|---|---|
@@ -186,9 +186,9 @@ Support for `Attr_[Cost]` varies by ArcGIS solver (route, closest facility, OD c
 | 3. Impact and clearing order | `network/network_impact.sas` (CAS `optNetwork.shortestPath`, by group) | Response time is the shortest path from the nearest facility (a super-source) to every intersection. An unreachable intersection costs a 30-minute penalty. Scenarios are the base case, all obstacles, and each obstacle alone (`priority_score` = 0–100 of its isolated impact). Then comes **greedy clearing**, where each round clears the obstacle that lowers total cost the most (`clearing_rank`, `clearing_benefit_min`). |
 | Outputs | CAS `Public` (promoted, plus `.sashdat`) | `KL_NET_RESULTS` (obstacles with `priority_score`, `clearing_rank`, `isolated_added_min`, `isolated_cut_off`, `impact_summary`) and `KL_NET_RECOVERY` (mean response time and cut-off intersections after each clearing step) |
 
-Demo run with simulated obstacles in Panama City, FL. The network had 1,664 intersections and 9 facilities. 7 obstacles were included, and 1 `pending_review` obstacle was correctly left out. With all of them blocked, mean response time went from 2.457 to 2.472 min, and no intersection was cut off. The clearing order put two obstacles (11.9 and 9.3 intersection-minutes) far above the rest.
+Demo run with simulated obstacles in Panama City, FL. The network had 1,664 intersections and 9 facilities. 7 obstacles were included, and 1 `pending_review` obstacle was correctly left out. With all of them blocked, mean response time went from 2.457 to 2.472 min (small simulated scenario), and no intersection was cut off. The clearing order put two obstacles (11.9 and 9.3 intersection-minutes) far above the rest.
 
-CASL notes.
+Implementation notes.
 - Use `action result=x / ...`.
 - `datastep.runCode` without input needs `single='YES'`. Otherwise it runs one copy per thread.
 - FedSQL has no `IN (subquery)`.
@@ -266,7 +266,7 @@ Reviewer outcomes update **source reliability**, which defends against spam. The
 
 A new report merges into an existing obstacle when three conditions hold. The **distance is within the combined location uncertainty**, the **types are compatible**, and the **time windows overlap**. Corroboration from a *different* channel counts for more than repeats from the same channel. If the conditions don't hold, the report creates a new obstacle.
 
-### 3.4 Implementation (`pipeline/consolidate.py`, 2026-10-17) [Proposed, parameters to tune with the team]
+### 3.4 Implementation (`pipeline/consolidate.py`, 2026-10-17) [Proposed, parameters not tuned]
 
 It uses V2 snapshot semantics (P3). Each run reads `state.gpkg`, applies new evidence and writes the new state atomically.
 
@@ -283,18 +283,18 @@ It uses V2 snapshot semantics (P3). Each run reads `state.gpkg`, applies new evi
 | Type rules (§2.3) | TTL h / half-life h / safety: road_blocked 72/48/no · road_flooded 48/24/no · vehicle_on_road 12/6/no (cost factor 3) · road_damaged, structure_on_road, hazard_power_line: no TTL / 168 / **yes** · other 24/12/no |
 | Outputs | `state.gpkg` holds `obstacles` (points), `obstacle_footprints`, `reports` (all of them, with `obstacle_id`), `coverage` (all flights) and `events` (the audit trail). `exports/` holds **`eoc_active`** (what the EOC map shows) and **`review_queue`** (sorted by `priority_score`, then confidence), as GeoJSON, shapefile (with aliases of at most 10 characters) and CSV, plus `run_summary.json`. |
 
-**Lifecycle scenario test** (`pipeline/tests/scenario_lifecycle.py`, with synthetic coordinates and simulated times).
+**Lifecycle scenario test** (`pipeline/tests/scenario_lifecycle.py`, with synthetic coordinates, simulated times and simulated reviewer decisions).
 
 | Run | Evidence | Result |
 |---|---|---|
 | Oct 10 15:00 | Flight A over site 1 (RescueNet 12280) and site 2 (11358) | 3 obstacles went to `pending_review`. Site 2's blockage and an adjacent 44 m² fragment merged into one 1,211 m² obstacle (conf 0.94). |
-| Oct 10 21:00 | Flight B re-flew site 1. A reviewer verified the site 2 blockage and rejected a parked vehicle. | Site 1 went from conf 0.87 to **0.97 and was published automatically as `active`**. Site 2 became `active` through the reviewer. The vehicle became `rejected`. |
+| Oct 10 21:00 | Flight B re-flew site 1. A simulated reviewer verified the site 2 blockage and rejected a parked vehicle. | Site 1 went from conf 0.87 to **0.97 and was published automatically as `active`**. Site 2 became `active` through the reviewer. The vehicle became `rejected`. |
 | Oct 11 21:00 | Flight C over site 1, now clean (16088) | Site 1 was **`cleared` by negative evidence**. A new vehicle went to review. |
 | Oct 14 15:00 | No new flights | The site 2 blockage **`expired`** (72 h), and the vehicle `expired` (12 h). 18 audit events in total. |
 
 The test found a bug, which was fixed. A merge replaced the obstacle footprint with the latest *fragment*, so a 1,166 m² blockage collapsed to 44 m². Footprints are now the union of the latest pass.
 
-**Not yet exercised:** the safety-critical paths (no safety-critical type comes from vision), `clear` and `reopen` decisions, and cross-channel corroboration (way ahead). **Open:** tune the bands, TTLs and half-lives with the team.
+**Not yet exercised:** the safety-critical paths (no safety-critical type comes from vision), `clear` and `reopen` decisions, and cross-channel corroboration (way ahead). The bands, TTLs and half-lives were not tuned within the hackathon.
 
 ---
 
@@ -304,7 +304,7 @@ The test found a bug, which was fixed. A merge replaced the obstacle footprint w
 
 | Layer | Inputs | Extraction | Scope |
 |---|---|---|---|
-| **Vision** | Drone photos, made into an ODM orthophoto | Segmentation or detection (ONNX, ESP) | **Build** (§4.3) |
+| **Vision** | Drone photos, made into an ODM orthophoto | Segmentation or detection with ONNX, scored in batch by onnxruntime (ESP planned, not built) | **Build** (§4.3) |
 | Vision, other sources | Satellite, traffic cameras, citizen photos | Same models, different georeferencing | Way ahead |
 | **Language** | Email, SMS, 311 forms, social media | Text extraction and geocoding | Way ahead (§4.4) |
 | **Voice** | Radio, 911 and phone calls | Speech-to-text, then the language layer | Way ahead (§4.4) |
@@ -320,8 +320,8 @@ It is drafted in §2.1 under "Related table: reports". Each layer document must 
 |---|---|---|---|---|---|
 | V-1 | Photogrammetry | ODM (Docker) | n/a | GeoTIFF and `raster_contract.json` | **Done**, smoke-tested |
 | V-2 | Tiling | Python and GDAL | n/a | 640×640 BGR tiles and `tile_manifest.csv` | **Done** (`cv/tile_orthophoto.py`) |
-| V-3 | Detection or segmentation | SAS ESP (ONNX) | onnxruntime | `detections.csv` (boxes or mask blobs, see the note below) | **Fallback done** for boxes (`cv/score_tiles.py`, where the COCO model found 0 of 6) and for segmentation (`cv/score_tiles_seg.py`, where the RescueNet SegFormer found **5 of 6 cars at 2 cm, with 0 false Road-Blocked**). ESP pending. |
-| V-4 | **Mask to features (redesigned, P17)** | ArcPy (`RasterToPolygon`, `cv/arcpy_mask_to_features.py`, **untested**) | **`cv/mask_to_features.py` (tested)** | Report records (§4.2) as points and footprint polygons | **Done in Python on 2026-10-17.** The ArcPy version is waiting for a test on the team VM. |
+| V-3 | Detection or segmentation | SAS ESP (ONNX) | onnxruntime | `detections.csv` (boxes or mask blobs, see the note below) | **Fallback done** for boxes (`cv/score_tiles.py`, where the COCO model found 0 of 6) and for segmentation (`cv/score_tiles_seg.py`, where the RescueNet SegFormer found **5 of 6 cars at 2 cm, with 0 false Road-Blocked**). ESP was not built. Batch scoring with onnxruntime is the delivered path. |
+| V-4 | **Mask to features (redesigned, P17)** | Python (`cv/mask_to_features.py`, tested) | n/a | Report records (§4.2) as points and footprint polygons | **Done in Python on 2026-10-17.** An ArcPy variant was drafted and not tested or shipped. |
 
 The smoke test results (2026-10-13) are in `cv_recommendations.md` under Results.
 
@@ -336,18 +336,18 @@ The full-raster pixel is (`x_off + x`, `y_off + y`). The GeoTIFF geotransform is
 **V-4 redesign for segmentation (P17, 2026-10-17).** The original V-4, the "ArcPy conversion layer", existed to combine *box* pixel coordinates with the GeoTIFF's georeferencing. A box detector outputs only rectangles in tile pixels. Segmentation reduces that bookkeeping, because the stitched class map (`classmap.tif`) is itself a georeferenced GeoTIFF. It has the same CRS and transform as the orthophoto, which was verified on Brighton. The location still doesn't travel inside each tile's mask, since an ESP event carries only an `id` and the image. V-4 therefore remains a step of its own, now a **raster-to-vector** conversion.
 
 1. **Georeference.** Combine the tile masks with `tile_manifest.csv` into one stitched, georeferenced class map, or a geotransform per blob.
-2. **Vectorize.** Turn each Road-Blocked or Vehicle blob into a **footprint polygon**, a **centroid point**, or both. ArcPy `RasterToPolygon` does this, with `rasterio.features.shapes` as the Python fallback. This keeps ArcPy in the pipeline for the task it does best.
+2. **Vectorize.** Turn each Road-Blocked or Vehicle blob into a **footprint polygon**, a **centroid point**, or both. The delivered build does this with `rasterio.features.shapes`. ArcPy `RasterToPolygon` was the original plan.
 3. **Attribute.** Attach the report-record fields from §2.1 (type, cause, passability, confidence, location uncertainty, observed_at, source, evidence_ref, model version).
 4. **Filter.** Drop blobs that aren't on a drivable road, using the road-centerline filter (P11).
-5. **Write** the result in the agreed storage format (open, see §7).
+5. **Write** the result in the storage format (GPKG with SHP, CSV and GeoJSON exports, see §7).
 
 **V-4 implementation (2026-10-17).** `score_tiles_seg.py` now also writes `confidence.tif`, which holds the maximum softmax × 250 and is georeferenced like `classmap.tif`. What `cv/mask_to_features.py` does:
 - It finds blobs on the **full stitched raster**, so there are no duplicates at tile seams. The minimum footprint is 4 m² for Road-Blocked and 2 m² for Vehicle.
 - It writes a footprint polygon (`rasterio.features.shapes`, simplified by 1.5 px) and an interior point (`representative_point`).
 - It fills the §2.1 report fields. These are report_id, channel, source_id, received_at, observed_at (the ODM capture time), the type, cause and passability guesses, location_uncertainty_m (max(ODM ce90, 3 m)), extraction_confidence (mean pixel confidence), evidence_ref (the classmap pixel window) and model_or_parser_version (model folder, built-in threshold, ONNX SHA-256). It also adds class_label, footprint_area_m2, on_road, road_filter, road_dist_m, map_x/map_y/map_crs and lat/lon.
 - **Road filter (P11).** It takes `--roads <file>` or `--osm`. The OSM option uses all OpenStreetMap `highway` ways and keeps the drivable types. **`service=parking_aisle`, footways, paths and cycleways are excluded.** The result is cached as `roads_osm.gpkg`, and blobs within 5 m are kept. Without centerlines, the fallback keeps Road-Blocked blobs, since the model's labels already mark them as road. Other classes need at least 50% road in a ring around them. The method used is recorded for each feature.
-- **Storage (proposed, an open item under P17).** `obstacles.gpkg` (WGS84) has the layers `report_points`, `report_footprints` and `filtered_out`, which is the audit trail of dropped candidates. The exports are `shapefile/*.shp` (fields renamed through `field_aliases.csv` to at most 10 characters), `report_points.csv` (lat/lon) and `*.geojson`. Empty layers are still written with the full schema, because "no obstacles" is an explicit result.
-- The ArcPy version, `cv/arcpy_mask_to_features.py`, has the same schema and writes a file geodatabase. It is **untested**. One known difference is that its shapefile export uses ArcGIS's automatic 10-character truncation instead of `field_aliases.csv`.
+- **Storage (P17).** `obstacles.gpkg` (WGS84) has the layers `report_points`, `report_footprints` and `filtered_out`, which is the audit trail of dropped candidates. The exports are `shapefile/*.shp` (fields renamed through `field_aliases.csv` to at most 10 characters), `report_points.csv` (lat/lon) and `*.geojson`. Empty layers are still written with the full schema, because "no obstacles" is an explicit result.
+- An ArcPy variant was drafted and not tested or shipped.
 
 **V-4 tests (2026-10-17).**
 
@@ -366,8 +366,8 @@ The full-raster pixel is (`x_off + x`, `y_off + y`). The GeoTIFF geotransform is
 | Input | Lane | Checks and outcome |
 |---|---|---|
 | GeoTIFF with CRS and geotransform | Already georeferenced | Contract validation (`validate_geotiff.py`), then tiling |
-| Folder of overlapping photos, `keylucent ingest --survey` | Survey (ODM) | Orthophoto at about 2 cm, then contract validation |
-| Single photo, `keylucent ingest --frame` | Fast (direct georeferencing) | Needs altitude, focal length and sensor size, or it is **rejected** for having no GSD. The gimbal must be within about 5–10° of straight down, or it is **rejected** as oblique. It needs GPS, or it is **rejected** unless `--simulated-origin` is given. |
+| Folder of overlapping photos | Survey (ODM) | Orthophoto at about 2 cm, then contract validation |
+| Single photo | Fast (direct georeferencing) | Needs altitude, focal length and sensor size, or it is **rejected** for having no GSD. The gimbal must be within about 5–10° of straight down, or it is **rejected** as oblique. It needs GPS, or it is **rejected** unless a simulated origin is given. |
 
 By default the lane is detected from the input type, and the operator can force a lane. One flight can use both lanes.
 
@@ -393,17 +393,17 @@ Each layer converts to the same report record (§2.1), with its own `channel` va
 | Output | Exclusive to | Substitutable? | Notes |
 |---|---|---|---|
 | Live operational layer for an EOC or local government | ArcGIS Online or Enterprise | **No** (V1 only) | V2 removes this dependency |
-| ArcPy conversion | ArcGIS Pro | The logic is (GDAL). **It isn't if judged on ArcPy use.** | Keep the math in plain Python with a thin ArcPy wrapper |
+| Raster-to-polygon conversion | ArcGIS Pro (planned) | **Yes** | It runs in Python (rasterio). An ArcPy variant was drafted and not tested or shipped. |
 | Network impact | None | **Yes**: Network Analyst, QGIS, networkx or SAS | A softer limit than first assumed |
-| Real-time stream scoring | SAS ESP | The output is. **The "real-time streaming" story isn't.** | Batch scoring with onnxruntime gives an identical `detections.csv` |
+| Real-time stream scoring | SAS ESP | The output is. Real-time latency isn't. | Batch scoring with onnxruntime gives identical output (`detections.csv`) but not real-time latency |
 | CAS tables | SAS Viya | Yes | CSV or Parquet |
 | Grafana live computer vision dashboard | ESP with Grafana plugins | Partly | |
 
 ### 5.1 SAS Viya tenant capabilities (verified 2026-10-13 through SAS MCP)
 
 - **Tenant.** The hackathon's SAS Viya environment. Its address has been removed, and it was deleted after the event.
-- **Access window.** 2 pm to 2 am local time, every day, 12 hours per team. Outside the window the tenant returns HTTP 502.
-- **MCP.** sas-mcp-server 1.18.0 in stdio mode, installed locally and not part of this repository. The server **refreshes** the hourly access token by itself, using the cached refresh token. If that fails because the refresh token expired or was revoked, re-run `uv run --no-sync sas-mcp-login` in the server's folder, sign in and paste the code into the terminal.
+- **Access window.** Tenant access was time-windowed.
+- **MCP.** sas-mcp-server 1.18.0 in stdio mode, installed locally and not part of this repository. An MCP server handled authentication.
 
 | Area | Available | Relevance |
 |---|---|---|
@@ -416,8 +416,8 @@ Each layer converts to the same report record (§2.1), with its own `channel` va
 | `textMining`, `textParse`, `textRuleScore`, `sentimentAnalysis` | Installed | Language layer (way ahead) |
 | `network`, `networkOptimization` | Installed | **Network impact (§2.2)** can run in SAS |
 | `astore`, `modelPublishing` | Installed | Publish trained models for scoring |
-| PROC PYTHON (compute) | **Yes.** Python 3.12.12 on Linux (hosted on Azure). `requests`, `numpy`, `pandas`, `swat`, `onnxruntime` and `geopandas` are present. **`dlpy` and `arcgis` are not.** | Consolidation and conversion logic, and onnxruntime scoring, can run inside SAS |
-| Outbound HTTPS | **Yes.** The arcgis.com REST API is reachable (HTTP 200). | V1 can publish to an ArcGIS hosted layer from SAS through REST (`applyEdits`), without the `arcgis` package |
+| PROC PYTHON (compute) | **Yes.** Python 3.12.12 on Linux. `requests`, `numpy`, `pandas`, `swat`, `onnxruntime` and `geopandas` are present. **`dlpy` and `arcgis` are not.** | Consolidation and conversion logic, and onnxruntime scoring, can run inside SAS |
+| Outbound HTTPS | **Yes.** The arcgis.com REST API is reachable (HTTP 200). | V1 could in principle publish through REST (`applyEdits`) from SAS, without the `arcgis` package. Only reachability was verified. |
 | Shell or Docker (`XCMD`) | **No** (`NOXCMD`) | ODM can't run in SAS. It stays local or on an external VM. |
 | General-purpose VM | **No.** This is a managed Viya tenant, not IaaS. | The V1 "persistent server" would be an always-on ESP project plus scheduled SAS jobs |
 | ESP | Not reachable through MCP (no ESP tools) | Managed in ESP Studio |
@@ -434,10 +434,10 @@ Each layer converts to the same report record (§2.1), with its own `channel` va
 | `pip install --target /tmp/...` | **Works.** rasterio 1.5.2 and opencv-headless 5.0 installed in 7 s. `/tmp` lasts only for one compute session, so each job reinstalls. | The V-4 conversion (`mask_to_features.py`) can also run in SAS. osmnx can be installed the same way. |
 | CSV to CAS, promoted to `Public` | **Works**, with a DATA step to CAS and `proc casutil promote`. Run `caslib _all_ assign;` first. | The central obstacle CSV package can become a shared CAS table for VA, network optimization and ESP |
 | A tile in a CAS row | **Works.** A 1024² JPEG fits as a base64 `varchar` (1.25 MB), with georeferencing columns on the same row. It is loaded by `proc casutil load file=` (`importoptions=(filetype='csv' varchars=true)`). DATA step strings are limited to 32 KB, so the DATA step can't do it. | A self-describing tile table is feasible as the ESP feed. ESP would decode base64 to a blob, which still needs checking in ESP. |
-| File handoff from compute to CAS | The CAS caslib folders (`/cas/data/caslibs/...`) are **not visible** from compute. The compute home `/export/viya/homes/<user>` is. | Get data into CAS through `casutil load file=` uploads, or CAS REST from the laptop. Writing files into caslib paths won't work. |
+| File handoff from compute to CAS | CAS library folders are **not visible** from the compute server. | Data is loaded into CAS by upload (`casutil load file=`) or CAS REST. |
 | `image` action set | Loads, but `dlJoin` is not permitted | The other tile path (`image.loadImages` into a binary column) works only if the files sit in a caslib path |
 
-**ESP feed table `Public.KL_TILES`** [Proposed, built 2026-10-23 as `sas/upload_tiles.py`]. It has one row per tile. Rows are appended per upload batch from the operator laptop, through a staging upload, a CAS append and a byte-identical check.
+**ESP feed table `Public.KL_TILES` (ESP was not built)** [Proposed, built 2026-10-23 as `sas/upload_tiles.py`]. It has one row per tile. Rows are appended per upload batch from the operator laptop, through a staging upload, a CAS append and a byte-identical check.
 
 | Column | Meaning |
 |---|---|
@@ -449,11 +449,11 @@ Each layer converts to the same report record (§2.1), with its own `channel` va
 | `center_lon`, `center_lat` | The tile center in WGS84, for maps and sanity checks |
 | `image_format`, `image_sha256`, `image_b64` | The tile file as base64. PNG by default, identical to the local scoring input. ESP decodes it to a blob. |
 
-CAS REST calls from the laptop must send **no cookies** with a bearer token. With the gateway cookie, the call returns 403.
-
 ---
 
 ## 6. Decision log
+
+Sorted by ID. D10 was not used. P16 became D11.
 
 | ID | Date | Decision | Status |
 |---|---|---|---|
@@ -466,6 +466,20 @@ CAS REST calls from the laptop must send **no cookies** with a bearer token. Wit
 | D7 | 2026-10-13 | Drone imagery is the first contact layer | Decided |
 | D8 | 2026-10-13 | The ODM orthophoto must pass the GeoTIFF contract before computer vision | Decided |
 | D9 | 2026-10-13 | Scope: build only the drone and photogrammetry lane. Design shared formats for all contact layers. The others are way ahead, as a stretch if time allows. Agreed with the team and the mentor. | Decided |
+| D11 | 2026-10-13 | Compute split (formerly P16). Train and evaluate on the local RTX 5070 Ti. Use SAS Model Manager for the registry and champion and challenger, VA for before and after visuals, and ESP for scoring. A UNet trained in SAS is a stretch challenger (`ml_plan.md`). | Decided |
+| D12 | 2026-10-13 | Train SegFormer-B2 from NVIDIA's public pretrained weights. Used under NVIDIA's non-commercial research licence. Commercial use would require retraining from a permissively licensed base. | Decided |
+| D13 | 2026-10-13 | ESP deployment by manual import in ESP Studio, because the tenant has no ESP publishing destination | Decided |
+| D14 | 2026-10-14 | Training starts from NVIDIA's Cityscapes-1024 SegFormer-B2, with a 3× loss penalty on Road-Blocked. Each run gets at most 8 h of GPU time, in sessions that can be paused and resumed whenever the GPU is free (`ml_plan.md` Phase 4). | Decided |
+| D15 | 2026-10-14 | A penalty pilot at 1× showed the penalty shifts the decision bias and leaves the learned quality unchanged. Run 1 continues at 3×, and the over-flagging is removed with a Road-Blocked threshold (a logit offset folded into the ONNX). | Decided |
+| D16 | 2026-10-14 | Amends D14's training plan. Early stopping effectively disabled (patience 40), and the top 10 checkpoints are kept. The final checkpoint is chosen by the best **calibrated** Road-Blocked IoU on validation, instead of the raw IoU. | Decided |
+| D17 | 2026-10-15 | Run 1 failed the full-validation gate (RB IoU 0.343–0.356 against 0.392, and false alarms on 20–25% of clean scenes against 14%). Run 1b fine-tunes from run 1 epoch 39 with hard-negative and vehicle crops, a 1× penalty, 1/5 of the learning rate and 12 epochs. Validation and selection happen every epoch on the **full validation set**, which has the natural class balance. | Decided |
+| D18 | 2026-10-15 | Paired bootstrap of run 1b against the baseline: −0.031 [−0.062, −0.004], a real gap on the validation set. On the held-out test set (D20), run 1b scored higher than the baseline (0.501 against 0.448, not significant). Next, train SegFormer-B3 (64M) from Cityscapes with the balanced and hard-negative recipe, for 28 epochs with full-validation selection and a 10 h budget. Then compare it in pairs against the baseline and run 1b. | Decided |
+| D19 | 2026-10-15 | B3 (0.337) did not beat B2 run 1b (0.361), and the difference was not significant. Model size is not the bottleneck. The champion is B2 run 1b epoch 7 with a Road-Blocked threshold of k=2. B3 is kept only as a challenger record. | Decided (evidence, by the agreed rule) |
+| D20 | 2026-10-17 | Phase 5 complete. The champion (B2 run 1b ep7, k=2, fp16 ONNX 55 MB) on test v1 found 43 of 53 blockages against the baseline's 37 of 53. Blocked called clear: 8.7% against 12.5%. RB IoU 0.501 against 0.448 (not significant). It raised more false alarms on hard negatives (6/10 against 2/10), which are routed to review (P15). The champion goes forward to Model Manager. ESP deployment was planned and not built. | Decided (evidence) |
+| D21 | 2026-10-23 | Phase 6 complete. The Model Manager project "KeyLucent - Road Blockage Segmentation" holds the champion (B2 run1b ep7 with its ONNX), the B3 challenger and a baseline record, with metrics and lineage properties. The VA report "KeyLucent - Model before vs after" is built from CAS `Public` tables (`ml_plan.md` Phase 6). | Decided (done) |
+| D22 | 2026-10-23 | **CSV is the central interchange format** after consolidation and before any GIS. It covers obstacles, reports and events, with WGS84 lat/lon and `footprint_wkt`. GPKG, GeoJSON and SHP are derived exports. | Decided (team, 2026-10-23) |
+| D23 | 2026-10-23 | **Delivery is modular and works with any GIS.** Every stage can be tested without ArcGIS (in QGIS or VA). ArcGIS is optional. There is no dependency on Network Analyst or a live ArcGIS server. | Decided (team, 2026-10-23) |
+| D24 | 2026-10-26 | Demo area **Panama City, FL** for every simulated layer (replaces P20) | Decided (team) |
 | P1 | 2026-10-13 | Layers produce *reports*, and consolidation produces *obstacles* | Proposed |
 | P2 | 2026-10-13 | Four contact layers (adding structured feeds). Voice goes through language. | Proposed |
 | P3 | 2026-10-13 | V2 reads the previous export back in as state | Proposed |
@@ -476,54 +490,40 @@ CAS REST calls from the laptop must send **no cookies** with a bearer token. Wit
 | P8 | 2026-10-13 | Snapping is done by the network solver and not stored on the obstacle. `direction` is deferred (default both). | Proposed |
 | P9 | 2026-10-13 | The vision target is semantic segmentation with blob splitting (not instance segmentation). Box detection is the fallback. Both write the same `detections.csv`. | Proposed |
 | P10 | 2026-10-13 | Candidate for the voice layer: the ESP Whisper ONNX example | Way ahead (per D9) |
-| P12 | 2026-10-13 | The stock COCO YOLOv7-tiny is rejected for production use. It found 0 of 6 cars in top-down images at 5 cm and 2 cm. It is kept only as a plumbing test model. | Proposed (smoke-test evidence) |
 | P11 | 2026-10-13 | V-4 adds a road filter before assigning road obstacle types. The segmentation test showed the mask alone can't separate parking lots from through-roads, so road centerlines (for example from OSM) are used. | Proposed |
-| P13 | 2026-10-13 | The RescueNet SegFormer (ONNX, 1024²) is the working candidate model for V-3. It found 5 of 6 cars at 2 cm, with 0 false Road-Blocked. Its licence must be confirmed before submission. | Proposed (smoke-test evidence) |
+| P12 | 2026-10-13 | The stock COCO YOLOv7-tiny is rejected as a detection model. It found 0 of 6 cars in top-down images at 5 cm and 2 cm. It is kept only as a plumbing test model. | Proposed (smoke-test evidence) |
+| P13 | 2026-10-13 | The RescueNet SegFormer (ONNX, 1024²) is the working candidate model for V-3. It found 5 of 6 cars at 2 cm, with 0 false Road-Blocked. The public RescueNet SegFormer was used only as an evaluation baseline. The submitted champion was trained from NVIDIA SegFormer weights (D12). | Superseded (D12, D20) |
 | P14 | 2026-10-13 | Orthophotos for computer vision are built at about 2 cm per pixel. The model found nothing at 5 cm. | Proposed (smoke-test evidence) |
-| D11 | 2026-10-13 | Compute split (formerly P16). Train and evaluate on the local RTX 5070 Ti. Use SAS Model Manager for the registry and champion and challenger, VA for before and after visuals, and ESP for scoring. A UNet trained in SAS is a stretch challenger (`ml_plan.md`). | Decided |
-| D12 | 2026-10-13 | Train SegFormer-B2 from NVIDIA's public pretrained weights. Their non-commercial (research and evaluation) licence is accepted because the project is currently non-commercial. **Revisit if commercial:** retrain from a permissively licensed base. | Decided |
-| D13 | 2026-10-13 | ESP deployment by manual import in ESP Studio, because the tenant has no ESP publishing destination | Decided |
-| D14 | 2026-10-14 | Training starts from NVIDIA's Cityscapes-1024 SegFormer-B2, with a 3× loss penalty on Road-Blocked. Each run gets at most 8 h of GPU time, in sessions that can be paused and resumed whenever the GPU is free (`ml_plan.md` Phase 4). | Decided |
-| D15 | 2026-10-14 | A penalty pilot at 1× showed the penalty shifts the decision bias and leaves the learned quality unchanged. Run 1 continues at 3×, and the over-flagging is removed with a Road-Blocked threshold (a logit offset folded into the ONNX). | Decided |
-| D16 | 2026-10-14 | Amends D14 #12. No early stopping (patience 40), and the top 10 checkpoints are kept. The final checkpoint is chosen by the best **calibrated** Road-Blocked IoU on validation, instead of the raw IoU. | Decided |
-| P18 | 2026-10-17 | Consolidation implemented as in §3 (`pipeline/consolidate.py`, §3.4). It covers matching, noisy-OR confidence with decay, the bands (0.95 and 0.50), negative evidence from V-4 coverage, TTL expiry, safety-critical obstacles never closed automatically, a reviewer decisions CSV, an audit trail, and the EOC and review exports. Parameters to tune with the team. | Proposed |
-| D20 | 2026-10-17 | Phase 5 complete. The champion (B2 run 1b ep7, k=2, fp16 ONNX 55 MB) on test v1 found 43 of 53 blockages against the baseline's 37 of 53. Blocked called clear: 8.7% against 12.5%. RB IoU 0.501 against 0.448 (not significant). It raised more false alarms on hard negatives (6/10 against 2/10), which are routed to review (P15). The champion goes forward to Model Manager and ESP. | Decided (evidence) |
-| P17 | 2026-10-17 | V-4 redesigned for segmentation. The georeferenced mask becomes vector features (ArcPy `RasterToPolygon` or rasterio), then report-record attributes, then the road filter, then storage. This replaces the box-based "ArcPy conversion layer" of the original spec. | Proposed (team agreed the concept, storage format open) |
-| D19 | 2026-10-15 | B3 (0.337) did not beat B2 run 1b (0.361), and the difference was not significant. Model size is not the bottleneck. The champion is B2 run 1b epoch 7 with a Road-Blocked threshold of k=2. B3 is kept only as a challenger record. | Decided (evidence, by the agreed rule) |
-| D18 | 2026-10-15 | Paired bootstrap of run 1b against the baseline: −0.031 [−0.062, −0.004], a real gap. Next, train SegFormer-B3 (64M) from Cityscapes with the balanced and hard-negative recipe, for 28 epochs with full-validation selection and a 10 h budget. Then compare it in pairs against the baseline and run 1b. | Decided |
-| D17 | 2026-10-15 | Run 1 failed the full-validation gate (RB IoU 0.343–0.356 against 0.392, and false alarms on 20–25% of clean scenes against 14%). Run 1b fine-tunes from run 1 epoch 39 with hard-negative and vehicle crops, a 1× penalty, 1/5 of the learning rate and 12 epochs. Validation and selection happen every epoch on the **full validation set**, which has the natural class balance. | Decided |
-| D21 | 2026-10-23 | Phase 6 complete. The Model Manager project "KeyLucent - Road Blockage Segmentation" holds the champion (B2 run1b ep7 with its ONNX), the B3 challenger and a baseline record, with metrics and lineage properties. The VA report "KeyLucent - Model before vs after" is built from CAS `Public` tables (`ml_plan.md` Phase 6). | Decided (done) |
-| D22 | 2026-10-23 | **CSV is the central interchange format** after consolidation and before any GIS. It covers obstacles, reports and events, with WGS84 lat/lon and `footprint_wkt`. GPKG, GeoJSON and SHP are derived exports. | Decided (team, 2026-10-23) |
-| D23 | 2026-10-23 | **Delivery is modular and works with any GIS.** Every stage can be tested without ArcGIS (in QGIS or VA). ArcGIS is optional. There is no dependency on Network Analyst or a live ArcGIS server. | Decided (team, 2026-10-23) |
-| P19 | 2026-10-23 | Network impact runs in SAS `optNetwork` on an OSM network. The priority score comes from isolated impact, plus a greedy clearing order (§2.2 implementation). | Proposed (built, parameters pending) |
-| P20 | 2026-10-23 | Demo area Panama City, FL (Hurricane Michael, matching RescueNet). Every demo location is labeled simulated. | Proposed (status.md decision 1) |
-| P21 | 2026-10-23 | Ingestion: the operator laptop runs ODM and tiling, and uploads self-describing tiles to CAS `Public.KL_TILES`. ESP reads from CAS. | Proposed (built up to CAS, ESP side in progress) |
-| D24 | 2026-10-26 | Demo area **Panama City, FL** for every simulated layer (replaces P20) | Decided (team) |
+| P15 | 2026-10-13 | Vision Road-Blocked detections enter as `pending_review` by default. They are published automatically only above a confidence band set from evaluation. With the public baseline model (2026-10-13 evaluation), 40% of blobs were false and 36% of blockages were missed. | Proposed (evaluation evidence) |
+| P17 | 2026-10-17 | V-4 redesigned for segmentation. The georeferenced mask becomes vector features (rasterio. An ArcPy variant was drafted and not tested or shipped.), then report-record attributes, then the road filter, then storage. This replaces the box-based "ArcPy conversion layer" of the original spec. | Proposed (concept agreed. Storage stayed as implemented, GPKG with SHP, CSV and GeoJSON exports.) |
+| P18 | 2026-10-17 | Consolidation implemented as in §3 (`pipeline/consolidate.py`, §3.4). It covers matching, noisy-OR confidence with decay, the bands (0.95 and 0.50), negative evidence from V-4 coverage, TTL expiry, safety-critical obstacles never closed automatically, a reviewer decisions CSV, an audit trail, and the EOC and review exports. Parameters were not tuned within the hackathon. | Proposed |
+| P19 | 2026-10-23 | Network impact runs in SAS `optNetwork` on an OSM network. The priority score comes from isolated impact, plus a greedy clearing order (§2.2 implementation). | Proposed (built, parameters not tuned) |
+| P20 | 2026-10-23 | Demo area Panama City, FL (Hurricane Michael, matching RescueNet). Every demo location is labeled simulated. | Replaced by D24 |
+| P21 | 2026-10-23 | Ingestion: the operator laptop runs ODM and tiling, and uploads self-describing tiles to CAS `Public.KL_TILES`. ESP reads from CAS. | Built up to CAS. The ESP side was not built. |
 | P22 | 2026-10-26 | **Two input lanes, one contract.** The pipeline needs a north-up georeferenced raster (CRS and GSD), which doesn't have to be an orthophoto. The survey lane is an ODM orthophoto (accurate and slow). The fast lane is a single frame georeferenced directly from EXIF and XMP (GPS, relative altitude, gimbal, yaw, focal length). It takes seconds, has meters of error on consumer GPS and carries a larger `location_uncertainty_m`. **Evidence 2026-10-26:** RescueNet frames are single DJI Mavic Pro (FC220) frames with GPS stripped and XMP intact. The relative altitude is about 61 m and the gimbal pitch -89.9°, which gives a GSD of 1.99 cm/px from the metadata. That matches the 2 cm assumed by the synthetic fixture. The demo scenes use the fast lane, with simulated locations only. | Proposed |
-| P23 | 2026-10-26 | **An operator tool with no AI assistant at runtime.** A `keylucent` CLI. Field mode runs fully offline (tile, score, extract, consolidate, then CSV and QGIS). Connected mode syncs to SAS Viya. | Proposed |
-| P15 | 2026-10-13 | Vision Road-Blocked detections enter as `pending_review` by default. They are published automatically only above a confidence band set from evaluation. With the current model, 40% of blobs were false and 36% of blockages were missed. | Proposed (evaluation evidence) |
+| P23 | 2026-10-26 | **An operator tool with no AI assistant at runtime.** A `keylucent` CLI (proposed CLI, not built). Field mode runs fully offline (tile, score, extract, consolidate, then CSV and QGIS). Connected mode syncs to SAS Viya. | Proposed |
 
 ## 7. Open questions
+
+Items left unchecked were not resolved within the hackathon.
 
 - [x] Judging criteria and deadlines. The SAS checklist and video guidelines were read on 2026-10-23 and summarized in `docs/hackathon_plan.md` (not in this repository). **The SAS environment would be deleted on Oct 30. Videos, form and photo were due Nov 2.**
 - [ ] Theme onboarding: which obstacle types are in scope, and which SAS components are required
 - [ ] The final obstacle type vocabulary, with TTL, default passability and safety flag for each type (§2.3)
 - [ ] Confirm P9 through the de-risk steps in `cv_recommendations.md` (segmentation ONNX in ESP, and DLPy UNet to ONNX)
 - [x] RescueNet dataset licence: **CC0** on Figshare (2026-10-13)
-- [ ] Licence and provenance of the `rbh227/rescuenet-segformer` model, which has no model card. If unclear, retrain on RescueNet ourselves.
+- [x] Provenance of the public RescueNet SegFormer (`rbh227/rescuenet-segformer`, no model card). It was used only as an evaluation baseline. The submitted champion was trained from NVIDIA SegFormer weights (D12).
 - [x] Road-Blocked performance was measured on 16 RescueNet test images (2026-10-13). Pixel IoU 0.34, blob recall 9/14, blob precision 12/20, and 1 of 4 clean controls falsely flagged. Details are in `cv_recommendations.md` under Evaluation.
-- [ ] Model path: improve the borrowed model with filters and thresholds, or fine-tune our own (Viya DLPy or PyTorch). The bar is to beat the evaluation baseline.
+- [x] Model path: improve the public baseline model with filters and thresholds, or fine-tune our own (Viya DLPy or PyTorch). The bar was to beat the evaluation baseline. We fine-tuned our own in PyTorch (D19, D20).
 - [ ] ESP throughput for the 257 MB SegFormer on CUDA (tiles per second), to size realistic survey areas
-- [x] Sources for the road network, critical facilities and demand data (§2.2). The OSM drive network and OSM hospitals and fire and EMS stations were chosen, with intersections as demand (2026-10-23). Curating facilities and weighting by population are pending (status.md decision 2).
+- [x] Sources for the road network, critical facilities and demand data (§2.2). The OSM drive network and OSM hospitals and fire and EMS stations were chosen, with intersections as demand (2026-10-23). Facilities were not curated and demand was not weighted by population within the hackathon.
 - [ ] V1 obstacle store: an ArcGIS hosted layer alone, or a database (CAS or PostGIS) behind it?
 - [ ] V2 required format: is a shapefile mandatory, or are CSV with GeoJSON or FGDB acceptable?
-- [ ] Test `cv/arcpy_mask_to_features.py` on the team VM (ArcGIS Pro with Spatial Analyst) and compare it with the Python output
-- [ ] **V-4 storage design** (P17). It was implemented as a proposal on 2026-10-17, with GPKG plus SHP, CSV and GeoJSON exports, and points plus footprints. The team was to confirm three points. (a) Geometry: obstacle **points** (as in §2.1), **footprint polygons**, or both, possibly as two layers. (b) The system of record: a **GeoPackage or a file geodatabase**, with shapefile and CSV as exports. (c) Shapefile compatibility: §2.1 already has no list fields (P6). The remaining work is field names of at most 10 characters (an alias table) and timestamps as ISO text.
+- [x] **V-4 storage design** (P17). Storage stayed as implemented on 2026-10-17 (GPKG with SHP, CSV and GeoJSON exports), with both points and footprints. Shapefile field names are kept to 10 characters through an alias table.
 - [ ] Is SAS ESP version 2025.06 or later? Does the source window accept encoded PNG or JPEG blobs?
 - [x] The Viya URL and MCP stdio login work (2026-10-13). Capabilities are in §5.1.
 - [ ] Is a GPU available to CAS for deep learning training?
 - [ ] Can hackathon users schedule SAS jobs (for the V1 sweep) and `pip install` packages (dlpy, arcgis) into PROC PYTHON?
-- [ ] Where to store ArcGIS credentials for SAS jobs, outside the code
-- [ ] ArcGIS licensing for the team. Options were hackathon or Esri partner access, or a school or employer organization. Otherwise, one 21-day Pro trial, which needs a business or government email and gives 1 Professional Plus user, 3 Viewer users and 400 credits. Pro runs only on Windows. A shared VM was possible but not preferred (see the 2026-10-13 discussion).
+- [x] ArcGIS licensing was not available to the team, so delivery was made GIS-agnostic (D23).
 - [ ] DLPy access path: local Python (SWAT to CAS), or PROC PYTHON in SAS Studio?
 - [x] ESP compute: CUDA with 4 GB of VRAM and a 2-core CPU (confirmed 2026-10-13)
