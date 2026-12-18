@@ -1,6 +1,6 @@
 # How the obstacle model was trained
 
-> **Working document from the hackathon (October 2026).** Addresses and paths were removed, and the wording was edited for readability after the event. Facts, numbers and decisions are unchanged. It records plans as they stood at the time, and some planned parts were never built. For example, scoring in SAS Event Stream Processing was planned and later replaced by a batch run. The [README](../README.md) describes the finished system.
+> **Working document from the hackathon (October 2026).** Written by Claude under Dave Domingo's direction, as the team's working record during the event. Addresses and paths were removed, and the wording was edited for readability afterwards. Facts, numbers and decisions are unchanged. It records plans as they stood at the time, and some planned parts were never built. For example, scoring in SAS Event Stream Processing was planned and later replaced by a batch run. The [README](../README.md) describes the finished system.
 
 This is a plain-language account of how the road-blockage model was trained and tested. The full technical record is in [`ml_plan.md`](ml_plan.md).
 

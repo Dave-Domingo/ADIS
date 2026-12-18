@@ -1,6 +1,6 @@
 # ADIS system design and stage contracts
 
-> **Working document from the hackathon (October 2026).** Addresses and paths were removed, and the wording was edited for readability after the event. Facts, numbers and decisions are unchanged. It records plans as they stood at the time, and some planned parts were never built. For example, scoring in SAS Event Stream Processing was planned and later replaced by a batch run. The [README](../README.md) describes the finished system.
+> **Working document from the hackathon (October 2026).** Written by Claude under Dave Domingo's direction, as the team's working record during the event. Addresses and paths were removed, and the wording was edited for readability afterwards. Facts, numbers and decisions are unchanged. It records plans as they stood at the time, and some planned parts were never built. For example, scoring in SAS Event Stream Processing was planned and later replaced by a batch run. The [README](../README.md) describes the finished system.
 
 **Role of this document.** It gives the system-wide view that ties the parts together. Details for each layer or step live in their own documents (see the document map). This document should stay true for every layer. If a layer document contradicts it, this one wins until the decision log says otherwise.
 

@@ -140,7 +140,7 @@ The documents in `docs/` are working notes from the hackathon, lightly edited fo
 
 ADIS was built by Team KeyLucent for the 2026 SAS Hackathon, where it placed second in the Public Sector track. KeyLucent was the team's name, and it appears in some model and table labels. The team was Dave Domingo (captain), Ned Babbott and Matt Strand.
 
-Dave directed the architecture and made the design decisions. Claude (Anthropic) wrote the code and ran the model training under that direction.
+Dave directed the architecture and made the design decisions. Claude wrote the code and ran the model training under that direction.
 
 - **RescueNet:** Rahnemoonfar, M., Chowdhury, T. and Murphy, R. (2023). RescueNet: a high resolution UAV semantic segmentation dataset for natural disaster damage assessment. *Scientific Data*. https://doi.org/10.1038/s41597-023-02799-4. The Figshare release of the dataset used here (train, validation and test sets) is under CC0.
 - **OpenStreetMap:** road network and facility data © OpenStreetMap contributors, available under the Open Database License (ODbL). Road network and facility tables in `data/network/` (`nodes.csv`, `links.csv` and `facilities.csv` in `panama_city/`) are derived from OpenStreetMap and are under the ODbL 1.0. The MIT license does not cover them.
